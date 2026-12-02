@@ -2,10 +2,10 @@ openapi: "3.1.0"
 info:
   title: "Kintsugi Customer API"
   version: "1.0.0"
-  x-spec-synced-at: "2026-11-25T00:02:00.240Z"
+  x-spec-synced-at: "2026-12-02T00:02:23.289Z"
   description: "Publicly documented Kintsugi Customer API endpoints. The source (openapi/_source/openapi-master.json) is the platform spec filtered to the documented customer surface (openapi/customer-endpoints.json); scripts/build-specs.mjs re-applies that filter here. Do not edit by hand."
   x-spec-source: "committed openapi-master.json"
-  x-spec-checked-at: "2026-11-25T00:02:00.240Z"
+  x-spec-checked-at: "2026-12-02T00:02:23.289Z"
 paths:
   /v1/address_validation/search:
     post:
@@ -8929,7 +8929,6 @@ components:
         approved_at:
           anyOf:
             - type: "string"
-              format: "date-time"
             - type: "null"
           title: "Approved At"
           description: "Timestamp when the filing was approved."
@@ -9353,7 +9352,6 @@ components:
         approved_at:
           anyOf:
             - type: "string"
-              format: "date-time"
             - type: "null"
           title: "Approved At"
           description: "Timestamp when the filing was approved."
@@ -20428,6 +20426,12 @@ components:
           type: "array"
           title: "Tax Types"
           description: "Tax types that can be imported for this jurisdiction."
+        obligations:
+          items:
+            $ref: "#/components/schemas/RegistrationObligationRead"
+          type: "array"
+          title: "Obligations"
+          description: "Registrations this jurisdiction has, as tax type and home rule city pairs. Only the statewide entries (locality null) can be imported today; a city entry cannot."
       type: "object"
       required:
         - "country_code"
@@ -20436,6 +20440,7 @@ components:
         - "jurisdiction_fields_json_schema"
         - "metadata"
         - "tax_types"
+        - "obligations"
       title: "CustomerJurisdictionSpecificFieldsResponse"
       description: "Customer import fields, including the tax types that jurisdiction allows.\n\nThe partner and public jurisdiction-fields routes stay on the base response.\nAllowed tax types depend on the organization, and those contracts do not."
     RegistrationJurisdictionOptionRead:
@@ -23199,8 +23204,9 @@ components:
         - "SALES_AND_USE_TAX"
         - "RETAIL_DELIVERY_FEE"
         - "SMALL_PARCEL_VAT"
+        - "LEASE_TAX"
       title: "TaxTypeEnum"
-      description: "Tax obligation on a nexus, registration, or filing row.\n\nRegistrations and filings may be SALES_AND_USE_TAX: one state account and\none return can cover both taxes, and each is stored as a single row.\nNexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or\nSMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the\nSwiss small-parcel threshold are separate obligations with their own met\ndates and period models. SMALL_PARCEL_VAT is a threshold only. A sales\ntax registration covers it, and it has no account and no return of its own."
+      description: "Tax obligation on a nexus, registration, or filing row.\n\nRegistrations and filings may be SALES_AND_USE_TAX: one state account and\none return can cover both taxes, and each is stored as a single row.\nNexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,\nor LEASE_TAX. Each of these is a separate obligation. Each has its own met\ndates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax\nregistration covers it, and it has no account and no return of its own.\nLEASE_TAX is a city tax on leased goods, such as the\nChicago lease tax. It has its own account and return."
     FeeTypeEnum:
       type: "string"
       enum:
@@ -25441,6 +25447,23 @@ components:
         - "EU_OSS"
         - "OTHER"
       title: "RegistrationTypeEnum"
+    RegistrationObligationRead:
+      properties:
+        tax_type:
+          $ref: "#/components/schemas/TaxTypeEnum"
+          description: "Tax type of the registration."
+        locality:
+          anyOf:
+            - type: "string"
+            - type: "null"
+          title: "Locality"
+          description: "Home rule city code, such as DELTA. Null for a statewide registration."
+      type: "object"
+      required:
+        - "tax_type"
+        - "locality"
+      title: "RegistrationObligationRead"
+      description: "A registration that can be created: a tax type and, for a city, its code."
     AttachmentLocationType:
       type: "string"
       enum:

@@ -254,16 +254,17 @@ public class TransactionItemRead {
     private JsonNullable<String> recoverabilityPercent;
 
     /**
-     * VAT recoverable on this line in the transaction's currency, after the line's recoverability
-     * percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside the EU and UK.
+     * VAT or Canada ITC/ITR recoverable on this line in the transaction's currency, after the line's
+     * recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside
+     * EU/UK Input VAT and Canada reclaim countries.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("recoverable_input_vat")
     private Optional<String> recoverableInputVat;
 
     /**
-     * Recoverable VAT on this line in the destination currency. Null when the line has no converted
-     * amount.
+     * Recoverable VAT or Canada ITC/ITR on this line in the destination currency. Null when the line has
+     * no converted amount, or when a Canada line has no IMPORTED GST/HST/QST item with a converted amount.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("converted_recoverable_input_vat")
@@ -669,8 +670,9 @@ public class TransactionItemRead {
     }
 
     /**
-     * VAT recoverable on this line in the transaction's currency, after the line's recoverability
-     * percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside the EU and UK.
+     * VAT or Canada ITC/ITR recoverable on this line in the transaction's currency, after the line's
+     * recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside
+     * EU/UK Input VAT and Canada reclaim countries.
      */
     @JsonIgnore
     public Optional<String> recoverableInputVat() {
@@ -678,8 +680,8 @@ public class TransactionItemRead {
     }
 
     /**
-     * Recoverable VAT on this line in the destination currency. Null when the line has no converted
-     * amount.
+     * Recoverable VAT or Canada ITC/ITR on this line in the destination currency. Null when the line has
+     * no converted amount, or when a Canada line has no IMPORTED GST/HST/QST item with a converted amount.
      */
     @JsonIgnore
     public JsonNullable<String> convertedRecoverableInputVat() {
@@ -1268,8 +1270,9 @@ public class TransactionItemRead {
     }
 
     /**
-     * VAT recoverable on this line in the transaction's currency, after the line's recoverability
-     * percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside the EU and UK.
+     * VAT or Canada ITC/ITR recoverable on this line in the transaction's currency, after the line's
+     * recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside
+     * EU/UK Input VAT and Canada reclaim countries.
      */
     public TransactionItemRead withRecoverableInputVat(String recoverableInputVat) {
         Utils.checkNotNull(recoverableInputVat, "recoverableInputVat");
@@ -1279,8 +1282,9 @@ public class TransactionItemRead {
 
 
     /**
-     * VAT recoverable on this line in the transaction's currency, after the line's recoverability
-     * percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside the EU and UK.
+     * VAT or Canada ITC/ITR recoverable on this line in the transaction's currency, after the line's
+     * recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside
+     * EU/UK Input VAT and Canada reclaim countries.
      */
     public TransactionItemRead withRecoverableInputVat(Optional<String> recoverableInputVat) {
         Utils.checkNotNull(recoverableInputVat, "recoverableInputVat");
@@ -1289,8 +1293,8 @@ public class TransactionItemRead {
     }
 
     /**
-     * Recoverable VAT on this line in the destination currency. Null when the line has no converted
-     * amount.
+     * Recoverable VAT or Canada ITC/ITR on this line in the destination currency. Null when the line has
+     * no converted amount, or when a Canada line has no IMPORTED GST/HST/QST item with a converted amount.
      */
     public TransactionItemRead withConvertedRecoverableInputVat(String convertedRecoverableInputVat) {
         Utils.checkNotNull(convertedRecoverableInputVat, "convertedRecoverableInputVat");
@@ -1299,8 +1303,8 @@ public class TransactionItemRead {
     }
 
     /**
-     * Recoverable VAT on this line in the destination currency. Null when the line has no converted
-     * amount.
+     * Recoverable VAT or Canada ITC/ITR on this line in the destination currency. Null when the line has
+     * no converted amount, or when a Canada line has no IMPORTED GST/HST/QST item with a converted amount.
      */
     public TransactionItemRead withConvertedRecoverableInputVat(JsonNullable<String> convertedRecoverableInputVat) {
         Utils.checkNotNull(convertedRecoverableInputVat, "convertedRecoverableInputVat");
@@ -2091,8 +2095,9 @@ public class TransactionItemRead {
 
 
         /**
-         * VAT recoverable on this line in the transaction's currency, after the line's recoverability
-         * percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside the EU and UK.
+         * VAT or Canada ITC/ITR recoverable on this line in the transaction's currency, after the line's
+         * recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside
+         * EU/UK Input VAT and Canada reclaim countries.
          */
         public Builder recoverableInputVat(String recoverableInputVat) {
             Utils.checkNotNull(recoverableInputVat, "recoverableInputVat");
@@ -2101,8 +2106,9 @@ public class TransactionItemRead {
         }
 
         /**
-         * VAT recoverable on this line in the transaction's currency, after the line's recoverability
-         * percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside the EU and UK.
+         * VAT or Canada ITC/ITR recoverable on this line in the transaction's currency, after the line's
+         * recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside
+         * EU/UK Input VAT and Canada reclaim countries.
          */
         public Builder recoverableInputVat(Optional<String> recoverableInputVat) {
             Utils.checkNotNull(recoverableInputVat, "recoverableInputVat");
@@ -2112,8 +2118,8 @@ public class TransactionItemRead {
 
 
         /**
-         * Recoverable VAT on this line in the destination currency. Null when the line has no converted
-         * amount.
+         * Recoverable VAT or Canada ITC/ITR on this line in the destination currency. Null when the line has
+         * no converted amount, or when a Canada line has no IMPORTED GST/HST/QST item with a converted amount.
          */
         public Builder convertedRecoverableInputVat(String convertedRecoverableInputVat) {
             Utils.checkNotNull(convertedRecoverableInputVat, "convertedRecoverableInputVat");
@@ -2122,8 +2128,8 @@ public class TransactionItemRead {
         }
 
         /**
-         * Recoverable VAT on this line in the destination currency. Null when the line has no converted
-         * amount.
+         * Recoverable VAT or Canada ITC/ITR on this line in the destination currency. Null when the line has
+         * no converted amount, or when a Canada line has no IMPORTED GST/HST/QST item with a converted amount.
          */
         public Builder convertedRecoverableInputVat(JsonNullable<String> convertedRecoverableInputVat) {
             Utils.checkNotNull(convertedRecoverableInputVat, "convertedRecoverableInputVat");

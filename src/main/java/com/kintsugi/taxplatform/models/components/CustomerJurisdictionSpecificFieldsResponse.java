@@ -55,6 +55,13 @@ public class CustomerJurisdictionSpecificFieldsResponse {
     @JsonProperty("tax_types")
     private List<TaxTypeEnum> taxTypes;
 
+    /**
+     * Registrations this jurisdiction has, as tax type and home rule city pairs. Only the statewide
+     * entries (locality null) can be imported today; a city entry cannot.
+     */
+    @JsonProperty("obligations")
+    private List<RegistrationObligationRead> obligations;
+
     @JsonCreator
     public CustomerJurisdictionSpecificFieldsResponse(
             @JsonProperty("country_code") String countryCode,
@@ -62,7 +69,8 @@ public class CustomerJurisdictionSpecificFieldsResponse {
             @JsonProperty("default_form") boolean defaultForm,
             @JsonProperty("jurisdiction_fields_json_schema") Map<String, Object> jurisdictionFieldsJsonSchema,
             @JsonProperty("metadata") Map<String, Object> metadata,
-            @JsonProperty("tax_types") List<TaxTypeEnum> taxTypes) {
+            @JsonProperty("tax_types") List<TaxTypeEnum> taxTypes,
+            @JsonProperty("obligations") List<RegistrationObligationRead> obligations) {
         Utils.checkNotNull(countryCode, "countryCode");
         Utils.checkNotNull(stateCode, "stateCode");
         Utils.checkNotNull(defaultForm, "defaultForm");
@@ -71,12 +79,14 @@ public class CustomerJurisdictionSpecificFieldsResponse {
         metadata = Utils.emptyMapIfNull(metadata);
         Utils.checkNotNull(metadata, "metadata");
         Utils.checkNotNull(taxTypes, "taxTypes");
+        Utils.checkNotNull(obligations, "obligations");
         this.countryCode = countryCode;
         this.stateCode = stateCode;
         this.defaultForm = defaultForm;
         this.jurisdictionFieldsJsonSchema = jurisdictionFieldsJsonSchema;
         this.metadata = metadata;
         this.taxTypes = taxTypes;
+        this.obligations = obligations;
     }
 
     @JsonIgnore
@@ -119,6 +129,15 @@ public class CustomerJurisdictionSpecificFieldsResponse {
     @JsonIgnore
     public List<TaxTypeEnum> taxTypes() {
         return taxTypes;
+    }
+
+    /**
+     * Registrations this jurisdiction has, as tax type and home rule city pairs. Only the statewide
+     * entries (locality null) can be imported today; a city entry cannot.
+     */
+    @JsonIgnore
+    public List<RegistrationObligationRead> obligations() {
+        return obligations;
     }
 
     public static Builder builder() {
@@ -174,6 +193,16 @@ public class CustomerJurisdictionSpecificFieldsResponse {
         return this;
     }
 
+    /**
+     * Registrations this jurisdiction has, as tax type and home rule city pairs. Only the statewide
+     * entries (locality null) can be imported today; a city entry cannot.
+     */
+    public CustomerJurisdictionSpecificFieldsResponse withObligations(List<RegistrationObligationRead> obligations) {
+        Utils.checkNotNull(obligations, "obligations");
+        this.obligations = obligations;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -189,14 +218,16 @@ public class CustomerJurisdictionSpecificFieldsResponse {
             Utils.enhancedDeepEquals(this.defaultForm, other.defaultForm) &&
             Utils.enhancedDeepEquals(this.jurisdictionFieldsJsonSchema, other.jurisdictionFieldsJsonSchema) &&
             Utils.enhancedDeepEquals(this.metadata, other.metadata) &&
-            Utils.enhancedDeepEquals(this.taxTypes, other.taxTypes);
+            Utils.enhancedDeepEquals(this.taxTypes, other.taxTypes) &&
+            Utils.enhancedDeepEquals(this.obligations, other.obligations);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             countryCode, stateCode, defaultForm,
-            jurisdictionFieldsJsonSchema, metadata, taxTypes);
+            jurisdictionFieldsJsonSchema, metadata, taxTypes,
+            obligations);
     }
     
     @Override
@@ -207,7 +238,8 @@ public class CustomerJurisdictionSpecificFieldsResponse {
                 "defaultForm", defaultForm,
                 "jurisdictionFieldsJsonSchema", jurisdictionFieldsJsonSchema,
                 "metadata", metadata,
-                "taxTypes", taxTypes);
+                "taxTypes", taxTypes,
+                "obligations", obligations);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -224,6 +256,8 @@ public class CustomerJurisdictionSpecificFieldsResponse {
         private Map<String, Object> metadata;
 
         private List<TaxTypeEnum> taxTypes;
+
+        private List<RegistrationObligationRead> obligations;
 
         private Builder() {
           // force use of static builder() method
@@ -283,11 +317,23 @@ public class CustomerJurisdictionSpecificFieldsResponse {
             return this;
         }
 
+
+        /**
+         * Registrations this jurisdiction has, as tax type and home rule city pairs. Only the statewide
+         * entries (locality null) can be imported today; a city entry cannot.
+         */
+        public Builder obligations(List<RegistrationObligationRead> obligations) {
+            Utils.checkNotNull(obligations, "obligations");
+            this.obligations = obligations;
+            return this;
+        }
+
         public CustomerJurisdictionSpecificFieldsResponse build() {
 
             return new CustomerJurisdictionSpecificFieldsResponse(
                 countryCode, stateCode, defaultForm,
-                jurisdictionFieldsJsonSchema, metadata, taxTypes);
+                jurisdictionFieldsJsonSchema, metadata, taxTypes,
+                obligations);
         }
 
     }

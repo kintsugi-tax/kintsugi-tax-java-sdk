@@ -261,3 +261,13 @@ Based on:
 - [java v0.16.1] .
 ### Releases
 - [Maven Central v0.16.1] https://central.sonatype.com/artifact/com.trykintsugi/kintsugi-tax-java-sdk/0.16.1 - .
+
+## 2026-12-10 00:26:36
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.2 (2.970.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v0.16.2] .
+### Releases
+- [Maven Central v0.16.2] https://central.sonatype.com/artifact/com.trykintsugi/kintsugi-tax-java-sdk/0.16.2 - .

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 13bfb8e3-2795-4089-a96d-9ab7fcceafd9
 management:
-  docChecksum: 0285127d62f5cd050ec74c03bf4d39fa
+  docChecksum: 92021cb544809d4dd956c9ea8d58c3f9
   docVersion: 1.0.0
-  speakeasyVersion: 1.811.0
-  generationVersion: 2.968.1
-  releaseVersion: 0.16.1
-  configChecksum: 2c2898824dbe3348a4d902c1ec18429f
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 0.16.2
+  configChecksum: ccf7ecacc21c52a601781de838135e21
   repoURL: https://github.com/kintsugi-tax/kintsugi-tax-java-sdk.git
   installationURL: https://github.com/kintsugi-tax/kintsugi-tax-java-sdk
   published: true
 persistentEdits:
-  generation_id: 89c9f10e-1ad6-457d-ac36-99ace441aa4c
-  pristine_commit_hash: debc5336c6c5f14317e2a9e48a3439936f983936
-  pristine_tree_hash: cd23f2ca2eee300f2ab990eeb2f036a6d7331562
+  generation_id: 0e564833-46b8-43c0-8ec7-0b26b9e00dad
+  pristine_commit_hash: 33b1673c8e1f07df01b8ec510a1fe058ceff61c8
+  pristine_tree_hash: 7eecae0fcf3c60c39f042149b73ef2c626fec126
 features:
   java:
     additionalDependencies: 0.1.0
@@ -73,8 +73,8 @@ trackedFiles:
     pristine_git_object: 80ddcfdffc43962b8f4648c5e6f39c2b85287dc8
   docs/models/components/AlabamaRegistrationPayload.md:
     id: 27284019de4c
-    last_write_checksum: sha1:82868d80052572ad1582ce9a4f2ea5b3fe9f2d22
-    pristine_git_object: 7417f250c0b084bd8decdd86e5ec055b7db9b3b7
+    last_write_checksum: sha1:a748fd3c6dc8192dc1b5134a761c82c247249ea7
+    pristine_git_object: 12268ce868d6550d59b937be8b296d9000411887
   docs/models/components/AlabamaRegistrationPayloadAmountFees.md:
     id: af0c8e170625
     last_write_checksum: sha1:ab8a605f88d717e08fc4c625b7c0c91e8cc7b5f8
@@ -93,8 +93,8 @@ trackedFiles:
     pristine_git_object: 39171e66a72d99a030c7cb7e5b7ea79186c4028a
   docs/models/components/ArizonaRegistrationPayload.md:
     id: fa9164af793b
-    last_write_checksum: sha1:038ce1669bd589ba167f4ce05ba01dc74ef8435e
-    pristine_git_object: 5e69fe160e30f7a6e4811e0504ac1e638ea794b7
+    last_write_checksum: sha1:a68bf56f1336e22999f8cbdb919f9fc6fa3ecfec
+    pristine_git_object: 7d5372e58026879bd4a852ac1fc9db590975bf8f
   docs/models/components/ArizonaRegistrationPayloadAmountFees.md:
     id: 3e3d9ce3720b
     last_write_checksum: sha1:bba47e788b26bb99ef7de4c1682868d47f83a7ac
@@ -109,8 +109,8 @@ trackedFiles:
     pristine_git_object: 8578e77dbf99d5a1b1668384d351d0d6825c7b55
   docs/models/components/ArkansasRegistrationPayload.md:
     id: 623dc9f35864
-    last_write_checksum: sha1:0c10e41868ca00faef875c2e1b69a837a2f44dbe
-    pristine_git_object: af8174f99e868531af3f2bbb9403afa97fc222c9
+    last_write_checksum: sha1:79c07892e9b9dbf656cec7f618ec75e910348fcc
+    pristine_git_object: 160f8dca2aa0dfc90b9e6a4e48a5167082b85b0d
   docs/models/components/ArkansasRegistrationPayloadAmountFees.md:
     id: 692fba2bb0aa
     last_write_checksum: sha1:0eca70cd72d2a860adda355e391110b80b928748
@@ -225,8 +225,8 @@ trackedFiles:
     pristine_git_object: 8b58b9d2cf76ed36f9f716a67aa98ca4cffd6f32
   docs/models/components/CaliforniaRegistrationPayload.md:
     id: 4baf3b673ea6
-    last_write_checksum: sha1:aec4c5439c41121ae1fd96af9792c1d4b4b185a0
-    pristine_git_object: 20c5808213f49293ff3ec175aac95f32e0c317f4
+    last_write_checksum: sha1:28bbc2493963e5fb5f23a6c94cec2e0e3168285d
+    pristine_git_object: f26fa3091529bcb2e642f474a2a8d2cc756a6588
   docs/models/components/CaliforniaRegistrationPayloadAmountFees.md:
     id: 75220b3b69e1
     last_write_checksum: sha1:6a20788499b6c1db4b58ce2aa17422e8e35fa30a
@@ -245,8 +245,8 @@ trackedFiles:
     pristine_git_object: 9c400a19f87a0a08b3d37307ae694b7d823a02c4
   docs/models/components/ConnecticutRegistrationPayload.md:
     id: cc6155fd8fcf
-    last_write_checksum: sha1:ff31984175c1b301bc0c0d5b4067fe133d74657b
-    pristine_git_object: e1cc8bd5ce063c64d6580ed5add69570e84f2ec3
+    last_write_checksum: sha1:7caa7fa2c735f43e7e5cc0de7681ad470eac493b
+    pristine_git_object: 4d0f29573ac45e2bb0f15ef1986b9a7f1a633ce7
   docs/models/components/ConnecticutRegistrationPayloadAmountFees.md:
     id: 418542c85583
     last_write_checksum: sha1:ee136e35e045b9f5be4af7680e69aeb490095765
@@ -353,8 +353,8 @@ trackedFiles:
     pristine_git_object: b836b90a591587d62141a24f3337fde403c49b16
   docs/models/components/CustomerJurisdictionSpecificFieldsResponse.md:
     id: 63544e069984
-    last_write_checksum: sha1:996f81d3c81d3212b483f4c09be87e733fe0dc35
-    pristine_git_object: c73f740c78ffdc4f926a0acf66faa15149cddee0
+    last_write_checksum: sha1:b7394b7f8516c45a4e1f519f6d4188e297ad3d98
+    pristine_git_object: 4fb76c9df8822f183f1de33ef96a24cc3cf66ad8
   docs/models/components/CustomerRead.md:
     id: 5fb60f93aa27
     last_write_checksum: sha1:ee92240c5b6e8ef9ebe19631e7f2a7f0531ad457
@@ -377,8 +377,8 @@ trackedFiles:
     pristine_git_object: ad484e6a276141dd0ffd4db9fef68d0dc3db642b
   docs/models/components/DeregisterRegistrationRequest.md:
     id: f27058d9eb8a
-    last_write_checksum: sha1:3cb214d6d8f32958918d8afa39f1d7f4535315b8
-    pristine_git_object: 577d69604355a9b3c0dd5787101376181cc12824
+    last_write_checksum: sha1:d83173964fb1a94807cc9a9e14dc71d57ff05c9f
+    pristine_git_object: f3c5c77567cac387527a9547a7cd1fcb3c7d31b7
   docs/models/components/DeregistrationReasonEnum.md:
     id: 076de6db3424
     last_write_checksum: sha1:0f10906b0023a807d69e5d4d0272a9b64e1c40c5
@@ -401,8 +401,8 @@ trackedFiles:
     pristine_git_object: 87306bfa7429fb1048b73eca4bf0639a1cc041ff
   docs/models/components/DistrictOfColumbiaRegistrationPayload.md:
     id: b8f73398a796
-    last_write_checksum: sha1:74711ab65575661dd83046200a376ff790a02286
-    pristine_git_object: 0f8e23dfc90d72f836f7e7e4d7134234671230c4
+    last_write_checksum: sha1:cac03f3374dde919ea3fb56a729296c32a9adf49
+    pristine_git_object: 6925c52208c1b6d7f8d8936b16fadab9802843a4
   docs/models/components/DistrictOfColumbiaRegistrationPayloadAmountFees.md:
     id: 33064a2302fd
     last_write_checksum: sha1:c02d06e70b2d52d54194d59dd159e823a6d22d33
@@ -425,8 +425,8 @@ trackedFiles:
     pristine_git_object: 38005d2a2c844aa465e262afe0d039b553d4e448
   docs/models/components/ExemptionSourceEnum.md:
     id: e420c024cbd6
-    last_write_checksum: sha1:f7201bbe26541ee6c0d6871d61abed0f8ea83679
-    pristine_git_object: 72fab371a49533e9d69481c73e97f89e5bd13fb5
+    last_write_checksum: sha1:cbb966ad4d06668c2de796fa2b0f3b982866d72c
+    pristine_git_object: c81f7db51dd829b071e022c318b628af8b966354
   docs/models/components/ExemptionStatus.md:
     id: 0f4a390216d7
     last_write_checksum: sha1:b52bd476e70e2f57742b7b14e32f3a810603a411
@@ -449,16 +449,16 @@ trackedFiles:
     pristine_git_object: ccc333d2fe4c4c37e2c90aa270e0c4a715495bb7
   docs/models/components/FilingDetailsRead.md:
     id: d585db592f0f
-    last_write_checksum: sha1:95196c84ff430e452f59697b9e51510ffe01812e
-    pristine_git_object: 7e9b5feb641f4f7ae66935ca40ffb9c7124cc0b0
+    last_write_checksum: sha1:67b97b0e68606f153b1de42c7c383b514f50bee1
+    pristine_git_object: 018725bb9d67644df2e9923470402f5255df4999
   docs/models/components/FilingFrequencyEnum.md:
     id: 8f58641027b7
     last_write_checksum: sha1:130b76666e9dc2ecd59c31c330ac6923d3010e34
     pristine_git_object: 63e347b4528c7cc5ed861f37a1ab4a365d3656fa
   docs/models/components/FilingRead.md:
     id: ede979c9060f
-    last_write_checksum: sha1:d4936fca6f3a298c7c67825bd0c9c556b8f082b8
-    pristine_git_object: d05ef92b297fa7875aa44f6f2ab00e8902fc7df5
+    last_write_checksum: sha1:6261c53168ce0ba98a71e7cd20285ac8635fc79e
+    pristine_git_object: 1f9623d7b01114dd5c8334b30b27d61ac22b06b7
   docs/models/components/FilingStatusEnum.md:
     id: 9e72d8d51c8c
     last_write_checksum: sha1:c974ce39e6d6f90babd405f0a5b47b2225fab6f5
@@ -473,8 +473,8 @@ trackedFiles:
     pristine_git_object: 7598e12daee28e4f4ecdc42cabe8d79f9e5a39dc
   docs/models/components/FloridaRegistrationPayload.md:
     id: b33296e04201
-    last_write_checksum: sha1:5b18770ee8579a4cd2e90dbae4a4e07372effad5
-    pristine_git_object: 48c8bbcc57659d421820d18125abc9e88a6984da
+    last_write_checksum: sha1:3458731117031b6530a38400d0252b6b54e9f9a2
+    pristine_git_object: 157038297dad2ffe574ebdf734c0df8a0e94a59a
   docs/models/components/FloridaRegistrationPayloadAmountFees.md:
     id: 3f19733d855f
     last_write_checksum: sha1:a1e8d8db23b7b43bc2ec799c0ac555e5359a05fe
@@ -485,8 +485,8 @@ trackedFiles:
     pristine_git_object: 15bd7f36389df27320c0e475c2c172a0cadf3242
   docs/models/components/GeorgiaRegistrationPayload.md:
     id: 8692ddcc998f
-    last_write_checksum: sha1:99195221083eb6a8c2b0570692031e38dd17c9c2
-    pristine_git_object: c9cba3919e6826f26310adf01c164a9ec5352ac6
+    last_write_checksum: sha1:21a344df5b75f7cd5c251c6c37fd00e016211cd1
+    pristine_git_object: a1519349d7d782cd3fdc46fb09619a5ff5d9b2d0
   docs/models/components/GeorgiaRegistrationPayloadAmountFees.md:
     id: 19056470e4d4
     last_write_checksum: sha1:3c48284c88ed394cca3f7ec016c9b07293614821
@@ -501,8 +501,8 @@ trackedFiles:
     pristine_git_object: 3b8144e6eddcfdfb785587d781f6ffcab71cdda0
   docs/models/components/HawaiiRegistrationPayload.md:
     id: 5e9d8c7f04aa
-    last_write_checksum: sha1:cebd64864cb511b2a396f4569409997c97ac2849
-    pristine_git_object: 2e4ab30cb183978c747be0fe3971ba445e692358
+    last_write_checksum: sha1:e11eea003b787045f39c206f086185c1b320496f
+    pristine_git_object: a5b140f3441da986aa9bc41ff73c8581711d4dcd
   docs/models/components/HawaiiRegistrationPayloadAmountFees.md:
     id: e3d9a607d15c
     last_write_checksum: sha1:a2150f7e6ed3c20090f21303be10ccade916b5ad
@@ -517,8 +517,8 @@ trackedFiles:
     pristine_git_object: 6c3f377d37342bc9adcb1e14bac55134bd1b3f22
   docs/models/components/IdahoRegistrationPayload.md:
     id: 0044b60631e2
-    last_write_checksum: sha1:579e5a656fa93bc8993960d6051660e1f4435ae9
-    pristine_git_object: b4a1845ba5e955a96fe5bab483cc62a29aac49c7
+    last_write_checksum: sha1:69ba53ccabdc0cc50523a3cd27b935e07fd1b754
+    pristine_git_object: 8badd94c2ed4ee563138de917af7f4c47016b1d9
   docs/models/components/IdahoRegistrationPayloadAmountFees.md:
     id: 5628b1261e06
     last_write_checksum: sha1:13b4835006c5e742ac0d5fb36827d16cd43bc769
@@ -533,8 +533,8 @@ trackedFiles:
     pristine_git_object: f17fbe02204c455f41f72bff2a5ade7cc5966ed4
   docs/models/components/IllinoisRegistrationPayload.md:
     id: c32228be9d15
-    last_write_checksum: sha1:70c3ed8a2d5c418488de101cdf83bb0d87ebc44f
-    pristine_git_object: 1b4af5393ad94f71cd9a0a6f8f4b421982a125de
+    last_write_checksum: sha1:f9ef95cf90d9231b0c2b5a10c1e78d88cc4ccac0
+    pristine_git_object: 02cd935603a235dd101bd5e9aa1926e673633284
   docs/models/components/IllinoisRegistrationPayloadAmountFees.md:
     id: b6272d593877
     last_write_checksum: sha1:eb6c0fccd261f28623e4b230c18a943777cc7d01
@@ -549,8 +549,8 @@ trackedFiles:
     pristine_git_object: c1eb28d78050071774a07ad099990b6aed09c6f1
   docs/models/components/IndianaRegistrationPayload.md:
     id: dff65a868414
-    last_write_checksum: sha1:be8ff7a786267a33ec5dd1716d7b480470dc9382
-    pristine_git_object: 37ebd2295ee10e14636240c7925ad29dfb843337
+    last_write_checksum: sha1:dce3bbda58548ddac78befe9db0868c031036b07
+    pristine_git_object: aa68d676ebf886b108a5e6969751ab998c78c37d
   docs/models/components/IndianaRegistrationPayloadAmountFees.md:
     id: 87f0d4750c68
     last_write_checksum: sha1:d322463739ade6c2d6c4e6db68a16a761ec37b3f
@@ -565,8 +565,8 @@ trackedFiles:
     pristine_git_object: cc4b424ea9c82c2d86abcef5434b20eac0bfe567
   docs/models/components/IowaRegistrationPayload.md:
     id: c043f71ebf07
-    last_write_checksum: sha1:524646aa4bcd7e8cbd5727819708f2343a785804
-    pristine_git_object: 153e0d42ea9f380269414ad3d66cc17f16453828
+    last_write_checksum: sha1:fb3c807c4519854ee1e5d63e13200550fc90d148
+    pristine_git_object: bd112178a40b365ce9d12d6b0a11c0dd10a63de5
   docs/models/components/IowaRegistrationPayloadAmountFees.md:
     id: c47d64955d5c
     last_write_checksum: sha1:823d420701fca6f92fa48eb770d431c14fa78ada
@@ -585,8 +585,8 @@ trackedFiles:
     pristine_git_object: b6fbff5b468f78d96a834c68218c17b0343740e1
   docs/models/components/KansasRegistrationPayload.md:
     id: d3c58e806f26
-    last_write_checksum: sha1:3d69c3c0f2e20fcc62f3f8a18848a7b7ba51cc2e
-    pristine_git_object: 9cd969569f876da80c1bfb4a9fb34619165d04ff
+    last_write_checksum: sha1:736d597fec0efbf4a50d5fe9e9297e8637e1ba0c
+    pristine_git_object: 7e9452d0ed0710aae23cd856fc80528bc0bb3ad7
   docs/models/components/KansasRegistrationPayloadAmountFees.md:
     id: 41ec33bb1a90
     last_write_checksum: sha1:74781c38c51e1d22a937e8898bc6abdcef20f3d0
@@ -601,8 +601,8 @@ trackedFiles:
     pristine_git_object: 0857b5e0c4b07b305127ef46ff8f4fbc1413ee1b
   docs/models/components/KentuckyRegistrationPayload.md:
     id: bda0ad5f5791
-    last_write_checksum: sha1:a550664422a6056669f7ed9712ea6387d3642b3c
-    pristine_git_object: d12bc4561a3d47a7724ae1d1e4d1c1ccc086396b
+    last_write_checksum: sha1:b5a70339f865d113b8c6d786d350b990eb80de69
+    pristine_git_object: 6ab7e28ae4ef22a7d275159f7f06efa5d65a9251
   docs/models/components/KentuckyRegistrationPayloadAmountFees.md:
     id: 1e7e92f00383
     last_write_checksum: sha1:a0fdc3239d2ac53e35a3e87627b10de44e3b28a3
@@ -629,8 +629,8 @@ trackedFiles:
     pristine_git_object: 6e9d97bb2546d80185e5b410f71c3e46aa8034ff
   docs/models/components/LouisianaRegistrationPayload.md:
     id: b0286546fe11
-    last_write_checksum: sha1:132b50801d3093ee744489b2c7661a2e1b264172
-    pristine_git_object: 96647301c72c76ef5348e3a5daaafc10e912d746
+    last_write_checksum: sha1:23c6ae9d9dda5edd5171b18e5ad4fa62658c0a95
+    pristine_git_object: 7042de6b0c7af8986047f324a059715739126f5f
   docs/models/components/LouisianaRegistrationPayloadAmountFees.md:
     id: 1671e4d5abf4
     last_write_checksum: sha1:0098d2830cef0e80db7afbe965bdd805bf9fd294
@@ -641,8 +641,8 @@ trackedFiles:
     pristine_git_object: 00367cf50c73b3479586f34dc7fbb6112f3e9da8
   docs/models/components/MaineRegistrationPayload.md:
     id: bc90fde0e41d
-    last_write_checksum: sha1:443af00346ea008abbb6d519329f0041cde21970
-    pristine_git_object: c2967dec4262e64db762129a160f48f63b231cef
+    last_write_checksum: sha1:0a2cd06d30dc061ee375ce7f0f4249ecf0deb173
+    pristine_git_object: 136a1e404cce2228effbcde359010df6b6e448eb
   docs/models/components/MaineRegistrationPayloadAmountFees.md:
     id: 20831ef1b208
     last_write_checksum: sha1:c9b9f09604e9cdfff24f53757341aa3a3c44d999
@@ -653,8 +653,8 @@ trackedFiles:
     pristine_git_object: bf0b692024bcef1f14073f6e9715a01f86e4778f
   docs/models/components/MarylandRegistrationPayload.md:
     id: aa498f1823f0
-    last_write_checksum: sha1:0def4136d728afd310e481f0d13740ea6cf09c84
-    pristine_git_object: b82ed9bd9bc98a85b80d14cd2bb1bbc7a8dea466
+    last_write_checksum: sha1:f9f43f177d0e1c4c61ca2a44629820ff75547600
+    pristine_git_object: 485cfeb4b10e65fb97c18601d08475d402f13291
   docs/models/components/MarylandRegistrationPayloadAmountFees.md:
     id: 54b921c190c2
     last_write_checksum: sha1:bacaa8a2ff3039f1587238361eefd89e7c612d87
@@ -665,8 +665,8 @@ trackedFiles:
     pristine_git_object: b229f0627b024c1673193e9918173f42520f2233
   docs/models/components/MassachusettsRegistrationPayload.md:
     id: 50f0c604d5b0
-    last_write_checksum: sha1:4ab03873c82219981e99a50c80c3c46a436686f9
-    pristine_git_object: 1415349228d8ccddf808f7c1ab599b665b659175
+    last_write_checksum: sha1:3df48f8baad6d9d073c0c59a3f288c7c1d5a1fc5
+    pristine_git_object: 574a3891e7a12996640228e3fe315635fe2fea58
   docs/models/components/MassachusettsRegistrationPayloadAmountFees.md:
     id: 71a816d6e076
     last_write_checksum: sha1:56c6bf15b51d0b8cddb3d4f3f60bd9140efdc870
@@ -681,8 +681,8 @@ trackedFiles:
     pristine_git_object: 6e8a91af32a4495df3de1cd694d05e7aac98c635
   docs/models/components/MichiganRegistrationPayload.md:
     id: de8fdfaf7f0a
-    last_write_checksum: sha1:2a55204bf85cc27f9b171474a1a1eed79478ad83
-    pristine_git_object: 7070c1ec31b89febc5ea44d36e61c141bb29bc38
+    last_write_checksum: sha1:af452350ec8e86f7319d923d402d238962eb02d7
+    pristine_git_object: 73162303ef641443453754185146ecff03da555f
   docs/models/components/MichiganRegistrationPayloadAmountFees.md:
     id: 7db53c4fdfe9
     last_write_checksum: sha1:3fe1bbe1b389f6e4befef5e9c6e63aa18d2bc1d6
@@ -697,8 +697,8 @@ trackedFiles:
     pristine_git_object: 18a600c3e52d9cd64c5b8577ba81754261c06a43
   docs/models/components/MinnesotaRegistrationPayload.md:
     id: 998161d7b6fc
-    last_write_checksum: sha1:0778c58a6c0420660ec6164e261ddd73e91c4e3e
-    pristine_git_object: 25fb7c7e1c1581dff3357499806dd7cf4724bca8
+    last_write_checksum: sha1:8bed6c01090d81a8e858b0776465e17271bbb631
+    pristine_git_object: 7072b95b642e3669d29a1e4f752928c0fb1225f0
   docs/models/components/MinnesotaRegistrationPayloadAmountFees.md:
     id: c55eccf4aee8
     last_write_checksum: sha1:b828c9cbb1f8f1815b920bf964e6f605e352d83a
@@ -713,8 +713,8 @@ trackedFiles:
     pristine_git_object: 4ddfac1658f5bb55ce75c62710fbf6c93897a5c6
   docs/models/components/MississippiRegistrationPayload.md:
     id: 94319cefc419
-    last_write_checksum: sha1:6f6f22860717cd84c8d1d467fc908fbbc5adb20b
-    pristine_git_object: 414644f498206a10b45e0b5cf4cc3b48299cd5b7
+    last_write_checksum: sha1:b0987695d0ba0ca577eede04e720ba7245432e7f
+    pristine_git_object: 3f87f179cfcfd6fe5ed838badc5a77243492dff3
   docs/models/components/MississippiRegistrationPayloadAmountFees.md:
     id: dc51b592d18f
     last_write_checksum: sha1:b4079c051c63c154607155831c320d2d8aa0408c
@@ -729,8 +729,8 @@ trackedFiles:
     pristine_git_object: b6b72a65a93feeabb693f4cda727f9cd831079eb
   docs/models/components/MissouriRegistrationPayload.md:
     id: "665486219319"
-    last_write_checksum: sha1:2d72a22aa0af8090cf04c24fd48eecb99a466f9a
-    pristine_git_object: 5cad768b49abd7eda0d9b2fe3ac03e1c4ceeabcd
+    last_write_checksum: sha1:88aa45f285f29286a43ff7cd8821a7708f67eac3
+    pristine_git_object: 7853b723c075e02e82b07cdc558de1932991f826
   docs/models/components/MissouriRegistrationPayloadAmountFees.md:
     id: f360afc4a2b8
     last_write_checksum: sha1:3870376ca0e59f0616f6b86758e6b3312e423221
@@ -745,8 +745,8 @@ trackedFiles:
     pristine_git_object: a5956af3895e98b3d9af08cf2922802a4925bc5c
   docs/models/components/NebraskaRegistrationPayload.md:
     id: c23bf0ab6ceb
-    last_write_checksum: sha1:ab1d37faa723540be9f251af9e18bd736fbd7c96
-    pristine_git_object: 005e8433b3e3c7f4857f6369ac373bf38557e555
+    last_write_checksum: sha1:27c2a402ee31daf0328e23773013407eac8c037f
+    pristine_git_object: c3c3bf56eeceea429424f8f11145c19d7601e99e
   docs/models/components/NebraskaRegistrationPayloadAmountFees.md:
     id: 9233cb22518c
     last_write_checksum: sha1:2e8d0dc8e29c01f603463336571ef6c5c3031740
@@ -761,8 +761,8 @@ trackedFiles:
     pristine_git_object: a6f4f7ca9de51e3b56dbb67255a1bcef70a9ee95
   docs/models/components/NevadaRegistrationPayload.md:
     id: 33ecef5d2436
-    last_write_checksum: sha1:5f27efef79836316be96c2bca44eb6b262944348
-    pristine_git_object: ac38fe0979afafb5d7668e35349752bc4582127d
+    last_write_checksum: sha1:6f8f091510046640f38c75c2b88716acd66d67d0
+    pristine_git_object: 3ec888152f556cb6223db508e2f2e63ed8989d1a
   docs/models/components/NevadaRegistrationPayloadAmountFees.md:
     id: 90e37e0da09c
     last_write_checksum: sha1:36ce6de44e955ca4337f4bcc0e08ebc8e56e09fd
@@ -773,8 +773,8 @@ trackedFiles:
     pristine_git_object: c50a6eef7f392850c3aedd498ac8d7f879670f50
   docs/models/components/NewJerseyRegistrationPayload.md:
     id: 71b68c3e78ae
-    last_write_checksum: sha1:11fe3e0c62be6086d1c5e4d7c493657b34d62666
-    pristine_git_object: e39d916e92c11940b284043bc9e3d83f67d55315
+    last_write_checksum: sha1:96a9ff9d86fb815809df58ed892bc7455649bb8a
+    pristine_git_object: bd20fccc3b7ff7b264131ee1cedcb618586900e1
   docs/models/components/NewJerseyRegistrationPayloadAmountFees.md:
     id: 5a1058c3dd37
     last_write_checksum: sha1:7b2721ef8a8d2fa88825de080e215ae93cf234d4
@@ -785,8 +785,8 @@ trackedFiles:
     pristine_git_object: 0e37377970815bdc7542ce2718590f39e631a767
   docs/models/components/NewMexicoRegistrationPayload.md:
     id: 8a437ed7075c
-    last_write_checksum: sha1:2268e7384c93b63c17dbdc4e9b7e3739ad005fd8
-    pristine_git_object: f773d4b6dac0c78b297bef6fa3e35b77adb5f800
+    last_write_checksum: sha1:4fcacd7fde267d05dec6ff5d64731828ccc86535
+    pristine_git_object: b62d44463f5612a5161703f3ff97dc13339ac360
   docs/models/components/NewMexicoRegistrationPayloadAmountFees.md:
     id: 7b6978bd0323
     last_write_checksum: sha1:ff7c520c8f2fa089656afe7667a7da8688dddcca
@@ -797,16 +797,16 @@ trackedFiles:
     pristine_git_object: cf8b3413f6ea48b1e97831b454fe53285ccf41fb
   docs/models/components/NewYorkRegistrationPayload.md:
     id: 00299d9b54c9
-    last_write_checksum: sha1:e8e69ada9d1c84bf5dbd6d64037fc0c76eb041ce
-    pristine_git_object: 77944a63489a9152c3138e1a81897d8321b6ec04
+    last_write_checksum: sha1:d8b3b240fb3dfeee7022dea2a0a157ac8aa9cf8a
+    pristine_git_object: ae6f781227380ba1acafd5bad9c1a169b2597330
   docs/models/components/NewYorkRegistrationPayloadAmountFees.md:
     id: c1bc6393b1cb
     last_write_checksum: sha1:98b13ae063be41b9cd1294042443c6079fbda7c6
     pristine_git_object: 4dcdff6e159b5784428bccf521cea5392da58eb2
   docs/models/components/NexusResponse.md:
     id: dc152e8620a1
-    last_write_checksum: sha1:ca9a38a8bbb4846731e20f89322d79dae2b07606
-    pristine_git_object: 5a86ce81dca4238ade864bb11f65f906a653a074
+    last_write_checksum: sha1:a8bc15e9c0a7bbfa95180915ca73f92917b4fb3b
+    pristine_git_object: 438cb26eebbb693dccf0bfee8f24b53253a67194
   docs/models/components/NexusStateEnum.md:
     id: 289111865f5c
     last_write_checksum: sha1:bfa619ba5f6e74d0bcf2b77c37e177546c79b60e
@@ -825,8 +825,8 @@ trackedFiles:
     pristine_git_object: 1e054caeaebf00a4fe096e294b64a5b82d1db25c
   docs/models/components/NorthCarolinaRegistrationPayload.md:
     id: 1bc7fbc8690c
-    last_write_checksum: sha1:7489762fc2206c3cfb4055629cc08ac5691e5ae4
-    pristine_git_object: 02ac02dc4f7453c9832b6844e43167ac171c26f9
+    last_write_checksum: sha1:ff26b8d0321b29b6f6337c15bdafeaf496e1ace0
+    pristine_git_object: 9a953428b8a63d8c490e5f27e0e6e1c6598eb63b
   docs/models/components/NorthCarolinaRegistrationPayloadAmountFees.md:
     id: ca04a59f2fa2
     last_write_checksum: sha1:9e33bf70a7ede3a3d4b0eec0420ef8f36b0154c9
@@ -837,8 +837,8 @@ trackedFiles:
     pristine_git_object: 1d8fd76341d9c66b9db43aa0fdedeeefcbf55c98
   docs/models/components/NorthDakotaRegistrationPayload.md:
     id: 62497fc39bc2
-    last_write_checksum: sha1:e18cf0123e3464f5dc251c489e1cadf0b4717ec6
-    pristine_git_object: 219d4652316de95db3f0b93e2cf2b575b898dbc7
+    last_write_checksum: sha1:5e88f169a76c41e4fc3b63611130f3e5c50bc212
+    pristine_git_object: eaebbfb843383fd1f117e4704f3365bc364b4ade
   docs/models/components/NorthDakotaRegistrationPayloadAmountFees.md:
     id: d6264e75bad9
     last_write_checksum: sha1:d3df8cc22b195a70f99324a8125aec0da16ac78b
@@ -853,8 +853,8 @@ trackedFiles:
     pristine_git_object: 8a0dfdb85c531f710368b725e507abe26a60322b
   docs/models/components/OhioRegistrationPayload.md:
     id: cc29f79a81de
-    last_write_checksum: sha1:03d3344731061a32e305194ae4f4a73903da3a78
-    pristine_git_object: fd397189ec5b95873be06420507a935c899eeb0e
+    last_write_checksum: sha1:9985e113c7f3ecb42796f9c88c450149cd40c649
+    pristine_git_object: 1e12d3ac798f85475581162fbaa0a48e85c6b887
   docs/models/components/OhioRegistrationPayloadAmountFees.md:
     id: 9bc3c225bed6
     last_write_checksum: sha1:6a6981832a2d4d6d9330c02a18f93757cc05cc80
@@ -869,8 +869,8 @@ trackedFiles:
     pristine_git_object: 19c3b0eff7504559b2e965a1364db6295ede3119
   docs/models/components/OklahomaRegistrationPayload.md:
     id: 65956ea3d51c
-    last_write_checksum: sha1:01a7ae77f0fea95c7d944faab939a44fdbe5a784
-    pristine_git_object: c814413c202835f1c8278fb7d5fd7410caaf0d8c
+    last_write_checksum: sha1:8c0b503392c1fb5696449597ef7dfebdaf405ff9
+    pristine_git_object: 4be8693129473cdd08ed08f1d4a348b02e61cb44
   docs/models/components/OklahomaRegistrationPayloadAmountFees.md:
     id: 64b842b86f69
     last_write_checksum: sha1:0abe87555e36ec930eaa85e46d8136b9b2744d01
@@ -937,8 +937,8 @@ trackedFiles:
     pristine_git_object: 870beefe8a3b862e720d6145aa3905767445ec00
   docs/models/components/PennsylvaniaRegistrationPayload.md:
     id: e26fd4437418
-    last_write_checksum: sha1:7ba464397094b8f5a013afa553a744a462f940ad
-    pristine_git_object: fc322d753c4b9c329419f6a18cb2a8ae6f1faa84
+    last_write_checksum: sha1:f7ec4fc6e6e5c56c59de38148a00834e262759d8
+    pristine_git_object: 335cea8b859b9001e32c52e07e9e60b016b2e510
   docs/models/components/PennsylvaniaRegistrationPayloadAmountFees.md:
     id: 3cbd7c7842ae
     last_write_checksum: sha1:1c3f47e8b81f91e588ecf74bd7469f872601daff
@@ -1029,8 +1029,8 @@ trackedFiles:
     pristine_git_object: b114991fa7dc26eb2d0bd2c9d58cdce904402f3b
   docs/models/components/RegistrationCreatePayload.md:
     id: 8f8c858482b6
-    last_write_checksum: sha1:14d6979df8a5caf0f71f199af0bc0c78ecee3b42
-    pristine_git_object: c7881c02bec9e50e3a8d2cb4f715e8e3c71b152b
+    last_write_checksum: sha1:b4d5e729187f09a304ad2bf8d2f603aa0765bce7
+    pristine_git_object: 2e85534c32df4dc3cebfc3692828365a0c4948f2
   docs/models/components/RegistrationCreatePayloadAmountFees.md:
     id: b0e3fddbb738
     last_write_checksum: sha1:05cabec37b2ac4285a8975e7f6eec1c7c1af7504
@@ -1039,14 +1039,18 @@ trackedFiles:
     id: 1c598c1e272c
     last_write_checksum: sha1:da4c957aa6ea31be0ae2f825adc76cc7f289026e
     pristine_git_object: cc34e59a970c7820674090a1cf12a2ab4109f8ce
+  docs/models/components/RegistrationObligationRead.md:
+    id: 36d4e710c6f5
+    last_write_checksum: sha1:385efbcd2ea2e20d4abd1e61c776d2316beaf07e
+    pristine_git_object: 784690eb567df21e5cddfffa29a13c67e87da3ff
   docs/models/components/RegistrationRead.md:
     id: 799eff659c0d
-    last_write_checksum: sha1:97696f7e1db763965bb20f546940cc593b48c4b6
-    pristine_git_object: 5c416214e3b856d273be1530c2b538f4b3f06e35
+    last_write_checksum: sha1:083e8ade8e7b39e6e1a25b79ce1c65a5822e53d0
+    pristine_git_object: 90bef258cb7b2ac388fdfe6359f86389d64d0932
   docs/models/components/RegistrationReadWithPassword.md:
     id: 8186aa1d5563
-    last_write_checksum: sha1:4594c305f7cfe75c9622409d80bf02f2dde44f3e
-    pristine_git_object: 821d27cce4e16e33b20c52b9a07b30cbcac5c161
+    last_write_checksum: sha1:1e2a862e5a517f1e1c76b239c2d8d286c65f5f7a
+    pristine_git_object: 86a508f8029b6ed9b59c5f5a44be986de3e75667
   docs/models/components/RegistrationStatusEnum.md:
     id: "788820378328"
     last_write_checksum: sha1:70591fe06d018ff58809478c42736b265cafbe56
@@ -1073,8 +1077,8 @@ trackedFiles:
     pristine_git_object: 9ce68d44c8facd4d365a641eba01d11e32366fac
   docs/models/components/RhodeIslandRegistrationPayload.md:
     id: 823253014f30
-    last_write_checksum: sha1:2fa8f0bd9a55f95b5175951014c72c9213a60b9a
-    pristine_git_object: a218a1451a4d8bee8a0ea4ec9cdc348cd153b270
+    last_write_checksum: sha1:fae3694a350eb655bd1d2eb7d9bde5d9e0b01087
+    pristine_git_object: d49ee7ff3d985bd78fac5132e5fcc6aad0718dce
   docs/models/components/RhodeIslandRegistrationPayloadAmountFees.md:
     id: bbe2746ec4f8
     last_write_checksum: sha1:66d7f12c39f7867a7112dc0e007994e5d68d5985
@@ -1093,16 +1097,16 @@ trackedFiles:
     pristine_git_object: 7d2f91429ea264ca7f51f8b2d050d6c268932283
   docs/models/components/SourceEnum.md:
     id: 1947341067b1
-    last_write_checksum: sha1:01848054e59882f481798cd8ad674967a04a276f
-    pristine_git_object: 25fb4bf65bd599ebc27a3d6e9d72809c02698f19
+    last_write_checksum: sha1:f1d49f422083a10a5b54782007b0c3702f13b08c
+    pristine_git_object: 49eee63ad30a0e222dabd95213123d56dcbaec4b
   docs/models/components/SouthCarolinaFields.md:
     id: 1ea2c9c4dc40
     last_write_checksum: sha1:7eed286223529b5ff5bd52ab77fb376f2f370a5d
     pristine_git_object: 386bf8b2f41ae2d6caee4644c477530726d74e00
   docs/models/components/SouthCarolinaRegistrationPayload.md:
     id: 4b9d44bac8b8
-    last_write_checksum: sha1:1cf8c84f762e9572c02a1c9ee0548612ef6516da
-    pristine_git_object: 501cbce5e4d2fc74fc7851802350332bd01b9778
+    last_write_checksum: sha1:7932f8835c35dd238df6f4d15a7f515006068dc1
+    pristine_git_object: 26f32ee4a35378c934a71282994896305e716bfc
   docs/models/components/SouthCarolinaRegistrationPayloadAmountFees.md:
     id: 42a54f1d9e14
     last_write_checksum: sha1:5ef34c4ef7c70d3288496603e3d75c18737ce430
@@ -1113,8 +1117,8 @@ trackedFiles:
     pristine_git_object: 285287e497535c70573b5814abda92bc7aa2d084
   docs/models/components/SouthDakotaRegistrationPayload.md:
     id: c22379ace963
-    last_write_checksum: sha1:fdd7eab0819375ad3f30df1ff63bebb710e766d9
-    pristine_git_object: 2671b6bb75d7061a3802c687d9e80ad0f3a476fb
+    last_write_checksum: sha1:9b5c173dbe34d479eecf97d4e025094a145ae3c2
+    pristine_git_object: aacdd900d58514128f222fd3248c4578da2e9573
   docs/models/components/SouthDakotaRegistrationPayloadAmountFees.md:
     id: adf5dc7d97cc
     last_write_checksum: sha1:2b21b7efaec68e882e8a8d3014a1ae5412a3304e
@@ -1169,16 +1173,16 @@ trackedFiles:
     pristine_git_object: 3870b32f95f83ade50c7ce63b0c08874f4e2e4f1
   docs/models/components/TaxTypeEnum.md:
     id: 331ea95f2fdb
-    last_write_checksum: sha1:976f2a83bce04a869d3de1d96bee3c7e086eaecf
-    pristine_git_object: 01e951a16f596aaf20a2a1a64e74175ec0b64884
+    last_write_checksum: sha1:cbe58ff468bd3a63c129a0c1922dc68f9a788153
+    pristine_git_object: ac2be9257c36b8a123f7e87a09dcfc2ec34fbd52
   docs/models/components/TennesseeFields.md:
     id: c932546da8f4
     last_write_checksum: sha1:86206d777de3b8abbe6a331076f23bdf10bd16d9
     pristine_git_object: b0b659114001150383c666756235bbd0e6bc2914
   docs/models/components/TennesseeRegistrationPayload.md:
     id: e004fa1d7f34
-    last_write_checksum: sha1:8acf3120dece70fc69fa84bc5de7ce896ee8f4da
-    pristine_git_object: 9e5f8a7726216ffa47eb5b4a55a1cd244c77b7e2
+    last_write_checksum: sha1:c543a90573489588429cd19854b7e442997e22f7
+    pristine_git_object: 8ab7558a17b142582ef433940e8b959499fc9942
   docs/models/components/TennesseeRegistrationPayloadAmountFees.md:
     id: 560628215eb5
     last_write_checksum: sha1:4474d1f8fe6126fa4eeeed66329dd164feda749c
@@ -1193,8 +1197,8 @@ trackedFiles:
     pristine_git_object: 429b2ac010fe35d0cbf948e7b25121ca637635c3
   docs/models/components/TexasRegistrationPayload.md:
     id: 8a63504a38fa
-    last_write_checksum: sha1:3c7a2b264c29402e0a9ebc4fbe170be2f72e938e
-    pristine_git_object: 1c04d15598c15cbaa7c7d3263bc89672c4577dc1
+    last_write_checksum: sha1:ddbf431bd86ac579a105d9a531f3420bb4b475fb
+    pristine_git_object: 27579728e04efd520d00a7ab6b0deb7875574da8
   docs/models/components/TexasRegistrationPayloadAmountFees.md:
     id: 040c06b2e4aa
     last_write_checksum: sha1:43835109b1c639a00ae77d90239603bdb2873e6d
@@ -1281,8 +1285,8 @@ trackedFiles:
     pristine_git_object: 3e60e02709db55a58e54239df616cd85bea94ffb
   docs/models/components/TransactionEstimatePublicRequest.md:
     id: de1381cc4aa0
-    last_write_checksum: sha1:10bb0fa73987f969bb17eec1f3b918224cfcd603
-    pristine_git_object: 49501dd04ae1ddf193ca9648707c217718e576e8
+    last_write_checksum: sha1:4deb4ec354f58d4bba5eeb2fe3f1ff9b7c3fae85
+    pristine_git_object: 4949ff6c3e7ea81664f6e102a7c4095342be89b0
   docs/models/components/TransactionEstimatePublicRequestAddress.md:
     id: c80a802ab0b9
     last_write_checksum: sha1:66b7836bba0e878caa3558555014f2c109116b3e
@@ -1433,12 +1437,12 @@ trackedFiles:
     pristine_git_object: 6b9ae34140784533bc16eaaea4a1adcddde21e7e
   docs/models/components/TransactionItemRead.md:
     id: 07bfdd4e2f63
-    last_write_checksum: sha1:f941b2d9fb4c162c68f07461fd9989a07cc5868c
-    pristine_git_object: 6c408fd4a97a0ff3d290eb56311eb9ea46c49678
+    last_write_checksum: sha1:ba6cd6caa778dd9a334802b6e4e2a0904e8cf133
+    pristine_git_object: 6b948957ca26f1088fc25e0dc2b0a58025acdd67
   docs/models/components/TransactionPublicRequest.md:
     id: cdde75ef5d15
-    last_write_checksum: sha1:ba8b4eb855dfe1fadda111a90edfbe762ec45126
-    pristine_git_object: 726c368891fe61abf50cb0d2f73e66b0940043b9
+    last_write_checksum: sha1:4402369d90c50eebff7dbda26686ce17d3372247
+    pristine_git_object: 1ec2d49561689c86b626db4cc59d8726d21dd2e4
   docs/models/components/TransactionPublicRequestTaxRateCalculated.md:
     id: 86f8365bc6b1
     last_write_checksum: sha1:ebf53b1559e008b97ee2ccfa6e12ce77a0ee0418
@@ -1469,8 +1473,8 @@ trackedFiles:
     pristine_git_object: 91102724a50b65eb86bf8eda5c0408b463d81f5c
   docs/models/components/TransactionRead.md:
     id: 72325e49744a
-    last_write_checksum: sha1:3fd97bcac2d4b9de7aaed202e08f038e9373aed7
-    pristine_git_object: 8692cdce8fdfea0619d39ec8aa47028dd89ed31c
+    last_write_checksum: sha1:fea5a151aec5ba53ccd45ecc9044dcd882e62402
+    pristine_git_object: fdbcc3169ac38445acebebf1255c09168de1f40e
   docs/models/components/TransactionRefundStatus.md:
     id: 7a809ef972ec
     last_write_checksum: sha1:f5b4566617ca86cd2801541c21975052cbce4d3b
@@ -1533,8 +1537,8 @@ trackedFiles:
     pristine_git_object: 5277915bd940a7d8bcc9b44b20e19cea53b8a41b
   docs/models/components/UtahRegistrationPayload.md:
     id: 6fd753587bda
-    last_write_checksum: sha1:72c4b25a75f9e67c20ced4713ead8db2bf6a4b98
-    pristine_git_object: 03463bf070adc99748e8ba16dd4b2f357f4dc8ef
+    last_write_checksum: sha1:61b25cea0499e24429fff918e4b0a969adbdb9cf
+    pristine_git_object: 00303d7e6ba3eea1413ea1cf9d29c2c6d9cd0c66
   docs/models/components/UtahRegistrationPayloadAmountFees.md:
     id: 02e01f8d3142
     last_write_checksum: sha1:cd9e7dc09275e1fcaca06e935226aaf8c0c47b54
@@ -1557,8 +1561,8 @@ trackedFiles:
     pristine_git_object: c4814649de2fced8089a9c8e1e1af5eb45c84329
   docs/models/components/VermontRegistrationPayload.md:
     id: 97ae1701fe17
-    last_write_checksum: sha1:464ef5741344806239d459c880d80d77ce48d071
-    pristine_git_object: 11cc10d5bce72ba16051f373f0ff287b6de6d42d
+    last_write_checksum: sha1:33b748c80130b0e55bf4b761d02e1326053b68f6
+    pristine_git_object: fc2b3ba06b98d3d4d506645162b87b05c2b08209
   docs/models/components/VermontRegistrationPayloadAmountFees.md:
     id: 34c41655cd0c
     last_write_checksum: sha1:756822b26f3539beaeeef9eee6eb40b55303ab16
@@ -1573,8 +1577,8 @@ trackedFiles:
     pristine_git_object: eb89bfcd626b63bdb31425aa9a6a08a20a7d6042
   docs/models/components/VirginiaRegistrationPayload.md:
     id: 5706ac3d1504
-    last_write_checksum: sha1:4dcd9afa9ac1ee47f0e59a24196760e11bea946f
-    pristine_git_object: 9cae23be6ecd9657a9da041d4725d976b63caf18
+    last_write_checksum: sha1:2d137d601812c1b90ca93165311c90be07bc2101
+    pristine_git_object: 8401dac363ee6a515fe7323cbd1fea8cfdce35d0
   docs/models/components/VirginiaRegistrationPayloadAmountFees.md:
     id: e4bb5932ee0c
     last_write_checksum: sha1:1c46cd3fd5dc55a796ad617e7a12b09eef023437
@@ -1589,8 +1593,8 @@ trackedFiles:
     pristine_git_object: 4f4a4163cfd6a8317806b53aacf4234618516a20
   docs/models/components/WashingtonRegistrationPayload.md:
     id: e3f6e19fd5ab
-    last_write_checksum: sha1:17bd0f8b3a46814d6792d0a3ea4299c91057f0bb
-    pristine_git_object: 4c6eac3a876713fdb09f69def1201cf3ce648985
+    last_write_checksum: sha1:da978e95bdc2bef5346fa30a73242a7c88c3a710
+    pristine_git_object: cde13a33930cdfbd21da2a58a83cffcc9372cddd
   docs/models/components/WashingtonRegistrationPayloadAmountFees.md:
     id: 994d15a675f9
     last_write_checksum: sha1:cb9820470cfa24be98e643f9dfef420468ce4c59
@@ -1601,8 +1605,8 @@ trackedFiles:
     pristine_git_object: 5fe83af30322a33bd73e00ca557a61fb9ef03fd4
   docs/models/components/WestVirginiaRegistrationPayload.md:
     id: 517b1f960f87
-    last_write_checksum: sha1:5251d78c816df53bd31a2e4ff414e5c7ce1b848a
-    pristine_git_object: 989008f27b3c6e126c7906664fa66234e311f115
+    last_write_checksum: sha1:ae571694d00ed098e0ec16a5ecce350715cbac84
+    pristine_git_object: 8d242e4b37065f6dc9b47568bb48b26bf37eb2e7
   docs/models/components/WestVirginiaRegistrationPayloadAmountFees.md:
     id: 3625d608f27c
     last_write_checksum: sha1:c0380d5e1b3a7dae813e71309d4cc0e6b8918a20
@@ -1617,8 +1621,8 @@ trackedFiles:
     pristine_git_object: ed72901b9fde2f465d634af16de79e5f2a0c2613
   docs/models/components/WisconsinRegistrationPayload.md:
     id: 2ec2dce8d706
-    last_write_checksum: sha1:e8bbae0474d48f91cb74026db2f304019056db46
-    pristine_git_object: a6c05bb04dbe3a1b9ca2ec133101ebb350947fa1
+    last_write_checksum: sha1:d7f0250ffa07332688e124cf4a0b6f51c9d7e7e0
+    pristine_git_object: 02d738e850332be755710795711c0778eb21e695
   docs/models/components/WisconsinRegistrationPayloadAmountFees.md:
     id: aaba08e8435b
     last_write_checksum: sha1:59ce215718eb7cebf7645605736ed6951b9250fb
@@ -1633,8 +1637,8 @@ trackedFiles:
     pristine_git_object: 4eab91e770683b74f1780a809c123d43caf0e9fd
   docs/models/components/WyomingRegistrationPayload.md:
     id: 5dc2cb6d86df
-    last_write_checksum: sha1:3e8267e893f48c8c6ebbf7bcd8bc48323318e4d2
-    pristine_git_object: 3feb59e6e18bfe58db6dbf89e3ad8f4b02cc87bc
+    last_write_checksum: sha1:281e32afb483b979214c9d6c937fa40de4e1b317
+    pristine_git_object: 7adf51a18bc2ef05ba603e2b8ffb46d962cf25aa
   docs/models/components/WyomingRegistrationPayloadAmountFees.md:
     id: e8a22b4c11b0
     last_write_checksum: sha1:6792dfa8eeb5f4f495f0208d81118a916bf5723c
@@ -2209,8 +2213,8 @@ trackedFiles:
     pristine_git_object: a32dd40f22ecd3e8c6218a22a55f74d711c71ae2
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:96aed11caa338c9b6e33718de4c6d3686545a1e0
-    pristine_git_object: 6c3ea7913b557126e7249d189b6d8ad32e5a8a7b
+    last_write_checksum: sha1:37bd52d0cc01a0a9e9ed670541abab80c5b69d17
+    pristine_git_object: c8297043667af209957ddf1375c2e043ab3a8fdb
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -2333,8 +2337,8 @@ trackedFiles:
     pristine_git_object: d6e42a8dad25825c6a2dff891177c4618212b23f
   src/main/java/com/kintsugi/taxplatform/SDKConfiguration.java:
     id: d2d740b1dee0
-    last_write_checksum: sha1:3abb7050393daa99cdd78a2d63630e157472e613
-    pristine_git_object: c2566ccf5c1bf4e7b824f7369cd03e38fa13238d
+    last_write_checksum: sha1:46fd272192e99feeec170a7ace427c20f3034321
+    pristine_git_object: 4db5108476b78c223fe6ebc763dcb80c567e8dfb
   src/main/java/com/kintsugi/taxplatform/SecuritySource.java:
     id: 923ddfe2854b
     last_write_checksum: sha1:a4e0b7b8c1ef8eaebcfcda0f19eba648e345b65f
@@ -2377,8 +2381,8 @@ trackedFiles:
     pristine_git_object: 0c895115b024f440f7a8a9ca0e174c1500fb3d61
   src/main/java/com/kintsugi/taxplatform/models/components/AlabamaRegistrationPayload.java:
     id: 5a6e8ff610fd
-    last_write_checksum: sha1:14934e232b80eab6ec273cf1be1bea5eee8c74b9
-    pristine_git_object: 2b646ffbbda6ddb8c17b8cfddcc8687235f91639
+    last_write_checksum: sha1:c16c585ca27f1936498873f58a323d1bca354535
+    pristine_git_object: d66597242681ecb6df2a1de5329e58e0096aa0ba
   src/main/java/com/kintsugi/taxplatform/models/components/AlabamaRegistrationPayloadAmountFees.java:
     id: 382b2e34d46f
     last_write_checksum: sha1:2c4dfd78f2302071195d13231033ea9ce0e88f47
@@ -2397,8 +2401,8 @@ trackedFiles:
     pristine_git_object: e9f2905e8850aaf056eef6b8dd6d74adeb3aaa32
   src/main/java/com/kintsugi/taxplatform/models/components/ArizonaRegistrationPayload.java:
     id: f10bac544292
-    last_write_checksum: sha1:363ba269b823c6a5ba82ab005dca131413dc5d8b
-    pristine_git_object: 73a4b4c008fb16d87808dbba9d34cf6b743220b2
+    last_write_checksum: sha1:560af4f332d1371bc2c4ed88942d9f5b8c715861
+    pristine_git_object: 7711abcbbb5b6d0e1716c3b0565a42903319fdb0
   src/main/java/com/kintsugi/taxplatform/models/components/ArizonaRegistrationPayloadAmountFees.java:
     id: e29b230cd483
     last_write_checksum: sha1:a01c06f886bb2af55f7595f9b0b5fcf3bdada6cf
@@ -2413,8 +2417,8 @@ trackedFiles:
     pristine_git_object: 564fdd8ae7e1c6d50a1b9eefb18e59e283f9b433
   src/main/java/com/kintsugi/taxplatform/models/components/ArkansasRegistrationPayload.java:
     id: e0f63c7c38be
-    last_write_checksum: sha1:700f57f568d78255df4525d76bef50d8659b92b6
-    pristine_git_object: 4428059a4ffe333fe88491e863f0bc929f5ce3b0
+    last_write_checksum: sha1:a9c8a61cb825e820db053d52f926cf8455a79633
+    pristine_git_object: cc6a489ded072df46101e707935190f8805533cc
   src/main/java/com/kintsugi/taxplatform/models/components/ArkansasRegistrationPayloadAmountFees.java:
     id: 2d7c2176b887
     last_write_checksum: sha1:47275e9030fd1a39249ece15c5b193c1fd9888ae
@@ -2529,8 +2533,8 @@ trackedFiles:
     pristine_git_object: 635475644fe155bfcb0bd1c7c5b638be2555ff4f
   src/main/java/com/kintsugi/taxplatform/models/components/CaliforniaRegistrationPayload.java:
     id: 68dcb952b30f
-    last_write_checksum: sha1:7e18252131371563e1e9f7add0305b5042bba800
-    pristine_git_object: b5537daad4002a320a71cc60f6fbaa94e626afe1
+    last_write_checksum: sha1:1b0c04feb676a00383b81be4a0243e55b47a463f
+    pristine_git_object: a3080a20a57c5d1ffb0e3250e08b84e72f3e046b
   src/main/java/com/kintsugi/taxplatform/models/components/CaliforniaRegistrationPayloadAmountFees.java:
     id: fceb01b5e5fb
     last_write_checksum: sha1:d4ce432efdc088fadcfaff5f8ef973791a03c234
@@ -2549,8 +2553,8 @@ trackedFiles:
     pristine_git_object: ba84f84da006488f86c9d6621aa0c7a97dac7800
   src/main/java/com/kintsugi/taxplatform/models/components/ConnecticutRegistrationPayload.java:
     id: d441cb978461
-    last_write_checksum: sha1:dbabbb2f4a0340753820180d8b1991e1bb9ac73e
-    pristine_git_object: 9636fa3daee2096029e941ca983563fc83024620
+    last_write_checksum: sha1:27a6a02047cc92efb5b8b4a0f68bd095b153232a
+    pristine_git_object: 04eda467298863e9261771acd3b8599fefc0c18c
   src/main/java/com/kintsugi/taxplatform/models/components/ConnecticutRegistrationPayloadAmountFees.java:
     id: 6f322708da5b
     last_write_checksum: sha1:ac07c9c9353dc2b25f3ca69978666a9e210833c3
@@ -2657,8 +2661,8 @@ trackedFiles:
     pristine_git_object: f95cb23346f7f1b1b57baf4e16d2a8f0a29abc61
   src/main/java/com/kintsugi/taxplatform/models/components/CustomerJurisdictionSpecificFieldsResponse.java:
     id: 10d2309e9475
-    last_write_checksum: sha1:009402b45db57f7352c0f172e7424e97cf35bed5
-    pristine_git_object: 1d010e4aa544c81b96b5f4ea542dbaf3ac10870b
+    last_write_checksum: sha1:af1e4cb8c95b41f40ee142ff2579d73fab768f0e
+    pristine_git_object: 85df6cc6709acb1d65824f39dcb37e3d3727f5da
   src/main/java/com/kintsugi/taxplatform/models/components/CustomerRead.java:
     id: e83841b5b6ef
     last_write_checksum: sha1:29229b8b47ef297bd7c5f9ad61f6016cc9a409fb
@@ -2681,8 +2685,8 @@ trackedFiles:
     pristine_git_object: 6d86fd3fb54c0e7b7e698d2ef04238ec5f2959cb
   src/main/java/com/kintsugi/taxplatform/models/components/DeregisterRegistrationRequest.java:
     id: 21d1e90d1374
-    last_write_checksum: sha1:e6cac12acde2e2895c4e07e6aaaaedced2faa2d6
-    pristine_git_object: c9e76c1b3be129a3a7baf2a04ff966980ce57a7c
+    last_write_checksum: sha1:97a22746dd16ec3a7118d365809f0c89053a3677
+    pristine_git_object: 3a452160bd1f6c7223f65caf4686e421d5786b1c
   src/main/java/com/kintsugi/taxplatform/models/components/DeregistrationReasonEnum.java:
     id: abb6ee725654
     last_write_checksum: sha1:338b723648b41c3561979cfa31c570a7c7e4f577
@@ -2705,8 +2709,8 @@ trackedFiles:
     pristine_git_object: 97716ffc3cce120f9b1a35d79509b7ae2757b118
   src/main/java/com/kintsugi/taxplatform/models/components/DistrictOfColumbiaRegistrationPayload.java:
     id: ccdbe175fd54
-    last_write_checksum: sha1:a777cb3abdb42061bc22518a53415f5c16189371
-    pristine_git_object: 450f906c588a0f8002155c202b9a04c5a5663e6b
+    last_write_checksum: sha1:f66f986950e5138ec45c8640a93d968bbf2d24dd
+    pristine_git_object: f871ef862eafffc6706705b846b21bdd5c4c0744
   src/main/java/com/kintsugi/taxplatform/models/components/DistrictOfColumbiaRegistrationPayloadAmountFees.java:
     id: 1508e1a1a95f
     last_write_checksum: sha1:3fbdb73c9c27f1f98790704e41c19c9e502eab70
@@ -2729,8 +2733,8 @@ trackedFiles:
     pristine_git_object: ff3bb7701950420fdc3459af6fddce740c8fd83f
   src/main/java/com/kintsugi/taxplatform/models/components/ExemptionSourceEnum.java:
     id: 7bb031d93442
-    last_write_checksum: sha1:a92341e409b2fc9d1a0b78e7137c1b2da4f4a471
-    pristine_git_object: aef3d319c94a819c85230da9fa30093ccadb36bf
+    last_write_checksum: sha1:6db3fe223ef8b5f24785a56583f207786ed9127b
+    pristine_git_object: b2ad15af6a516520acc4a413b061d6679424ae39
   src/main/java/com/kintsugi/taxplatform/models/components/ExemptionStatus.java:
     id: db17a6e92bc0
     last_write_checksum: sha1:1918c202e9d634e731b8e4f53443ae41c1d95f22
@@ -2753,16 +2757,16 @@ trackedFiles:
     pristine_git_object: aed003d32ef688e99fc1d793671a3d257d52554c
   src/main/java/com/kintsugi/taxplatform/models/components/FilingDetailsRead.java:
     id: 1f97fae01086
-    last_write_checksum: sha1:1c57d0816c4bf79ef7f258bb77b0478b932e52eb
-    pristine_git_object: ede865cec7831d9538224db2c09126cdb68d0d84
+    last_write_checksum: sha1:b0e76dc210eaec5161b56f0f1f3a5008964c2204
+    pristine_git_object: 2517c123405faa8683205926b926b74e4a228cfc
   src/main/java/com/kintsugi/taxplatform/models/components/FilingFrequencyEnum.java:
     id: 180dcbb8c3a3
     last_write_checksum: sha1:25b2f26a9d67511ecc4ca29a9be97963aa472555
     pristine_git_object: 2b20de70db3499e59e68914f9a16e9b5f63abd6f
   src/main/java/com/kintsugi/taxplatform/models/components/FilingRead.java:
     id: 8992d2721d0e
-    last_write_checksum: sha1:6b7c64d62e941a99f66d7207550e87f9c09f3591
-    pristine_git_object: ba03cd0088b3d92a1d5274f3cb54cb5913345e0f
+    last_write_checksum: sha1:508b0e7e03c958d5318d30dd320c78704fe53e1d
+    pristine_git_object: 6f043d49603577b187788527c83e629f1dfd7f2a
   src/main/java/com/kintsugi/taxplatform/models/components/FilingStatusEnum.java:
     id: fc1307d7c07a
     last_write_checksum: sha1:311fe39ff8c83047faa533f16a5c4b63dcbe2528
@@ -2777,8 +2781,8 @@ trackedFiles:
     pristine_git_object: 6fcf4ae57fbca7b0357793aaf5eb456e42b6caac
   src/main/java/com/kintsugi/taxplatform/models/components/FloridaRegistrationPayload.java:
     id: c45c7236817c
-    last_write_checksum: sha1:35220765ba77fca2c295754e6693e0c4574f9715
-    pristine_git_object: f058cd91deaa7387a175d23ddb63b0bf4569f832
+    last_write_checksum: sha1:0fbe01e5a997edc6f09a4daf8c5819ff980b30c0
+    pristine_git_object: 3273d02c4c2f9ea10d993e80553b50ca2dfd9775
   src/main/java/com/kintsugi/taxplatform/models/components/FloridaRegistrationPayloadAmountFees.java:
     id: 2b8ba182c758
     last_write_checksum: sha1:92952d4d65d4fdabb65ebcb272991083981f017d
@@ -2789,8 +2793,8 @@ trackedFiles:
     pristine_git_object: bd5ec4b71a88e382380a4cf5c789c0c117c445cd
   src/main/java/com/kintsugi/taxplatform/models/components/GeorgiaRegistrationPayload.java:
     id: d7d003caf6be
-    last_write_checksum: sha1:74c2453d9ad9dbc6abebce954726cc7d255a2d23
-    pristine_git_object: 6da248377edb1859424c302c33b8eaf9a7110c75
+    last_write_checksum: sha1:da8e34a9de3e8e698c7bb5b1367b920f9a7f6edd
+    pristine_git_object: d6aff190a104cea8ff7076e375a281c24c80fc78
   src/main/java/com/kintsugi/taxplatform/models/components/GeorgiaRegistrationPayloadAmountFees.java:
     id: f35a18aca244
     last_write_checksum: sha1:3eedc2bd3d2d63627700a712a744549f4cc5929c
@@ -2805,8 +2809,8 @@ trackedFiles:
     pristine_git_object: ffe023ec0334c639762bfcd8e9721e841e30d9d0
   src/main/java/com/kintsugi/taxplatform/models/components/HawaiiRegistrationPayload.java:
     id: 9768e24c4203
-    last_write_checksum: sha1:84dd70880588c7f67cb7aa50bcbc4bf795787ceb
-    pristine_git_object: 8960024e82aff69aed707979f799aeab63a51348
+    last_write_checksum: sha1:7f8eddb3af8ce4c3aba56ceb2d640dcc31d197bf
+    pristine_git_object: 735322ad1efb4dbf1ad4ba1749f430412aa46544
   src/main/java/com/kintsugi/taxplatform/models/components/HawaiiRegistrationPayloadAmountFees.java:
     id: 59a64d0c8319
     last_write_checksum: sha1:c95e7f3a40deb547790987131cc7684995fefcf5
@@ -2821,8 +2825,8 @@ trackedFiles:
     pristine_git_object: 0cd584578c2207bad6ca7b460eba7f008338fa6c
   src/main/java/com/kintsugi/taxplatform/models/components/IdahoRegistrationPayload.java:
     id: fcdeb22badca
-    last_write_checksum: sha1:04c7beeaacc3a90ab440a3d24fa3337e07685015
-    pristine_git_object: 4485ccc4e097b7364c76f9ca5193791844b05218
+    last_write_checksum: sha1:96a1a3f068d58f66a0a24cdfb5cde13fc1f86201
+    pristine_git_object: e42e3d3ac6cc6ede5fce49b8e1afd4e33d3c3f78
   src/main/java/com/kintsugi/taxplatform/models/components/IdahoRegistrationPayloadAmountFees.java:
     id: 16f648730e2a
     last_write_checksum: sha1:6b28050c82ffb6f0f1f67cf40eb392f56ea26ab2
@@ -2837,8 +2841,8 @@ trackedFiles:
     pristine_git_object: 2f39a1db86e2e010fb4c50d0cdc3c10fcc2d7fb4
   src/main/java/com/kintsugi/taxplatform/models/components/IllinoisRegistrationPayload.java:
     id: 1171ee202952
-    last_write_checksum: sha1:c0f2fe04a4b024b341a7d11e8ee8149e528cfedc
-    pristine_git_object: 43e351a5d85e4a2dd44284126eda2bc94f3765f5
+    last_write_checksum: sha1:1b5162a8638f997d6024305877d1800dae8b8546
+    pristine_git_object: b00b57db4656be1ccc7ba5c43864b711ffec9bfc
   src/main/java/com/kintsugi/taxplatform/models/components/IllinoisRegistrationPayloadAmountFees.java:
     id: 14b55640f8df
     last_write_checksum: sha1:045a37721c976a2cdd147bdd753d8bb8f4df15b7
@@ -2853,8 +2857,8 @@ trackedFiles:
     pristine_git_object: 1c1f45a8955f5ccb7009c725400cb571d2d7acfe
   src/main/java/com/kintsugi/taxplatform/models/components/IndianaRegistrationPayload.java:
     id: 75d0fa78077a
-    last_write_checksum: sha1:7de96034c2c54907f2cdaf4d792d3a44c6825d9b
-    pristine_git_object: a143c86289a0d6e8885f37fc648075bfb604b687
+    last_write_checksum: sha1:febc0d107782be5af4dbfb5f5acdd2b8bb4a4b10
+    pristine_git_object: f956642a275619dcf53ca2bd3272ea3689502f38
   src/main/java/com/kintsugi/taxplatform/models/components/IndianaRegistrationPayloadAmountFees.java:
     id: 2548b8fafc7c
     last_write_checksum: sha1:703cf9010a110528cbaec93fd073f09740bc4162
@@ -2869,8 +2873,8 @@ trackedFiles:
     pristine_git_object: d444424b2a4d368072718e880af215e3ae41bbfd
   src/main/java/com/kintsugi/taxplatform/models/components/IowaRegistrationPayload.java:
     id: d74bfcc2ef4d
-    last_write_checksum: sha1:3d5808f84070df866ba7e2df321458ef89cd5853
-    pristine_git_object: b209787b4117725844e6a6db77752612ba1745ef
+    last_write_checksum: sha1:e8cf5805ff653b29a4423ac029d6b9f064c2c263
+    pristine_git_object: 62cebcd2d2bb5895299b29ca88e2ba873f02fbe9
   src/main/java/com/kintsugi/taxplatform/models/components/IowaRegistrationPayloadAmountFees.java:
     id: 2db3e6f1ca16
     last_write_checksum: sha1:fc0a533866ce03d9eae2b2953a6737192da59d4d
@@ -2889,8 +2893,8 @@ trackedFiles:
     pristine_git_object: 467bfa90458e6ca616b48aefbf0c0285d5867e82
   src/main/java/com/kintsugi/taxplatform/models/components/KansasRegistrationPayload.java:
     id: 3e07fc26e0ae
-    last_write_checksum: sha1:15dd0627aae1a5a895165b73ddcb047ac639c707
-    pristine_git_object: 68a9c617bc896a4e7c645a80fef99e381a3ee9b0
+    last_write_checksum: sha1:e5c88a949f5b363c6450f073d0d7364d9e53167b
+    pristine_git_object: f3c46609e7ba3edbff4bed4cb6ccc32956b0f6d0
   src/main/java/com/kintsugi/taxplatform/models/components/KansasRegistrationPayloadAmountFees.java:
     id: c47d7b8a86a9
     last_write_checksum: sha1:ed6bb33f1dcc48b4aca1ecde2f5a19b5f0a4efc5
@@ -2905,8 +2909,8 @@ trackedFiles:
     pristine_git_object: 8e00e298d94a41422e9940151c81c34458ee4311
   src/main/java/com/kintsugi/taxplatform/models/components/KentuckyRegistrationPayload.java:
     id: b502f991aab2
-    last_write_checksum: sha1:cb101bc563b18f6a69176e1ce2f602eb9b54e79b
-    pristine_git_object: 2c09a5ec69373c031d10de96651000ba36c93801
+    last_write_checksum: sha1:09c4a812ccf13d8755284f863ebc22cc2923ceea
+    pristine_git_object: 5c55a92730c8ff57548b02bebd50f14417e6bd08
   src/main/java/com/kintsugi/taxplatform/models/components/KentuckyRegistrationPayloadAmountFees.java:
     id: 7bb443611235
     last_write_checksum: sha1:f31ec4a7ddc3416bc829bd079e68be9d39623e72
@@ -2933,8 +2937,8 @@ trackedFiles:
     pristine_git_object: 24f5c2848247aff18078e0f8df9cbd73bebfcbfb
   src/main/java/com/kintsugi/taxplatform/models/components/LouisianaRegistrationPayload.java:
     id: 62b7bdaeb0d4
-    last_write_checksum: sha1:71885cd5b338189003e74cfdb2d70559ab4cc5d9
-    pristine_git_object: d5df723eb4f972a050b7b974430f345ada8a9648
+    last_write_checksum: sha1:21fc4aa083fc5ec08fd3885e5bd8c3d5b4f91af6
+    pristine_git_object: 7e952043c79c38b7ca68513bad9929bcce99b76c
   src/main/java/com/kintsugi/taxplatform/models/components/LouisianaRegistrationPayloadAmountFees.java:
     id: 0b487d531c07
     last_write_checksum: sha1:1570893d363565cd20a6443c62fe039e86df3437
@@ -2945,8 +2949,8 @@ trackedFiles:
     pristine_git_object: 3457e457d3365746975015bcd32053e52408fcef
   src/main/java/com/kintsugi/taxplatform/models/components/MaineRegistrationPayload.java:
     id: 2a940b820fc4
-    last_write_checksum: sha1:52156cb83e44f8bc10fb12489ffd678f56baf2c5
-    pristine_git_object: e2fb788406edf9815040aff436c0abb246bda695
+    last_write_checksum: sha1:093591e30401393da06b3f93dbadd67ba587108e
+    pristine_git_object: 62e71c3d8cddc6d14466375c9c6befbeefb74870
   src/main/java/com/kintsugi/taxplatform/models/components/MaineRegistrationPayloadAmountFees.java:
     id: 896ace62dc54
     last_write_checksum: sha1:6864b4f001c5b56ca25031bd5c9ab290ccc2ccbd
@@ -2957,8 +2961,8 @@ trackedFiles:
     pristine_git_object: f8438dd86c552a48b039fa95da7ac56adee1e422
   src/main/java/com/kintsugi/taxplatform/models/components/MarylandRegistrationPayload.java:
     id: cdf48aa94e88
-    last_write_checksum: sha1:b485bcdb6671edb6ac84b748e99bbdd5c7ea4965
-    pristine_git_object: c8faeacdad5d6fbe9d763aa84651000ac6f1260d
+    last_write_checksum: sha1:fc65263aed4159258d2a726326722d76e60e0829
+    pristine_git_object: daf08b4689075088246e5e08b6b01af4524ef614
   src/main/java/com/kintsugi/taxplatform/models/components/MarylandRegistrationPayloadAmountFees.java:
     id: 2978394c6b96
     last_write_checksum: sha1:bd3b0ec1482261acc6797e3118029da2f48d6e9e
@@ -2969,8 +2973,8 @@ trackedFiles:
     pristine_git_object: 4ca8161264a35f20054ecd4629fae1c330ff9df9
   src/main/java/com/kintsugi/taxplatform/models/components/MassachusettsRegistrationPayload.java:
     id: 6f1871183e40
-    last_write_checksum: sha1:fd8b8ef7dcdd253b61ac49bdba67b3eaf7461627
-    pristine_git_object: bc0671ac693dbeb57997fb1546db1338f207b2e5
+    last_write_checksum: sha1:daf31ff5e9393506348a4a6c6a909850d7b53829
+    pristine_git_object: e85a576aa1d5595f831330208837a27693d94235
   src/main/java/com/kintsugi/taxplatform/models/components/MassachusettsRegistrationPayloadAmountFees.java:
     id: 29a6f424ceda
     last_write_checksum: sha1:9e1a4652c0d50c3fd309e9893cdcadbe80dce62d
@@ -2985,8 +2989,8 @@ trackedFiles:
     pristine_git_object: e955b3e16ee71ae02be1c041e0721bd513ca70e8
   src/main/java/com/kintsugi/taxplatform/models/components/MichiganRegistrationPayload.java:
     id: 216a4d873747
-    last_write_checksum: sha1:ed12756468b3da21f33285d80cb985a1a22040f7
-    pristine_git_object: 5aa950b13b0e1493b6aef63a899b09e39e3f34ac
+    last_write_checksum: sha1:1b38663954e55cb69d0ef91bde7484dcaba6552e
+    pristine_git_object: 73d6b2ad303e11556d0b7af826abdf438ef31d5e
   src/main/java/com/kintsugi/taxplatform/models/components/MichiganRegistrationPayloadAmountFees.java:
     id: 45ff44d3a0ec
     last_write_checksum: sha1:f06f95f548a57bf8a10e90fd465a5006a3f6e041
@@ -3001,8 +3005,8 @@ trackedFiles:
     pristine_git_object: 7906ce67deb8a463fa077109785074f78ccd0cbc
   src/main/java/com/kintsugi/taxplatform/models/components/MinnesotaRegistrationPayload.java:
     id: f7d2e9848505
-    last_write_checksum: sha1:0f6277370bea2a288f122375d2fd20d4e0e0eef5
-    pristine_git_object: d518991b8c9c47714c6bc827a56c6e1d506fea1a
+    last_write_checksum: sha1:b67ba786f5d2fb16117c3da1ac22fdea9586d1ab
+    pristine_git_object: db4bc5dbacdf9acf95a17660233cc7084812f189
   src/main/java/com/kintsugi/taxplatform/models/components/MinnesotaRegistrationPayloadAmountFees.java:
     id: d87cca3bb492
     last_write_checksum: sha1:8cd0887698b983824591ee01f6f9c93ac256a389
@@ -3017,8 +3021,8 @@ trackedFiles:
     pristine_git_object: 4aaa67ec276f6ba2e5b483656925f739fe1605be
   src/main/java/com/kintsugi/taxplatform/models/components/MississippiRegistrationPayload.java:
     id: 5f655ee8efa7
-    last_write_checksum: sha1:d1dd1fcad25c3ea5a04bb121971b98130d465b27
-    pristine_git_object: 5f89ca7ccd73f62e63b25a255b98fff92ac222b0
+    last_write_checksum: sha1:2392e90225c1d75f66210b2cb66c038a0ced6e21
+    pristine_git_object: f890d870771984b2b113ba4bea5ff0f8b46d08c9
   src/main/java/com/kintsugi/taxplatform/models/components/MississippiRegistrationPayloadAmountFees.java:
     id: 593971f135fb
     last_write_checksum: sha1:ab15d9120132b97b4f0ef9dccf6f0747e8ab8a57
@@ -3033,8 +3037,8 @@ trackedFiles:
     pristine_git_object: 34aada51a550f7b2765a292a5d13d542b4fec4f1
   src/main/java/com/kintsugi/taxplatform/models/components/MissouriRegistrationPayload.java:
     id: 5866c6e82014
-    last_write_checksum: sha1:c5b546561ecafccb9432bef5a7b3d89d64ed6a35
-    pristine_git_object: e6b13d15fc1a9fe97af04a849f93324e2c9b9937
+    last_write_checksum: sha1:4e2a77e6b93d2e30f2c4b8b611183b49f4788581
+    pristine_git_object: 89e624174966885306f5a94f14f1a399f39732b7
   src/main/java/com/kintsugi/taxplatform/models/components/MissouriRegistrationPayloadAmountFees.java:
     id: 3f82c1720dcf
     last_write_checksum: sha1:6e1f62e3f3188b7d8d67c9950b5c86761ac74c84
@@ -3049,8 +3053,8 @@ trackedFiles:
     pristine_git_object: 39467e32497572c2f6c56456849154e24f7b159d
   src/main/java/com/kintsugi/taxplatform/models/components/NebraskaRegistrationPayload.java:
     id: 2ec5a49905a0
-    last_write_checksum: sha1:71ba92264f8b940275baa9faea67361b049e149a
-    pristine_git_object: 066b7bac15c535c1eed5d40eb2351679a8cfb858
+    last_write_checksum: sha1:5d862ded50ff22f865b34fb8dcd21c54c2cd1ff3
+    pristine_git_object: 69efb8392def36fee623b71653d2ef7652ade334
   src/main/java/com/kintsugi/taxplatform/models/components/NebraskaRegistrationPayloadAmountFees.java:
     id: b5a521d5cb8a
     last_write_checksum: sha1:f85d45d906c3b8311c72da46151edbdb0b76ec6a
@@ -3065,8 +3069,8 @@ trackedFiles:
     pristine_git_object: 980c25674c6d0009fc25c5b0181df598e3a85b15
   src/main/java/com/kintsugi/taxplatform/models/components/NevadaRegistrationPayload.java:
     id: 7f4ba409150a
-    last_write_checksum: sha1:df383f591b8ce839e8572685141822ddd2c1b21f
-    pristine_git_object: b45f9731b162112d5e78dccf20fdc5d7c2a4676e
+    last_write_checksum: sha1:fedabbf290333a6cca8f033de291d0792be3783b
+    pristine_git_object: bf7e0c3eddc1054e4aed494fec2027384eda88e7
   src/main/java/com/kintsugi/taxplatform/models/components/NevadaRegistrationPayloadAmountFees.java:
     id: b47442130a52
     last_write_checksum: sha1:3195a4a2c25e85e01594f2cc79b713c0ad6555f3
@@ -3077,8 +3081,8 @@ trackedFiles:
     pristine_git_object: 5b4a12367a3cb0b18e9c8b407942fe5de2f557da
   src/main/java/com/kintsugi/taxplatform/models/components/NewJerseyRegistrationPayload.java:
     id: 6330eecf5d0e
-    last_write_checksum: sha1:76772ea9211f3a226ec16ef084f16fb51dd1130c
-    pristine_git_object: f17dd3d492fbf35f652133f2e56ee6677961590a
+    last_write_checksum: sha1:8b08545e56ffcf432fc346b4e7ce47b90a5c25da
+    pristine_git_object: d76627e562f0cb2f6c148ea9344b8f54df950085
   src/main/java/com/kintsugi/taxplatform/models/components/NewJerseyRegistrationPayloadAmountFees.java:
     id: e58af0867be3
     last_write_checksum: sha1:520be1a05429c6341dd00e60a7ec2ab4ce6554c8
@@ -3089,8 +3093,8 @@ trackedFiles:
     pristine_git_object: 4771423fb7cc795eddd51e70510a71cd35d55165
   src/main/java/com/kintsugi/taxplatform/models/components/NewMexicoRegistrationPayload.java:
     id: 31dd126ba3c1
-    last_write_checksum: sha1:2fe782763cc91496f78fd30bcc3d44c17f0af23b
-    pristine_git_object: 1a7a76db5da0556719ac737c956499f76bbcf830
+    last_write_checksum: sha1:9d6c687c27b68eb685b2f361b9c5d49db2f568b3
+    pristine_git_object: 6d91900b77663c5abc8fdada5cb00ecf8273102e
   src/main/java/com/kintsugi/taxplatform/models/components/NewMexicoRegistrationPayloadAmountFees.java:
     id: 2b8a00828608
     last_write_checksum: sha1:8435046b32923ec15ad31490d1230c9273301d4a
@@ -3101,16 +3105,16 @@ trackedFiles:
     pristine_git_object: 4c41431014deffc122a183335a58b803e6153217
   src/main/java/com/kintsugi/taxplatform/models/components/NewYorkRegistrationPayload.java:
     id: eee1a4a8206f
-    last_write_checksum: sha1:8a8ea55d1704626781da2e052a66a98ebec01d98
-    pristine_git_object: c118861a1fe36907557c2b7339b6df62e205a4df
+    last_write_checksum: sha1:05d5e2c7ff9efac9d0c87a0dcdb460649eb7fe89
+    pristine_git_object: 0d5a367ec8da6d95fc7ec30aa1191853d06c6db0
   src/main/java/com/kintsugi/taxplatform/models/components/NewYorkRegistrationPayloadAmountFees.java:
     id: 259f1c6f875e
     last_write_checksum: sha1:b6121944fe783fb72b5c41186387215252fb8e6c
     pristine_git_object: 6e00640b91af7fc751dfa21e0f93fcfc6a5d84f1
   src/main/java/com/kintsugi/taxplatform/models/components/NexusResponse.java:
     id: 6f05304093ab
-    last_write_checksum: sha1:ab27ab92f078aff32ae5371ffc9f409ce7bea33a
-    pristine_git_object: 9f65a918306dc94ddd0291972a94d258a03a3ed0
+    last_write_checksum: sha1:b24e83e633caff3de56414146c1ab730ca6e5508
+    pristine_git_object: a941eda78cc55763845c92c31cebbe802500c7fb
   src/main/java/com/kintsugi/taxplatform/models/components/NexusStateEnum.java:
     id: d8f03b0c62cf
     last_write_checksum: sha1:96210fdb7ca5d6e208641b761ab009241a2e2ea9
@@ -3129,8 +3133,8 @@ trackedFiles:
     pristine_git_object: 6f4c5f223d05f600a6c104eb8b95e4b07e0ee79a
   src/main/java/com/kintsugi/taxplatform/models/components/NorthCarolinaRegistrationPayload.java:
     id: 8ad33daed561
-    last_write_checksum: sha1:2062da23419653fc2ab6c28cb534e632c9ff15ea
-    pristine_git_object: c1fe5790c696b1cf9877def04a7a894dc578bf0d
+    last_write_checksum: sha1:8ed9a9d15af3d6aca91128459010c3d60f6b24ad
+    pristine_git_object: b5d1f53cb552f680ae5c5329607b3aab3e732022
   src/main/java/com/kintsugi/taxplatform/models/components/NorthCarolinaRegistrationPayloadAmountFees.java:
     id: 2e15c965392c
     last_write_checksum: sha1:33e19bef19ef9881672a3a2e330d937dcd571d3d
@@ -3141,8 +3145,8 @@ trackedFiles:
     pristine_git_object: 8c7aad268c84d31f847e94cb1b005dc2970190e7
   src/main/java/com/kintsugi/taxplatform/models/components/NorthDakotaRegistrationPayload.java:
     id: 99113682dab4
-    last_write_checksum: sha1:fd1bc49ebb80e0bb5dbd82301226ba517e3efd9f
-    pristine_git_object: e3dba35576194cbc9b7c04d1866da537d78f211d
+    last_write_checksum: sha1:8951c4bd00a954b5f7b555d9d36056853280eb79
+    pristine_git_object: 8ac7deb905236a2357cc65398373c7612c13f336
   src/main/java/com/kintsugi/taxplatform/models/components/NorthDakotaRegistrationPayloadAmountFees.java:
     id: 03aed7695af7
     last_write_checksum: sha1:c06382b6f2383476d1214eb7c31d2f0c589b730e
@@ -3157,8 +3161,8 @@ trackedFiles:
     pristine_git_object: 3a61aad92e6eed25e090f9f83a0ccf8e87081b97
   src/main/java/com/kintsugi/taxplatform/models/components/OhioRegistrationPayload.java:
     id: b7ab679466a8
-    last_write_checksum: sha1:b5eaa7528b2cc711c3ea33edf62dccb2f7408e4e
-    pristine_git_object: e6046828cd22d99ee35c07a3a286835fed01a902
+    last_write_checksum: sha1:df3fa8ce16159b2f67f7b36f0290872a37347b05
+    pristine_git_object: 3df4a0fabb979b321933344737643fa7afb1778b
   src/main/java/com/kintsugi/taxplatform/models/components/OhioRegistrationPayloadAmountFees.java:
     id: 2c5d96dab42d
     last_write_checksum: sha1:c6aded72f0d54044fbd9d91c6542a5fe5d7d783d
@@ -3173,8 +3177,8 @@ trackedFiles:
     pristine_git_object: 0c0f24c04320b0e949d9f01e63fa7b731341bd7a
   src/main/java/com/kintsugi/taxplatform/models/components/OklahomaRegistrationPayload.java:
     id: 686a5d23218b
-    last_write_checksum: sha1:16c32ca0f4a9ef0c12895382a5c2c8c9848c015f
-    pristine_git_object: 88099d70150a2baf95905f415175729e0a99cc15
+    last_write_checksum: sha1:ad73a221f3b8d234045ce1c37b7f7ac73c75ab4a
+    pristine_git_object: dc614dea02271babd190ef9b550e10e8c0da3ad3
   src/main/java/com/kintsugi/taxplatform/models/components/OklahomaRegistrationPayloadAmountFees.java:
     id: a40f61d22b39
     last_write_checksum: sha1:4fe03c679a2d7bfcde19508c914c39fbfcad58a9
@@ -3241,8 +3245,8 @@ trackedFiles:
     pristine_git_object: ac499d3f86587618c92ebb5706bff2069cdeb5b5
   src/main/java/com/kintsugi/taxplatform/models/components/PennsylvaniaRegistrationPayload.java:
     id: aeddccedf956
-    last_write_checksum: sha1:cfc30db798909b611edb928d476e318725df56af
-    pristine_git_object: 9227da8163a8344e22ceb07f57b288d83a75815f
+    last_write_checksum: sha1:9049c540032ee3aafb290d9b447c3be40c6ab3eb
+    pristine_git_object: 3498edcfc65e2621d2b82a410ce97ada19e11a56
   src/main/java/com/kintsugi/taxplatform/models/components/PennsylvaniaRegistrationPayloadAmountFees.java:
     id: deb85bed8e52
     last_write_checksum: sha1:004680f9d0804994b117e1d68ad37d1268e35562
@@ -3333,8 +3337,8 @@ trackedFiles:
     pristine_git_object: 762d50c6a361e695861bc2c878bf207f5eb59d97
   src/main/java/com/kintsugi/taxplatform/models/components/RegistrationCreatePayload.java:
     id: 139f61c9a40f
-    last_write_checksum: sha1:6408485d1c69e36490658b0703840136590d51ee
-    pristine_git_object: 2dc3219e6b5f1029cb049c71cc9fac9f8e585a0a
+    last_write_checksum: sha1:501de37438f3cd3a3ba86d63e7d9d3021465a729
+    pristine_git_object: 27a115f8ff14f3e672946f5b3406445b33aee163
   src/main/java/com/kintsugi/taxplatform/models/components/RegistrationCreatePayloadAmountFees.java:
     id: 97ee185ca8a7
     last_write_checksum: sha1:6a7f89a4b1994dde661706ca4627e40cf11d186e
@@ -3343,14 +3347,18 @@ trackedFiles:
     id: 1208b923b0d9
     last_write_checksum: sha1:df407d1dee259d520bd37a6e1d509e034b8a39bf
     pristine_git_object: 888ee5a48c7af318676b37341589756d43d0c2e9
+  src/main/java/com/kintsugi/taxplatform/models/components/RegistrationObligationRead.java:
+    id: b55fd0fbfa1f
+    last_write_checksum: sha1:49b186a5b264262cdcb77e31e02a274c934d1594
+    pristine_git_object: d315bab6d8280a452dbfc6bb4a335cc604bfd5f5
   src/main/java/com/kintsugi/taxplatform/models/components/RegistrationRead.java:
     id: a569500c003f
-    last_write_checksum: sha1:7dfd53961c22650de5376ef1cccc13946603990f
-    pristine_git_object: 18c869226f629246f9d6cd0db931e30af01cacbb
+    last_write_checksum: sha1:c1435890f6a3e81b0983d2bb164467b070f5451f
+    pristine_git_object: 9dfe5c6c6ba31bd4cb26355cbbde3491e988fd49
   src/main/java/com/kintsugi/taxplatform/models/components/RegistrationReadWithPassword.java:
     id: 7dccb04afd3a
-    last_write_checksum: sha1:a16041de6f20a989f38905428da9db76a4a5d16f
-    pristine_git_object: 11106d997a3c34f9ec78381799c128c84d6c12e9
+    last_write_checksum: sha1:815e0346e16265a715cf8635007308fdf2f70315
+    pristine_git_object: cd3703aa0a15d5a29d6676003086a9e43e107d1b
   src/main/java/com/kintsugi/taxplatform/models/components/RegistrationStatusEnum.java:
     id: 8405a37f3414
     last_write_checksum: sha1:fff6fd14ebc038c07a00ba80903e62c7c06808f2
@@ -3377,8 +3385,8 @@ trackedFiles:
     pristine_git_object: 245b0691aa9853066da442351f96f7bff5cc63aa
   src/main/java/com/kintsugi/taxplatform/models/components/RhodeIslandRegistrationPayload.java:
     id: f0cb61655e8f
-    last_write_checksum: sha1:a95b8ebda67775e8aed1d88db237d2b64664b26f
-    pristine_git_object: d224f45d073f233b7930c00008bbf22a6ceecea7
+    last_write_checksum: sha1:fe0a5d2824a94080f2a2f6cc95d44b8790530099
+    pristine_git_object: 3776ebe1a1cc2da86d1617e1221bbae30686ccec
   src/main/java/com/kintsugi/taxplatform/models/components/RhodeIslandRegistrationPayloadAmountFees.java:
     id: d2787023d201
     last_write_checksum: sha1:4ccc363e70fb472247bb549a4de33c2e2ac3f847
@@ -3397,16 +3405,16 @@ trackedFiles:
     pristine_git_object: 4095ee7acebd1278a6e006df852d562967a62015
   src/main/java/com/kintsugi/taxplatform/models/components/SourceEnum.java:
     id: 223ee7be8c5f
-    last_write_checksum: sha1:d87b5ec75bfb937ce83b55f1afadf91648c44243
-    pristine_git_object: 1defb8edb565777448e250cfdb316e67f545fbba
+    last_write_checksum: sha1:88ad5f59d83937176c431326f564c546ecdadbc1
+    pristine_git_object: 681b20780933cc1e99a70a3a0aacc59f10688f0c
   src/main/java/com/kintsugi/taxplatform/models/components/SouthCarolinaFields.java:
     id: a8b6833682a6
     last_write_checksum: sha1:33975c726f248de38499fc92b4627a7f4d088d5c
     pristine_git_object: 73e93825bfdc1c9f11769ffaeef0551ec361c4af
   src/main/java/com/kintsugi/taxplatform/models/components/SouthCarolinaRegistrationPayload.java:
     id: e1e1a072bd36
-    last_write_checksum: sha1:e2c030a375fd0ab1fbc7a6806a14b9e42188fb6d
-    pristine_git_object: e53401e94698c94db8227dc5a27e68bbecbca7ba
+    last_write_checksum: sha1:a1a93531a55c87389d498b13034f4a204baf51d5
+    pristine_git_object: 05cb63029e8ae6906aa24679a6801a1b48bf1b07
   src/main/java/com/kintsugi/taxplatform/models/components/SouthCarolinaRegistrationPayloadAmountFees.java:
     id: 1ebe8e429bdc
     last_write_checksum: sha1:e70be27ad4e0f8355cdc441ece8806611adec926
@@ -3417,8 +3425,8 @@ trackedFiles:
     pristine_git_object: e8fac1214bfdf58e755a8f56c58891c0dc3dd91f
   src/main/java/com/kintsugi/taxplatform/models/components/SouthDakotaRegistrationPayload.java:
     id: ff13ac206f93
-    last_write_checksum: sha1:b1df200ed66e26e0f7cd6f0997ba787cebcf4451
-    pristine_git_object: 8f4335384d847ffedeef35888aaa43a6b687c533
+    last_write_checksum: sha1:13321d0db0e5491ed2e1bdfd861dcf5f03ca54ca
+    pristine_git_object: e8bb7fd8418d76e46dee1f25bdec173677da5fde
   src/main/java/com/kintsugi/taxplatform/models/components/SouthDakotaRegistrationPayloadAmountFees.java:
     id: ed6e0765082b
     last_write_checksum: sha1:5e1f60fceac844ffe8815d1336323fe225c57674
@@ -3473,16 +3481,16 @@ trackedFiles:
     pristine_git_object: f2a5ac41287c28ef78ff106ecd1bd968077fef70
   src/main/java/com/kintsugi/taxplatform/models/components/TaxTypeEnum.java:
     id: 0be4278fd568
-    last_write_checksum: sha1:407805e0bff989846758f6628a86f3f6f1cea239
-    pristine_git_object: c8f0b8677b27ca268bd3fecd7237891c4df4aee7
+    last_write_checksum: sha1:8a37b802c6b9bbcb96aaaa788d29bcb77fd3110e
+    pristine_git_object: ccc6f935164e1424001f1b22c75bc9133eed61f4
   src/main/java/com/kintsugi/taxplatform/models/components/TennesseeFields.java:
     id: f722b2836ae4
     last_write_checksum: sha1:ddd359c86ab35f7709030e7b759a90d88e32cfd6
     pristine_git_object: 9f1b8ffb9203b2976439287700dd2ab17b05e7d2
   src/main/java/com/kintsugi/taxplatform/models/components/TennesseeRegistrationPayload.java:
     id: e81603f5ef1e
-    last_write_checksum: sha1:7aead1a9764d0ecb5fcc4b26cfffb58890ee79f6
-    pristine_git_object: fead6fd5f804c83f6f37e9a906ca747b1f13e875
+    last_write_checksum: sha1:bdbef3d24405f90a3f0f60725ed5f98d1b29576f
+    pristine_git_object: 355a8199a65c24d91e77084bce02a0f0930e2bf4
   src/main/java/com/kintsugi/taxplatform/models/components/TennesseeRegistrationPayloadAmountFees.java:
     id: 44e2ff8510fb
     last_write_checksum: sha1:e2e6a76be10d9642437e565115eba1d676530508
@@ -3497,8 +3505,8 @@ trackedFiles:
     pristine_git_object: a8cca300ecb6bef147aa2261fd4f7f47f89d7a3b
   src/main/java/com/kintsugi/taxplatform/models/components/TexasRegistrationPayload.java:
     id: 83b82753ed1d
-    last_write_checksum: sha1:5dda09d8bd4f6f5127ff0e076d893e8bd4ca041e
-    pristine_git_object: ffc03a05a745289705ff7ea896847363fd25c6d1
+    last_write_checksum: sha1:d7604f2f35a534cdcee584d9b0d788932ce9f3ee
+    pristine_git_object: a107ac2bc8064c7a39be67c3bb5a32e273b96392
   src/main/java/com/kintsugi/taxplatform/models/components/TexasRegistrationPayloadAmountFees.java:
     id: 4081cd9af039
     last_write_checksum: sha1:0a4d351fcef9850cd1a15ea47474b38b612b3aa9
@@ -3585,8 +3593,8 @@ trackedFiles:
     pristine_git_object: 8c0b4a255960657572be272138955a3b0061b548
   src/main/java/com/kintsugi/taxplatform/models/components/TransactionEstimatePublicRequest.java:
     id: d83d1cfa79a3
-    last_write_checksum: sha1:d19472302f9add6403525c69973099fb37d5ce57
-    pristine_git_object: 18a491933481aa0b8e1c470163dc7474e6d5955f
+    last_write_checksum: sha1:da059a4f968f3e3c1bf235ffe431ff047dd44d2f
+    pristine_git_object: b3e153eb90473817739c974d558b87476c903844
   src/main/java/com/kintsugi/taxplatform/models/components/TransactionEstimatePublicRequestAddress.java:
     id: cb96ade88b7d
     last_write_checksum: sha1:dd5038ca1c34c92ae273aa818fdcfbb5a29fc439
@@ -3737,12 +3745,12 @@ trackedFiles:
     pristine_git_object: 230fdc8918f7446f9806f0b2401e85a834aa8957
   src/main/java/com/kintsugi/taxplatform/models/components/TransactionItemRead.java:
     id: ae56da1efa9b
-    last_write_checksum: sha1:08f0d2dc90e5346018b34c293c31faed34f079e3
-    pristine_git_object: 6e752de90e574c95cdfab668c98c68b49525475e
+    last_write_checksum: sha1:4896d9d9a0c26d378f0c8ffdcb9569ef6975d95f
+    pristine_git_object: c92d031f1a152a7483a49cef57a9054810350d01
   src/main/java/com/kintsugi/taxplatform/models/components/TransactionPublicRequest.java:
     id: 08703cbf3dc5
-    last_write_checksum: sha1:82c07f3a1ded0ec3a23402ac3b6e379d45e138fa
-    pristine_git_object: 6e82187502584c24c01b2328a548bad401daf0cb
+    last_write_checksum: sha1:ffeb7cf2c1ec42aa9e4eddff4e565609b5f07516
+    pristine_git_object: e67f76f31ee024aac99b35295da650b0ebce5a75
   src/main/java/com/kintsugi/taxplatform/models/components/TransactionPublicRequestTaxRateCalculated.java:
     id: 0ab49d469794
     last_write_checksum: sha1:a0dd3ba830193feea913ec6fe4742d55a0cb51ad
@@ -3773,8 +3781,8 @@ trackedFiles:
     pristine_git_object: c14eef11a80b99e6aadad2b0cb410b1aabb35260
   src/main/java/com/kintsugi/taxplatform/models/components/TransactionRead.java:
     id: 4af5f15f8c1d
-    last_write_checksum: sha1:d6c1cb0e6681305fb397089dddf6d31734b57107
-    pristine_git_object: ce0a27f3ea4db258f360f13242b4df2223b5450d
+    last_write_checksum: sha1:656d881deb90c0e8c39486ffb43476f75009df47
+    pristine_git_object: 980507a82a81efdb30457adbc7ebc6de4b4d9420
   src/main/java/com/kintsugi/taxplatform/models/components/TransactionRefundStatus.java:
     id: 7852778d58b3
     last_write_checksum: sha1:174935e6183cdacf06962645586a1cd91f485b7b
@@ -3837,8 +3845,8 @@ trackedFiles:
     pristine_git_object: dbf94bf23228fce7de86ba5daa3977d9ddb8c657
   src/main/java/com/kintsugi/taxplatform/models/components/UtahRegistrationPayload.java:
     id: 2e357f25bd0f
-    last_write_checksum: sha1:2e88e0e289427413d512049ef6717c5a65fb4a81
-    pristine_git_object: 71d21e80197946318fb5a37b003164768e161ed4
+    last_write_checksum: sha1:2ee2d9ed43dd190fd457117fda3c373b0d10f951
+    pristine_git_object: 0d133c123cf59ec4049df70a63c9a19aef6e918a
   src/main/java/com/kintsugi/taxplatform/models/components/UtahRegistrationPayloadAmountFees.java:
     id: 74f9b3315829
     last_write_checksum: sha1:eb32965efbb1f0b59adcfe7223b0f197889ac588
@@ -3861,8 +3869,8 @@ trackedFiles:
     pristine_git_object: e47f44e902c946b3bf23a5201512506148ad323b
   src/main/java/com/kintsugi/taxplatform/models/components/VermontRegistrationPayload.java:
     id: 092c7647ed83
-    last_write_checksum: sha1:6aa589b31147ffaff0f170e7a2ea717e181bd434
-    pristine_git_object: 39f0e2e3968c73f73ed29881660efeb85ebd0024
+    last_write_checksum: sha1:855f5cffd5403eddf7f8be6a6649083f3f2c0dca
+    pristine_git_object: fe69859f75e5261c09ec130ab3c570e833145d29
   src/main/java/com/kintsugi/taxplatform/models/components/VermontRegistrationPayloadAmountFees.java:
     id: 20b0e0543873
     last_write_checksum: sha1:3c0b83efbdce61cb78c83a44caf0b70b80a3cf62
@@ -3877,8 +3885,8 @@ trackedFiles:
     pristine_git_object: 953a63401cc9a6c18f0af42ad6b804186c848968
   src/main/java/com/kintsugi/taxplatform/models/components/VirginiaRegistrationPayload.java:
     id: 69493c81e436
-    last_write_checksum: sha1:a549df37260e5455e25e4afb9a5642b223860e3d
-    pristine_git_object: 03466d7c3353fedc435e59a931474f2ef097b1f2
+    last_write_checksum: sha1:ba1539709a3e8b5c13990912b36cb7148db25bca
+    pristine_git_object: f7a617a74cfa980c6ef2b1884b25467aca98d414
   src/main/java/com/kintsugi/taxplatform/models/components/VirginiaRegistrationPayloadAmountFees.java:
     id: aa1e10af8dc3
     last_write_checksum: sha1:43d893e65b2c795e864f2acdf0d057d6997aaca3
@@ -3893,8 +3901,8 @@ trackedFiles:
     pristine_git_object: 6ad11181f69c787f27996f7b184446cf890c18ed
   src/main/java/com/kintsugi/taxplatform/models/components/WashingtonRegistrationPayload.java:
     id: 4bdf6573602d
-    last_write_checksum: sha1:970f9a99fe021df0ecf535e2084f33deb47bc761
-    pristine_git_object: 3d2bd7457c987f9d93c671792be88a23063e1f01
+    last_write_checksum: sha1:afd4cbdae3a541a15c724d053e8e9f8c11feec43
+    pristine_git_object: 80559de99f84b1cec92d9f3d9bc1526bf3aba24b
   src/main/java/com/kintsugi/taxplatform/models/components/WashingtonRegistrationPayloadAmountFees.java:
     id: 411dbe3f34b4
     last_write_checksum: sha1:bf64d8ccabe886fd9e96b466300bbe17a212f5e2
@@ -3905,8 +3913,8 @@ trackedFiles:
     pristine_git_object: ad7c12db8999a5511dee29ab2e04825a0a165c7f
   src/main/java/com/kintsugi/taxplatform/models/components/WestVirginiaRegistrationPayload.java:
     id: 17f83637caa6
-    last_write_checksum: sha1:7f136cc9eeb2fb276544133f812c0a0302c94f08
-    pristine_git_object: de738a9cfb4e8cfa43cff3e03075a1161d42df1d
+    last_write_checksum: sha1:fbcf60d200a555d00dc6aff4c8090c09e038cd6e
+    pristine_git_object: ae5d19707c7279b80abfb02e184db9f6df5454fe
   src/main/java/com/kintsugi/taxplatform/models/components/WestVirginiaRegistrationPayloadAmountFees.java:
     id: 4c79cb439f87
     last_write_checksum: sha1:cc874b922bca5ff2e56cc12ebde12f0f1f51054e
@@ -3921,8 +3929,8 @@ trackedFiles:
     pristine_git_object: 48cf2508a8cc63979a4b26966c6535ba02436ea4
   src/main/java/com/kintsugi/taxplatform/models/components/WisconsinRegistrationPayload.java:
     id: df9ae55b8254
-    last_write_checksum: sha1:cdad5fc64a0b57fd6464557650f88aecbd359fbd
-    pristine_git_object: a22a4f0d7e6d15e53e45ee1eb48dca9fc3979d0f
+    last_write_checksum: sha1:8861efdf184ae57e10ec895c2223166c0e3b0079
+    pristine_git_object: a683d31721ea01349c3a2571ffa764205ad5dad7
   src/main/java/com/kintsugi/taxplatform/models/components/WisconsinRegistrationPayloadAmountFees.java:
     id: 461386b136b4
     last_write_checksum: sha1:81f03f5af4ca8ef0966fc0821d13bc295421db1d
@@ -3937,16 +3945,16 @@ trackedFiles:
     pristine_git_object: 3a330856b32cbe4e9fcdd47d927161018c816bb9
   src/main/java/com/kintsugi/taxplatform/models/components/WyomingRegistrationPayload.java:
     id: 1116008f4ce1
-    last_write_checksum: sha1:5fd530cecac3c230de4c653ab235b7f4224613ec
-    pristine_git_object: 1540ebc94c4e3697e96c601c3f2d9b3cdf22de7f
+    last_write_checksum: sha1:da8d4641c6e83f2f35c70d66f93ef099c73800e6
+    pristine_git_object: c1378c16c94e66d9254907df62dc4d2f12cc6492
   src/main/java/com/kintsugi/taxplatform/models/components/WyomingRegistrationPayloadAmountFees.java:
     id: af2a9d4383fc
     last_write_checksum: sha1:96473e37b3627d835c427ed5172ab551dac0605d
     pristine_git_object: b49c80d7ff9b8a26ec7fe7edbfdcac6e2fd58304
   src/main/java/com/kintsugi/taxplatform/models/errors/APIException.java:
     id: cce74f9bd2e8
-    last_write_checksum: sha1:882c967ad6adb2b294aa765f126d88e776d79d18
-    pristine_git_object: 3dfe93cd7d6b14891d1ef87c86af99ef67420f9c
+    last_write_checksum: sha1:a2a8209cdc57bebe36912084eff7672f3c5ed33a
+    pristine_git_object: e7a0f7671d1f26497832ad2eadc2419b590fcbbe
   src/main/java/com/kintsugi/taxplatform/models/errors/AsyncAPIException.java:
     id: 0d4ed9961cdb
     last_write_checksum: sha1:e9f4e51518415ba01d4d1fd8cd1607a259b1688c
@@ -3957,48 +3965,48 @@ trackedFiles:
     pristine_git_object: 32e8bc0150f0c608abf8527c2692c12721fa205f
   src/main/java/com/kintsugi/taxplatform/models/errors/BackendSrcAddressValidationResponsesValidationErrorResponse.java:
     id: bd51f1a420fe
-    last_write_checksum: sha1:459aa5949090c55633b427b57bcb862e16eb38b7
-    pristine_git_object: f4c32dd8e1017c7b56654256a87df776f65bdf30
+    last_write_checksum: sha1:dd673f1143311b341ddedb40f964e571a98ad572
+    pristine_git_object: e62d8aa4d8e53d2a7f483eedb75cb74527a314fc
   src/main/java/com/kintsugi/taxplatform/models/errors/BackendSrcCustomersResponsesValidationErrorResponse.java:
     id: 67192ca217e4
-    last_write_checksum: sha1:2091e02565c24029a47fc8a849f096bbd68ba7a7
-    pristine_git_object: 20bf5880820ebe7681880e81ed96e2046dc928a7
+    last_write_checksum: sha1:af7c7bccd2853f3247a04bac36909b53ec7dc1cd
+    pristine_git_object: 4b6b75464bf1f4e6f74a63c440a17672397956a6
   src/main/java/com/kintsugi/taxplatform/models/errors/BackendSrcExemptionsResponsesValidationErrorResponse.java:
     id: 02f6a253e360
-    last_write_checksum: sha1:af25ab9e971b539ac0bae471f4fbdc2ec5f9431c
-    pristine_git_object: a9ec271d0b17e3014cdb61972cea03f922e3ceb8
+    last_write_checksum: sha1:610e9431eb847693c9db4303aeebc2cef8b24bbc
+    pristine_git_object: 7490b27f06567cae011ede956646c5b609cdd3e9
   src/main/java/com/kintsugi/taxplatform/models/errors/BackendSrcFilingsResponsesValidationErrorResponse.java:
     id: 78fe46a482d0
-    last_write_checksum: sha1:5ddd7228546a191d667c177ca9c9cb8abef89f83
-    pristine_git_object: 497ff6eaa0dd73a50af6d020c25b3a527ac0507c
+    last_write_checksum: sha1:9e0033882e646852667edbc540d194c1575a3386
+    pristine_git_object: 83134cf48cea9c0846573fa9c0248b3d1b88cc2b
   src/main/java/com/kintsugi/taxplatform/models/errors/BackendSrcNexusResponsesValidationErrorResponse.java:
     id: 011f3ae6e963
-    last_write_checksum: sha1:b210a876a2e3eb39950e500eabd4fdb176e7fc01
-    pristine_git_object: a368098b126f5d76a7a68525547df3e18e647821
+    last_write_checksum: sha1:0c59d1edb65639dcb9e22d8a6e72624411cc6bff
+    pristine_git_object: 75529046ec20bb27dea8d40ed967cf66289193af
   src/main/java/com/kintsugi/taxplatform/models/errors/BackendSrcProductsSchemasResponsesValidationErrorResponse.java:
     id: b90a5c423382
-    last_write_checksum: sha1:bf0495884d53fa1351d7003d270829402670d56c
-    pristine_git_object: 3d57b5e6b625ea87d46fa36790af07a3cb85bce1
+    last_write_checksum: sha1:da851a2f6d8f47d98dba502ee6d29c4d0d3a8703
+    pristine_git_object: faf9a86fec3967d9d8f5796fe1d30a83ff66a86c
   src/main/java/com/kintsugi/taxplatform/models/errors/BackendSrcRegistrationsResponsesValidationErrorResponse.java:
     id: 4a45028fd418
-    last_write_checksum: sha1:14f79790d2a05f1f5e1b9eb1251d2c10f25c7640
-    pristine_git_object: 01243c9efc28e04338c0709b5bb0c9971ad6d1a0
+    last_write_checksum: sha1:19901e73d34191ad5b37a989638d3d1dbb36e119
+    pristine_git_object: 3de3d45fc31228cb5299218b703f56f863451bac
   src/main/java/com/kintsugi/taxplatform/models/errors/BackendSrcTaxEstimationResponsesValidationErrorResponse.java:
     id: 07debb10f8cf
-    last_write_checksum: sha1:c589b28f7a27e79401abfe704e08a4727c52f1ec
-    pristine_git_object: f1f0926482478429ac6feac254192441838c345c
+    last_write_checksum: sha1:afdbd1c632fd1f0aace0dce6584ecfeec624db4f
+    pristine_git_object: ccd15c4e8a78e8f7c3efacf3195465c3f5920af0
   src/main/java/com/kintsugi/taxplatform/models/errors/BackendSrcTransactionsResponsesValidationErrorResponse.java:
     id: f829e911dafe
-    last_write_checksum: sha1:dc9d44ba88223684791b9677ec1eca0fa9fac4aa
-    pristine_git_object: dd1d8d7dddd834b851328530ba8ed8dde6f94578
+    last_write_checksum: sha1:05be4664a652ab998a6e8edd1afadc147a9bf09c
+    pristine_git_object: 1d27a7e17d63a0378beca3589d9556ca3422e567
   src/main/java/com/kintsugi/taxplatform/models/errors/ErrorResponse.java:
     id: c343e903e410
-    last_write_checksum: sha1:d65dadfbf876a33530dc06ec039634bf348fc0e0
-    pristine_git_object: 3c33e23d2020d07a75e1246f0e7d0c8ba5a97f01
+    last_write_checksum: sha1:2b1df3b1c851dc4dff334ec0d989bd4a7b501ae5
+    pristine_git_object: b2691160aa2270e2c8cde9a5147b7fe6ceb7d457
   src/main/java/com/kintsugi/taxplatform/models/errors/HTTPValidationError.java:
     id: 1c6867cdfef8
-    last_write_checksum: sha1:fdccec9181a90c7959863209909718ac6ec959ce
-    pristine_git_object: edc7915ae394cc9db0fc20b9bcec9c04303e9f22
+    last_write_checksum: sha1:09e8fb070b8a40aebdc55edf95dcf167bcfaf2bd
+    pristine_git_object: c49273e27f25165a1facc98eb6fc1a2c2038d7bb
   src/main/java/com/kintsugi/taxplatform/models/errors/SDKError.java:
     id: 0ce41dcc7259
     last_write_checksum: sha1:0dfbaad0f12dcfafd2a7e47dbfc48c15585f3063
@@ -5617,8 +5625,8 @@ trackedFiles:
     pristine_git_object: 314e6bf8c3b7dfb30372676096feaab0ce4e3e91
   src/main/java/com/kintsugi/taxplatform/utils/Utils.java:
     id: 675633efd022
-    last_write_checksum: sha1:674cc140455dd48693df54519531c909bed28b36
-    pristine_git_object: 45d5968763e695086e3ceb997b0a218358737784
+    last_write_checksum: sha1:a2a28ea98243529e039f8531fd016ef11fc0a26c
+    pristine_git_object: b75d9c3dcf2d7cfc92aae9c7a66b59bba1e4be1d
   src/main/java/com/kintsugi/taxplatform/utils/reactive/EventStream.java:
     id: 29b62dd1ac18
     last_write_checksum: sha1:a27e5158dfda273ac2a78be7e76cc42e41ae8d86
@@ -7262,7 +7270,7 @@ examples:
           x-organization-id: "org_12345"
       responses:
         "200":
-          application/json: {"country_code": "TR", "state_code": "<value>", "default_form": false, "jurisdiction_fields_json_schema": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "metadata": {"key": "<value>", "key1": "<value>"}, "tax_types": ["SMALL_PARCEL_VAT"]}
+          application/json: {"country_code": "TR", "state_code": "<value>", "default_form": false, "jurisdiction_fields_json_schema": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "metadata": {"key": "<value>", "key1": "<value>"}, "tax_types": ["SMALL_PARCEL_VAT"], "obligations": [{"tax_type": "LEASE_TAX", "locality": "<value>"}]}
         "422":
           application/json: {}
   list_registration_jurisdictions_v1_registrations_jurisdictions_get:
@@ -7372,7 +7380,7 @@ examples:
         "422":
           application/json: {}
 examplesVersion: 1.0.2
-releaseNotes: "## Java SDK Changes:\n* `sdk.nexus.get()`:  `response.union(Page_NexusResponse_).items[]` **Changed** (Breaking ⚠️)\n* `sdk.nexus.getNexusDetailsForIdV1NexusNexusIdGet()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.products.getProductsV1ProductsGet()`:  `response.items[].source` **Changed** (Breaking ⚠️)\n* `sdk.transactions.creditNotes.create()`: \n  *  `request.creditNoteCreate` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.customers.get()`:  `response.items[].source` **Changed** (Breaking ⚠️)\n* `sdk.customers.create()`: \n  *  `request.customerCreate.source` **Changed**\n  *  `response.source` **Changed** (Breaking ⚠️)\n* `sdk.customers.getByExternalId()`:  `response.source` **Changed** (Breaking ⚠️)\n* `sdk.customers.getById()`:  `response.source` **Changed** (Breaking ⚠️)\n* `sdk.customers.update()`: \n  *  `request.customerUpdate.source` **Changed**\n  *  `response.source` **Changed** (Breaking ⚠️)\n* `sdk.customers.createTransaction()`: \n  *  `request.transactionCreate` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.customers.transactions.getByCustomerId()`:  `response.union(Array<TransactionRead>)[]` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.get()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.create()`: \n  *  `request.exemptionCreate` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.getById()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.getAttachments()`:  `response.[].relatedEntityType` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.uploadCertificate()`:  `response.relatedEntityType` **Changed** (Breaking ⚠️)\n* `sdk.filings.get()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk.filings.getByRegistrationId()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk.filings.getById()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.filings.approveFilingV1FilingsFilingIdApprovePut()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.status[409]` **Added**\n* `sdk.transactions.update()`: \n  *  `request.transactionUpdate` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.getById()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.getByFilingId()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `sdk.products.createProductV1ProductsPost()`: \n  *  `request.productCreateManual` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.products.getById()`:  `response.source` **Changed** (Breaking ⚠️)\n* `sdk.products.update()`:  `response.source` **Changed** (Breaking ⚠️)\n* `sdk.registrations.get()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk.registrations.create()`: \n  *  `requestBody` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.getByExternalId()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.registrations.getById()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.status[403]` **Added**\n* `sdk.registrations.update()`: \n  *  `request.registrationUpdateApi.isPreCollecting` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.status[403]` **Added**\n* `sdk.registrations.uploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost()`:  `response.relatedEntityType` **Changed** (Breaking ⚠️)\n* `sdk.registrations.deregister()`: \n  *  `request.deregisterRegistrationRequest` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.taxEstimation.estimate()`: \n  *  `request.transactionEstimatePublicRequest.source` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.get()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk.transactions.create()`: \n  *  `request.transactionPublicRequest` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.registrations.getJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGet()`:  `response.taxTypes` **Added**\n* `sdk.filings.getBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGet()`: **Added**\n* `sdk.transactions.updateCreditNote()`:  `request.creditNoteCreate` **Changed**\n* `sdk.exemptions.listPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet()`: **Added**\n* `sdk.filings.createBackFilingRequestV1FilingsBackFilingRequestPost()`: **Added**\n* `sdk.filings.getCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGet()`: **Added**\n"
+releaseNotes: "## Java SDK Changes:\n* `sdk.customers.get()`:  `response.items[].source.enum(zohoBilling)` **Added** (Breaking ⚠️)\n* `sdk.customers.create()`: \n  *  `request.customerCreate.source.enum(zohoBilling)` **Added**\n  *  `response.source.enum(zohoBilling)` **Added** (Breaking ⚠️)\n* `sdk.customers.getByExternalId()`:  `response.source.enum(zohoBilling)` **Added** (Breaking ⚠️)\n* `sdk.customers.getById()`:  `response.source.enum(zohoBilling)` **Added** (Breaking ⚠️)\n* `sdk.customers.update()`: \n  *  `request.customerUpdate.source.enum(zohoBilling)` **Added**\n  *  `response.source.enum(zohoBilling)` **Added** (Breaking ⚠️)\n* `sdk.customers.createTransaction()`: \n  *  `request.transactionCreate` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.customers.transactions.getByCustomerId()`:  `response.union(Array<TransactionRead>)[]` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.create()`:  `response.customer.source.enum(zohoBilling)` **Added** (Breaking ⚠️)\n* `sdk.filings.get()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk.filings.createBackFilingRequestV1FilingsBackFilingRequestPost()`:  `response.createdFilings[]` **Changed** (Breaking ⚠️)\n* `sdk.filings.getByRegistrationId()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk.filings.getById()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.filings.approveFilingV1FilingsFilingIdApprovePut()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.nexus.get()`:  `response.union(Page_NexusResponse_).items[].taxType.enum(leaseTax)` **Added** (Breaking ⚠️)\n* `sdk.nexus.getNexusDetailsForIdV1NexusNexusIdGet()`:  `response.taxType.enum(leaseTax)` **Added** (Breaking ⚠️)\n* `sdk.products.getProductsV1ProductsGet()`:  `response.items[].source.enum(zohoBilling)` **Added** (Breaking ⚠️)\n* `sdk.products.createProductV1ProductsPost()`: \n  *  `request.productCreateManual.source.enum(zohoBilling)` **Added**\n  *  `response.source.enum(zohoBilling)` **Added** (Breaking ⚠️)\n* `sdk.products.getById()`:  `response.source.enum(zohoBilling)` **Added** (Breaking ⚠️)\n* `sdk.products.update()`:  `response.source.enum(zohoBilling)` **Added** (Breaking ⚠️)\n* `sdk.registrations.get()`:  `response.items[].taxType.enum(leaseTax)` **Added** (Breaking ⚠️)\n* `sdk.registrations.create()`: \n  *  `requestBody` **Changed**\n  *  `response.taxType.enum(leaseTax)` **Added** (Breaking ⚠️)\n* `sdk.registrations.getJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGet()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.registrations.getById()`:  `response.taxType.enum(leaseTax)` **Added** (Breaking ⚠️)\n* `sdk.registrations.update()`:  `response.taxType.enum(leaseTax)` **Added** (Breaking ⚠️)\n* `sdk.registrations.deregister()`:  `response.taxType.enum(leaseTax)` **Added** (Breaking ⚠️)\n* `sdk.taxEstimation.estimate()`: \n  *  `request.transactionEstimatePublicRequest` **Changed**\n  *  `response.source.enum(zohoBilling)` **Added** (Breaking ⚠️)\n* `sdk.transactions.get()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk.transactions.create()`: \n  *  `request.transactionPublicRequest` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.getByExternalId()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.getByFilingId()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `sdk.transactions.getById()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.update()`: \n  *  `request.transactionUpdate` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.creditNotes.create()`:  `response` **Changed** (Breaking ⚠️)\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md

@@ -69,6 +69,7 @@ public enum SourceEnum {
     SHOPWARE("SHOPWARE"),
     ZOHO("ZOHO"),
     ZOHO_BOOKS("ZOHO_BOOKS"),
+    ZOHO_BILLING("ZOHO_BILLING"),
     SAGE_INTACCT("SAGE-INTACCT"),
     AIRWALLEX("AIRWALLEX"),
     ORB("ORB"),

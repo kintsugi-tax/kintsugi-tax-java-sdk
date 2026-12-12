@@ -25,7 +25,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 public class DeregisterRegistrationRequest {
     /**
      * Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are
-     * accepted.
+     * accepted, but not a date before the registration date.
      */
     @JsonProperty("closure_date")
     private LocalDate closureDate;
@@ -71,7 +71,7 @@ public class DeregisterRegistrationRequest {
 
     /**
      * Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are
-     * accepted.
+     * accepted, but not a date before the registration date.
      */
     @JsonIgnore
     public LocalDate closureDate() {
@@ -109,7 +109,7 @@ public class DeregisterRegistrationRequest {
 
     /**
      * Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are
-     * accepted.
+     * accepted, but not a date before the registration date.
      */
     public DeregisterRegistrationRequest withClosureDate(LocalDate closureDate) {
         Utils.checkNotNull(closureDate, "closureDate");
@@ -192,7 +192,7 @@ public class DeregisterRegistrationRequest {
 
         /**
          * Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are
-         * accepted.
+         * accepted, but not a date before the registration date.
          */
         public Builder closureDate(LocalDate closureDate) {
             Utils.checkNotNull(closureDate, "closureDate");

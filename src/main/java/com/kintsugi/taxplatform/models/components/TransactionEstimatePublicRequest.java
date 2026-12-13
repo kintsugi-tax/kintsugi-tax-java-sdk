@@ -16,6 +16,7 @@ import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
@@ -26,6 +27,11 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * in API docs.
  */
 public class TransactionEstimatePublicRequest {
+
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("direction")
+    private Optional<? extends TransactionDirectionEnum> direction;
+
     /**
      * The date of the transaction in ISO 8601 format (e.g., 2025-01-25T12:00:00Z).
      */
@@ -94,6 +100,7 @@ public class TransactionEstimatePublicRequest {
 
     @JsonCreator
     public TransactionEstimatePublicRequest(
+            @JsonProperty("direction") Optional<? extends TransactionDirectionEnum> direction,
             @JsonProperty("date") OffsetDateTime date,
             @JsonProperty("external_id") String externalId,
             @JsonProperty("currency") CurrencyEnum currency,
@@ -103,6 +110,7 @@ public class TransactionEstimatePublicRequest {
             @JsonProperty("transaction_items") List<TransactionItemEstimateBase> transactionItems,
             @JsonProperty("customer") JsonNullable<? extends CustomerBasePublic> customer,
             @JsonProperty("addresses") List<TransactionEstimatePublicRequestAddress> addresses) {
+        Utils.checkNotNull(direction, "direction");
         Utils.checkNotNull(date, "date");
         Utils.checkNotNull(externalId, "externalId");
         Utils.checkNotNull(currency, "currency");
@@ -112,6 +120,7 @@ public class TransactionEstimatePublicRequest {
         Utils.checkNotNull(transactionItems, "transactionItems");
         Utils.checkNotNull(customer, "customer");
         Utils.checkNotNull(addresses, "addresses");
+        this.direction = direction;
         this.date = date;
         this.externalId = externalId;
         this.currency = currency;
@@ -129,9 +138,16 @@ public class TransactionEstimatePublicRequest {
             CurrencyEnum currency,
             List<TransactionItemEstimateBase> transactionItems,
             List<TransactionEstimatePublicRequestAddress> addresses) {
-        this(date, externalId, currency,
-            JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
-            transactionItems, JsonNullable.undefined(), addresses);
+        this(Optional.empty(), date, externalId,
+            currency, JsonNullable.undefined(), JsonNullable.undefined(),
+            JsonNullable.undefined(), transactionItems, JsonNullable.undefined(),
+            addresses);
+    }
+
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<TransactionDirectionEnum> direction() {
+        return (Optional<TransactionDirectionEnum>) direction;
     }
 
     /**
@@ -220,6 +236,19 @@ public class TransactionEstimatePublicRequest {
         return new Builder();
     }
 
+
+    public TransactionEstimatePublicRequest withDirection(TransactionDirectionEnum direction) {
+        Utils.checkNotNull(direction, "direction");
+        this.direction = Optional.ofNullable(direction);
+        return this;
+    }
+
+
+    public TransactionEstimatePublicRequest withDirection(Optional<? extends TransactionDirectionEnum> direction) {
+        Utils.checkNotNull(direction, "direction");
+        this.direction = direction;
+        return this;
+    }
 
     /**
      * The date of the transaction in ISO 8601 format (e.g., 2025-01-25T12:00:00Z).
@@ -360,6 +389,7 @@ public class TransactionEstimatePublicRequest {
         }
         TransactionEstimatePublicRequest other = (TransactionEstimatePublicRequest) o;
         return 
+            Utils.enhancedDeepEquals(this.direction, other.direction) &&
             Utils.enhancedDeepEquals(this.date, other.date) &&
             Utils.enhancedDeepEquals(this.externalId, other.externalId) &&
             Utils.enhancedDeepEquals(this.currency, other.currency) &&
@@ -374,14 +404,16 @@ public class TransactionEstimatePublicRequest {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            date, externalId, currency,
-            description, source, marketplace,
-            transactionItems, customer, addresses);
+            direction, date, externalId,
+            currency, description, source,
+            marketplace, transactionItems, customer,
+            addresses);
     }
     
     @Override
     public String toString() {
         return Utils.toString(TransactionEstimatePublicRequest.class,
+                "direction", direction,
                 "date", date,
                 "externalId", externalId,
                 "currency", currency,
@@ -395,6 +427,8 @@ public class TransactionEstimatePublicRequest {
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
+
+        private Optional<? extends TransactionDirectionEnum> direction = Optional.empty();
 
         private OffsetDateTime date;
 
@@ -417,6 +451,19 @@ public class TransactionEstimatePublicRequest {
 
         private Builder() {
           // force use of static builder() method
+        }
+
+
+        public Builder direction(TransactionDirectionEnum direction) {
+            Utils.checkNotNull(direction, "direction");
+            this.direction = Optional.ofNullable(direction);
+            return this;
+        }
+
+        public Builder direction(Optional<? extends TransactionDirectionEnum> direction) {
+            Utils.checkNotNull(direction, "direction");
+            this.direction = direction;
+            return this;
         }
 
 
@@ -560,9 +607,10 @@ public class TransactionEstimatePublicRequest {
         public TransactionEstimatePublicRequest build() {
 
             return new TransactionEstimatePublicRequest(
-                date, externalId, currency,
-                description, source, marketplace,
-                transactionItems, customer, addresses);
+                direction, date, externalId,
+                currency, description, source,
+                marketplace, transactionItems, customer,
+                addresses);
         }
 
     }

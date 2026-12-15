@@ -254,15 +254,28 @@ public class RegistrationCreatePayload {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("tax_type")
     private Optional<? extends TaxTypeEnum> taxType;
+
+    /**
+     * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+     * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+     * registration.
+     * 
+     * <p>The request returns 400 when city registrations are not available in this environment or the city is
+     * not listed in `obligations` of the jurisdiction-specific fields response.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("locality")
+    private JsonNullable<String> locality;
 
     @JsonCreator
     public RegistrationCreatePayload(
@@ -297,7 +310,8 @@ public class RegistrationCreatePayload {
             @JsonProperty("password_metadata_plain_text") JsonNullable<String> passwordMetadataPlainText,
             @JsonProperty("jurisdiction_specific_fields") JsonNullable<? extends Map<String, Object>> jurisdictionSpecificFields,
             @JsonProperty("request_id") JsonNullable<String> requestId,
-            @JsonProperty("tax_type") Optional<? extends TaxTypeEnum> taxType) {
+            @JsonProperty("tax_type") Optional<? extends TaxTypeEnum> taxType,
+            @JsonProperty("locality") JsonNullable<String> locality) {
         Utils.checkNotNull(registrationDate, "registrationDate");
         Utils.checkNotNull(registrationEmail, "registrationEmail");
         Utils.checkNotNull(registrationRequested, "registrationRequested");
@@ -330,6 +344,7 @@ public class RegistrationCreatePayload {
         Utils.checkNotNull(jurisdictionSpecificFields, "jurisdictionSpecificFields");
         Utils.checkNotNull(requestId, "requestId");
         Utils.checkNotNull(taxType, "taxType");
+        Utils.checkNotNull(locality, "locality");
         this.registrationImportType = Builder._SINGLETON_VALUE_RegistrationImportType.value();
         this.registrationDate = registrationDate;
         this.registrationEmail = registrationEmail;
@@ -363,6 +378,7 @@ public class RegistrationCreatePayload {
         this.jurisdictionSpecificFields = jurisdictionSpecificFields;
         this.requestId = requestId;
         this.taxType = taxType;
+        this.locality = locality;
     }
     
     public RegistrationCreatePayload(
@@ -379,7 +395,7 @@ public class RegistrationCreatePayload {
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
-            JsonNullable.undefined(), Optional.empty());
+            JsonNullable.undefined(), Optional.empty(), JsonNullable.undefined());
     }
 
     /**
@@ -649,16 +665,30 @@ public class RegistrationCreatePayload {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
     public Optional<TaxTypeEnum> taxType() {
         return (Optional<TaxTypeEnum>) taxType;
+    }
+
+    /**
+     * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+     * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+     * registration.
+     * 
+     * <p>The request returns 400 when city registrations are not available in this environment or the city is
+     * not listed in `obligations` of the jurisdiction-specific fields response.
+     */
+    @JsonIgnore
+    public JsonNullable<String> locality() {
+        return locality;
     }
 
     public static Builder builder() {
@@ -1210,11 +1240,12 @@ public class RegistrationCreatePayload {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     public RegistrationCreatePayload withTaxType(TaxTypeEnum taxType) {
         Utils.checkNotNull(taxType, "taxType");
@@ -1228,15 +1259,44 @@ public class RegistrationCreatePayload {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     public RegistrationCreatePayload withTaxType(Optional<? extends TaxTypeEnum> taxType) {
         Utils.checkNotNull(taxType, "taxType");
         this.taxType = taxType;
+        return this;
+    }
+
+    /**
+     * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+     * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+     * registration.
+     * 
+     * <p>The request returns 400 when city registrations are not available in this environment or the city is
+     * not listed in `obligations` of the jurisdiction-specific fields response.
+     */
+    public RegistrationCreatePayload withLocality(String locality) {
+        Utils.checkNotNull(locality, "locality");
+        this.locality = JsonNullable.of(locality);
+        return this;
+    }
+
+    /**
+     * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+     * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+     * registration.
+     * 
+     * <p>The request returns 400 when city registrations are not available in this environment or the city is
+     * not listed in `obligations` of the jurisdiction-specific fields response.
+     */
+    public RegistrationCreatePayload withLocality(JsonNullable<String> locality) {
+        Utils.checkNotNull(locality, "locality");
+        this.locality = locality;
         return this;
     }
 
@@ -1282,7 +1342,8 @@ public class RegistrationCreatePayload {
             Utils.enhancedDeepEquals(this.passwordMetadataPlainText, other.passwordMetadataPlainText) &&
             Utils.enhancedDeepEquals(this.jurisdictionSpecificFields, other.jurisdictionSpecificFields) &&
             Utils.enhancedDeepEquals(this.requestId, other.requestId) &&
-            Utils.enhancedDeepEquals(this.taxType, other.taxType);
+            Utils.enhancedDeepEquals(this.taxType, other.taxType) &&
+            Utils.enhancedDeepEquals(this.locality, other.locality);
     }
     
     @Override
@@ -1298,7 +1359,8 @@ public class RegistrationCreatePayload {
             amountFees, vda, imported,
             salesTaxId, iorNumber, sstImport,
             taxId, passwordPlainText, passwordMetadataPlainText,
-            jurisdictionSpecificFields, requestId, taxType);
+            jurisdictionSpecificFields, requestId, taxType,
+            locality);
     }
     
     @Override
@@ -1336,7 +1398,8 @@ public class RegistrationCreatePayload {
                 "passwordMetadataPlainText", passwordMetadataPlainText,
                 "jurisdictionSpecificFields", jurisdictionSpecificFields,
                 "requestId", requestId,
-                "taxType", taxType);
+                "taxType", taxType,
+                "locality", locality);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -1405,6 +1468,8 @@ public class RegistrationCreatePayload {
         private JsonNullable<String> requestId = JsonNullable.undefined();
 
         private Optional<? extends TaxTypeEnum> taxType = Optional.empty();
+
+        private JsonNullable<String> locality = JsonNullable.undefined();
 
         private Builder() {
           // force use of static builder() method
@@ -1983,11 +2048,12 @@ public class RegistrationCreatePayload {
          * 
          * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
          * one return can cover both taxes, and each is stored as a single row.
-         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-         * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-         * Swiss small-parcel threshold are separate obligations with their own met
-         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-         * tax registration covers it, and it has no account and no return of its own.
+         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+         * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+         * registration covers it, and it has no account and no return of its own.
+         * LEASE_TAX is a city tax on leased goods, such as the
+         * Chicago lease tax. It has its own account and return.
          */
         public Builder taxType(TaxTypeEnum taxType) {
             Utils.checkNotNull(taxType, "taxType");
@@ -2000,15 +2066,45 @@ public class RegistrationCreatePayload {
          * 
          * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
          * one return can cover both taxes, and each is stored as a single row.
-         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-         * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-         * Swiss small-parcel threshold are separate obligations with their own met
-         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-         * tax registration covers it, and it has no account and no return of its own.
+         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+         * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+         * registration covers it, and it has no account and no return of its own.
+         * LEASE_TAX is a city tax on leased goods, such as the
+         * Chicago lease tax. It has its own account and return.
          */
         public Builder taxType(Optional<? extends TaxTypeEnum> taxType) {
             Utils.checkNotNull(taxType, "taxType");
             this.taxType = taxType;
+            return this;
+        }
+
+
+        /**
+         * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+         * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+         * registration.
+         * 
+         * <p>The request returns 400 when city registrations are not available in this environment or the city is
+         * not listed in `obligations` of the jurisdiction-specific fields response.
+         */
+        public Builder locality(String locality) {
+            Utils.checkNotNull(locality, "locality");
+            this.locality = JsonNullable.of(locality);
+            return this;
+        }
+
+        /**
+         * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+         * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+         * registration.
+         * 
+         * <p>The request returns 400 when city registrations are not available in this environment or the city is
+         * not listed in `obligations` of the jurisdiction-specific fields response.
+         */
+        public Builder locality(JsonNullable<String> locality) {
+            Utils.checkNotNull(locality, "locality");
+            this.locality = locality;
             return this;
         }
 
@@ -2031,7 +2127,7 @@ public class RegistrationCreatePayload {
                 vda, imported, salesTaxId,
                 iorNumber, sstImport, taxId,
                 passwordPlainText, passwordMetadataPlainText, jurisdictionSpecificFields,
-                requestId, taxType);
+                requestId, taxType, locality);
         }
 
 

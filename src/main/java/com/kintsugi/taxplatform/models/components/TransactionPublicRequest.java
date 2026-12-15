@@ -24,6 +24,11 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 
 public class TransactionPublicRequest {
+
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("direction")
+    private Optional<? extends TransactionDirectionEnum> direction;
+
     /**
      * Indicates if transaction requires tax exemption.
      */
@@ -316,6 +321,7 @@ public class TransactionPublicRequest {
 
     @JsonCreator
     public TransactionPublicRequest(
+            @JsonProperty("direction") Optional<? extends TransactionDirectionEnum> direction,
             @JsonProperty("requires_exemption") JsonNullable<? extends ExemptionRequired> requiresExemption,
             @JsonProperty("organization_id") String organizationId,
             @JsonProperty("external_id") String externalId,
@@ -359,6 +365,7 @@ public class TransactionPublicRequest {
             @JsonProperty("transaction_items") List<TransactionItemBuilder> transactionItems,
             @JsonProperty("customer") Customer customer,
             @JsonProperty("type") TransactionTypeEnum type) {
+        Utils.checkNotNull(direction, "direction");
         Utils.checkNotNull(requiresExemption, "requiresExemption");
         Utils.checkNotNull(organizationId, "organizationId");
         Utils.checkNotNull(externalId, "externalId");
@@ -402,6 +409,7 @@ public class TransactionPublicRequest {
         Utils.checkNotNull(transactionItems, "transactionItems");
         Utils.checkNotNull(customer, "customer");
         Utils.checkNotNull(type, "type");
+        this.direction = direction;
         this.requiresExemption = requiresExemption;
         this.organizationId = organizationId;
         this.externalId = externalId;
@@ -455,21 +463,27 @@ public class TransactionPublicRequest {
             List<TransactionItemBuilder> transactionItems,
             Customer customer,
             TransactionTypeEnum type) {
-        this(JsonNullable.undefined(), organizationId, externalId,
-            date, JsonNullable.undefined(), JsonNullable.undefined(),
-            JsonNullable.undefined(), JsonNullable.undefined(), Optional.empty(),
+        this(Optional.empty(), JsonNullable.undefined(), organizationId,
+            externalId, date, JsonNullable.undefined(),
+            JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
+            Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
-            JsonNullable.undefined(), JsonNullable.undefined(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty(), Optional.empty(), JsonNullable.undefined(),
             Optional.empty(), JsonNullable.undefined(), Optional.empty(),
-            JsonNullable.undefined(), Optional.empty(), Optional.empty(),
-            Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
+            Optional.empty(), Optional.empty(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
-            Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
-            addresses, transactionItems, customer,
-            type);
+            JsonNullable.undefined(), Optional.empty(), JsonNullable.undefined(),
+            JsonNullable.undefined(), addresses, transactionItems,
+            customer, type);
+    }
+
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<TransactionDirectionEnum> direction() {
+        return (Optional<TransactionDirectionEnum>) direction;
     }
 
     /**
@@ -827,6 +841,19 @@ public class TransactionPublicRequest {
         return new Builder();
     }
 
+
+    public TransactionPublicRequest withDirection(TransactionDirectionEnum direction) {
+        Utils.checkNotNull(direction, "direction");
+        this.direction = Optional.ofNullable(direction);
+        return this;
+    }
+
+
+    public TransactionPublicRequest withDirection(Optional<? extends TransactionDirectionEnum> direction) {
+        Utils.checkNotNull(direction, "direction");
+        this.direction = direction;
+        return this;
+    }
 
     /**
      * Indicates if transaction requires tax exemption.
@@ -1548,6 +1575,7 @@ public class TransactionPublicRequest {
         }
         TransactionPublicRequest other = (TransactionPublicRequest) o;
         return 
+            Utils.enhancedDeepEquals(this.direction, other.direction) &&
             Utils.enhancedDeepEquals(this.requiresExemption, other.requiresExemption) &&
             Utils.enhancedDeepEquals(this.organizationId, other.organizationId) &&
             Utils.enhancedDeepEquals(this.externalId, other.externalId) &&
@@ -1596,26 +1624,27 @@ public class TransactionPublicRequest {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            requiresExemption, organizationId, externalId,
-            date, shopDate, shopDateTz,
-            description, refundStatus, totalAmount,
-            customerId, marketplace, exempt,
-            exemptions, relatedTo, secondaryExternalId,
-            secondarySource, externalFriendlyId, totalTaxAmountImported,
-            taxRateImported, totalTaxAmountCalculated, taxRateCalculated,
-            totalTaxLiabilityAmount, taxLiabilitySource, taxableAmount,
-            isTaxInclusive, currency, locked,
-            source, connectionId, filingId,
-            city, county, state,
-            country, postalCode, taxId,
-            status, documentType, createdFrom,
-            addresses, transactionItems, customer,
-            type);
+            direction, requiresExemption, organizationId,
+            externalId, date, shopDate,
+            shopDateTz, description, refundStatus,
+            totalAmount, customerId, marketplace,
+            exempt, exemptions, relatedTo,
+            secondaryExternalId, secondarySource, externalFriendlyId,
+            totalTaxAmountImported, taxRateImported, totalTaxAmountCalculated,
+            taxRateCalculated, totalTaxLiabilityAmount, taxLiabilitySource,
+            taxableAmount, isTaxInclusive, currency,
+            locked, source, connectionId,
+            filingId, city, county,
+            state, country, postalCode,
+            taxId, status, documentType,
+            createdFrom, addresses, transactionItems,
+            customer, type);
     }
     
     @Override
     public String toString() {
         return Utils.toString(TransactionPublicRequest.class,
+                "direction", direction,
                 "requiresExemption", requiresExemption,
                 "organizationId", organizationId,
                 "externalId", externalId,
@@ -1663,6 +1692,8 @@ public class TransactionPublicRequest {
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
+
+        private Optional<? extends TransactionDirectionEnum> direction = Optional.empty();
 
         private JsonNullable<? extends ExemptionRequired> requiresExemption = JsonNullable.undefined();
 
@@ -1754,6 +1785,19 @@ public class TransactionPublicRequest {
 
         private Builder() {
           // force use of static builder() method
+        }
+
+
+        public Builder direction(TransactionDirectionEnum direction) {
+            Utils.checkNotNull(direction, "direction");
+            this.direction = Optional.ofNullable(direction);
+            return this;
+        }
+
+        public Builder direction(Optional<? extends TransactionDirectionEnum> direction) {
+            Utils.checkNotNull(direction, "direction");
+            this.direction = direction;
+            return this;
         }
 
 
@@ -2504,21 +2548,21 @@ public class TransactionPublicRequest {
             }
 
             return new TransactionPublicRequest(
-                requiresExemption, organizationId, externalId,
-                date, shopDate, shopDateTz,
-                description, refundStatus, totalAmount,
-                customerId, marketplace, exempt,
-                exemptions, relatedTo, secondaryExternalId,
-                secondarySource, externalFriendlyId, totalTaxAmountImported,
-                taxRateImported, totalTaxAmountCalculated, taxRateCalculated,
-                totalTaxLiabilityAmount, taxLiabilitySource, taxableAmount,
-                isTaxInclusive, currency, locked,
-                source, connectionId, filingId,
-                city, county, state,
-                country, postalCode, taxId,
-                status, documentType, createdFrom,
-                addresses, transactionItems, customer,
-                type);
+                direction, requiresExemption, organizationId,
+                externalId, date, shopDate,
+                shopDateTz, description, refundStatus,
+                totalAmount, customerId, marketplace,
+                exempt, exemptions, relatedTo,
+                secondaryExternalId, secondarySource, externalFriendlyId,
+                totalTaxAmountImported, taxRateImported, totalTaxAmountCalculated,
+                taxRateCalculated, totalTaxLiabilityAmount, taxLiabilitySource,
+                taxableAmount, isTaxInclusive, currency,
+                locked, source, connectionId,
+                filingId, city, county,
+                state, country, postalCode,
+                taxId, status, documentType,
+                createdFrom, addresses, transactionItems,
+                customer, type);
         }
 
 

@@ -255,19 +255,31 @@ public class UtahRegistrationPayload {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("tax_type")
     private Optional<? extends TaxTypeEnum> taxType;
 
     /**
-     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately. Encrypted into
-     * pin_encrypted on save.
+     * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+     * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+     * registration.
+     * 
+     * <p>The request returns 400 when city registrations are not available in this environment or the city is
+     * not listed in `obligations` of the jurisdiction-specific fields response.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("locality")
+    private JsonNullable<String> locality;
+
+    /**
+     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("pin_plain_text")
@@ -307,6 +319,7 @@ public class UtahRegistrationPayload {
             @JsonProperty("jurisdiction_specific_fields") UtahFields jurisdictionSpecificFields,
             @JsonProperty("request_id") JsonNullable<String> requestId,
             @JsonProperty("tax_type") Optional<? extends TaxTypeEnum> taxType,
+            @JsonProperty("locality") JsonNullable<String> locality,
             @JsonProperty("pin_plain_text") JsonNullable<String> pinPlainText) {
         Utils.checkNotNull(registrationDate, "registrationDate");
         Utils.checkNotNull(registrationEmail, "registrationEmail");
@@ -340,6 +353,7 @@ public class UtahRegistrationPayload {
         Utils.checkNotNull(jurisdictionSpecificFields, "jurisdictionSpecificFields");
         Utils.checkNotNull(requestId, "requestId");
         Utils.checkNotNull(taxType, "taxType");
+        Utils.checkNotNull(locality, "locality");
         Utils.checkNotNull(pinPlainText, "pinPlainText");
         this.registrationImportType = Builder._SINGLETON_VALUE_RegistrationImportType.value();
         this.registrationDate = registrationDate;
@@ -374,6 +388,7 @@ public class UtahRegistrationPayload {
         this.jurisdictionSpecificFields = jurisdictionSpecificFields;
         this.requestId = requestId;
         this.taxType = taxType;
+        this.locality = locality;
         this.pinPlainText = pinPlainText;
     }
     
@@ -392,7 +407,8 @@ public class UtahRegistrationPayload {
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), jurisdictionSpecificFields,
-            JsonNullable.undefined(), Optional.empty(), JsonNullable.undefined());
+            JsonNullable.undefined(), Optional.empty(), JsonNullable.undefined(),
+            JsonNullable.undefined());
     }
 
     /**
@@ -661,11 +677,12 @@ public class UtahRegistrationPayload {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -674,8 +691,20 @@ public class UtahRegistrationPayload {
     }
 
     /**
-     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately. Encrypted into
-     * pin_encrypted on save.
+     * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+     * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+     * registration.
+     * 
+     * <p>The request returns 400 when city registrations are not available in this environment or the city is
+     * not listed in `obligations` of the jurisdiction-specific fields response.
+     */
+    @JsonIgnore
+    public JsonNullable<String> locality() {
+        return locality;
+    }
+
+    /**
+     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
      */
     @JsonIgnore
     public JsonNullable<String> pinPlainText() {
@@ -1222,11 +1251,12 @@ public class UtahRegistrationPayload {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     public UtahRegistrationPayload withTaxType(TaxTypeEnum taxType) {
         Utils.checkNotNull(taxType, "taxType");
@@ -1240,11 +1270,12 @@ public class UtahRegistrationPayload {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     public UtahRegistrationPayload withTaxType(Optional<? extends TaxTypeEnum> taxType) {
         Utils.checkNotNull(taxType, "taxType");
@@ -1253,8 +1284,35 @@ public class UtahRegistrationPayload {
     }
 
     /**
-     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately. Encrypted into
-     * pin_encrypted on save.
+     * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+     * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+     * registration.
+     * 
+     * <p>The request returns 400 when city registrations are not available in this environment or the city is
+     * not listed in `obligations` of the jurisdiction-specific fields response.
+     */
+    public UtahRegistrationPayload withLocality(String locality) {
+        Utils.checkNotNull(locality, "locality");
+        this.locality = JsonNullable.of(locality);
+        return this;
+    }
+
+    /**
+     * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+     * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+     * registration.
+     * 
+     * <p>The request returns 400 when city registrations are not available in this environment or the city is
+     * not listed in `obligations` of the jurisdiction-specific fields response.
+     */
+    public UtahRegistrationPayload withLocality(JsonNullable<String> locality) {
+        Utils.checkNotNull(locality, "locality");
+        this.locality = locality;
+        return this;
+    }
+
+    /**
+     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
      */
     public UtahRegistrationPayload withPinPlainText(String pinPlainText) {
         Utils.checkNotNull(pinPlainText, "pinPlainText");
@@ -1263,8 +1321,7 @@ public class UtahRegistrationPayload {
     }
 
     /**
-     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately. Encrypted into
-     * pin_encrypted on save.
+     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
      */
     public UtahRegistrationPayload withPinPlainText(JsonNullable<String> pinPlainText) {
         Utils.checkNotNull(pinPlainText, "pinPlainText");
@@ -1315,6 +1372,7 @@ public class UtahRegistrationPayload {
             Utils.enhancedDeepEquals(this.jurisdictionSpecificFields, other.jurisdictionSpecificFields) &&
             Utils.enhancedDeepEquals(this.requestId, other.requestId) &&
             Utils.enhancedDeepEquals(this.taxType, other.taxType) &&
+            Utils.enhancedDeepEquals(this.locality, other.locality) &&
             Utils.enhancedDeepEquals(this.pinPlainText, other.pinPlainText);
     }
     
@@ -1332,7 +1390,7 @@ public class UtahRegistrationPayload {
             salesTaxId, iorNumber, sstImport,
             taxId, passwordPlainText, passwordMetadataPlainText,
             jurisdictionSpecificFields, requestId, taxType,
-            pinPlainText);
+            locality, pinPlainText);
     }
     
     @Override
@@ -1371,6 +1429,7 @@ public class UtahRegistrationPayload {
                 "jurisdictionSpecificFields", jurisdictionSpecificFields,
                 "requestId", requestId,
                 "taxType", taxType,
+                "locality", locality,
                 "pinPlainText", pinPlainText);
     }
 
@@ -1440,6 +1499,8 @@ public class UtahRegistrationPayload {
         private JsonNullable<String> requestId = JsonNullable.undefined();
 
         private Optional<? extends TaxTypeEnum> taxType = Optional.empty();
+
+        private JsonNullable<String> locality = JsonNullable.undefined();
 
         private JsonNullable<String> pinPlainText = JsonNullable.undefined();
 
@@ -2011,11 +2072,12 @@ public class UtahRegistrationPayload {
          * 
          * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
          * one return can cover both taxes, and each is stored as a single row.
-         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-         * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-         * Swiss small-parcel threshold are separate obligations with their own met
-         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-         * tax registration covers it, and it has no account and no return of its own.
+         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+         * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+         * registration covers it, and it has no account and no return of its own.
+         * LEASE_TAX is a city tax on leased goods, such as the
+         * Chicago lease tax. It has its own account and return.
          */
         public Builder taxType(TaxTypeEnum taxType) {
             Utils.checkNotNull(taxType, "taxType");
@@ -2028,11 +2090,12 @@ public class UtahRegistrationPayload {
          * 
          * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
          * one return can cover both taxes, and each is stored as a single row.
-         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-         * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-         * Swiss small-parcel threshold are separate obligations with their own met
-         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-         * tax registration covers it, and it has no account and no return of its own.
+         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+         * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+         * registration covers it, and it has no account and no return of its own.
+         * LEASE_TAX is a city tax on leased goods, such as the
+         * Chicago lease tax. It has its own account and return.
          */
         public Builder taxType(Optional<? extends TaxTypeEnum> taxType) {
             Utils.checkNotNull(taxType, "taxType");
@@ -2042,8 +2105,36 @@ public class UtahRegistrationPayload {
 
 
         /**
-         * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately. Encrypted into
-         * pin_encrypted on save.
+         * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+         * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+         * registration.
+         * 
+         * <p>The request returns 400 when city registrations are not available in this environment or the city is
+         * not listed in `obligations` of the jurisdiction-specific fields response.
+         */
+        public Builder locality(String locality) {
+            Utils.checkNotNull(locality, "locality");
+            this.locality = JsonNullable.of(locality);
+            return this;
+        }
+
+        /**
+         * Home rule city code, such as DELTA, when you hold the registration with the city and not with the
+         * state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide
+         * registration.
+         * 
+         * <p>The request returns 400 when city registrations are not available in this environment or the city is
+         * not listed in `obligations` of the jurisdiction-specific fields response.
+         */
+        public Builder locality(JsonNullable<String> locality) {
+            Utils.checkNotNull(locality, "locality");
+            this.locality = locality;
+            return this;
+        }
+
+
+        /**
+         * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
          */
         public Builder pinPlainText(String pinPlainText) {
             Utils.checkNotNull(pinPlainText, "pinPlainText");
@@ -2052,8 +2143,7 @@ public class UtahRegistrationPayload {
         }
 
         /**
-         * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately. Encrypted into
-         * pin_encrypted on save.
+         * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
          */
         public Builder pinPlainText(JsonNullable<String> pinPlainText) {
             Utils.checkNotNull(pinPlainText, "pinPlainText");
@@ -2080,7 +2170,8 @@ public class UtahRegistrationPayload {
                 vda, imported, salesTaxId,
                 iorNumber, sstImport, taxId,
                 passwordPlainText, passwordMetadataPlainText, jurisdictionSpecificFields,
-                requestId, taxType, pinPlainText);
+                requestId, taxType, locality,
+                pinPlainText);
         }
 
 

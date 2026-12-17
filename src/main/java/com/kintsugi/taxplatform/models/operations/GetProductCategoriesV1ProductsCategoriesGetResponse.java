@@ -14,6 +14,7 @@ import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.net.http.HttpResponse;
+import java.util.List;
 import java.util.Optional;
 
 
@@ -36,22 +37,22 @@ public class GetProductCategoriesV1ProductsCategoriesGetResponse implements Resp
     /**
      * Successfully retrieved product categories
      */
-    private Optional<? extends ProductCategoryRead> productCategoryRead;
+    private Optional<? extends List<ProductCategoryRead>> responseGetProductCategoriesV1ProductsCategoriesGet;
 
     @JsonCreator
     public GetProductCategoriesV1ProductsCategoriesGetResponse(
             String contentType,
             int statusCode,
             HttpResponse<InputStream> rawResponse,
-            Optional<? extends ProductCategoryRead> productCategoryRead) {
+            Optional<? extends List<ProductCategoryRead>> responseGetProductCategoriesV1ProductsCategoriesGet) {
         Utils.checkNotNull(contentType, "contentType");
         Utils.checkNotNull(statusCode, "statusCode");
         Utils.checkNotNull(rawResponse, "rawResponse");
-        Utils.checkNotNull(productCategoryRead, "productCategoryRead");
+        Utils.checkNotNull(responseGetProductCategoriesV1ProductsCategoriesGet, "responseGetProductCategoriesV1ProductsCategoriesGet");
         this.contentType = contentType;
         this.statusCode = statusCode;
         this.rawResponse = rawResponse;
-        this.productCategoryRead = productCategoryRead;
+        this.responseGetProductCategoriesV1ProductsCategoriesGet = responseGetProductCategoriesV1ProductsCategoriesGet;
     }
     
     public GetProductCategoriesV1ProductsCategoriesGetResponse(
@@ -91,8 +92,8 @@ public class GetProductCategoriesV1ProductsCategoriesGetResponse implements Resp
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<ProductCategoryRead> productCategoryRead() {
-        return (Optional<ProductCategoryRead>) productCategoryRead;
+    public Optional<List<ProductCategoryRead>> responseGetProductCategoriesV1ProductsCategoriesGet() {
+        return (Optional<List<ProductCategoryRead>>) responseGetProductCategoriesV1ProductsCategoriesGet;
     }
 
     public static Builder builder() {
@@ -130,9 +131,9 @@ public class GetProductCategoriesV1ProductsCategoriesGetResponse implements Resp
     /**
      * Successfully retrieved product categories
      */
-    public GetProductCategoriesV1ProductsCategoriesGetResponse withProductCategoryRead(ProductCategoryRead productCategoryRead) {
-        Utils.checkNotNull(productCategoryRead, "productCategoryRead");
-        this.productCategoryRead = Optional.ofNullable(productCategoryRead);
+    public GetProductCategoriesV1ProductsCategoriesGetResponse withResponseGetProductCategoriesV1ProductsCategoriesGet(List<ProductCategoryRead> responseGetProductCategoriesV1ProductsCategoriesGet) {
+        Utils.checkNotNull(responseGetProductCategoriesV1ProductsCategoriesGet, "responseGetProductCategoriesV1ProductsCategoriesGet");
+        this.responseGetProductCategoriesV1ProductsCategoriesGet = Optional.ofNullable(responseGetProductCategoriesV1ProductsCategoriesGet);
         return this;
     }
 
@@ -140,9 +141,9 @@ public class GetProductCategoriesV1ProductsCategoriesGetResponse implements Resp
     /**
      * Successfully retrieved product categories
      */
-    public GetProductCategoriesV1ProductsCategoriesGetResponse withProductCategoryRead(Optional<? extends ProductCategoryRead> productCategoryRead) {
-        Utils.checkNotNull(productCategoryRead, "productCategoryRead");
-        this.productCategoryRead = productCategoryRead;
+    public GetProductCategoriesV1ProductsCategoriesGetResponse withResponseGetProductCategoriesV1ProductsCategoriesGet(Optional<? extends List<ProductCategoryRead>> responseGetProductCategoriesV1ProductsCategoriesGet) {
+        Utils.checkNotNull(responseGetProductCategoriesV1ProductsCategoriesGet, "responseGetProductCategoriesV1ProductsCategoriesGet");
+        this.responseGetProductCategoriesV1ProductsCategoriesGet = responseGetProductCategoriesV1ProductsCategoriesGet;
         return this;
     }
 
@@ -159,14 +160,14 @@ public class GetProductCategoriesV1ProductsCategoriesGetResponse implements Resp
             Utils.enhancedDeepEquals(this.contentType, other.contentType) &&
             Utils.enhancedDeepEquals(this.statusCode, other.statusCode) &&
             Utils.enhancedDeepEquals(this.rawResponse, other.rawResponse) &&
-            Utils.enhancedDeepEquals(this.productCategoryRead, other.productCategoryRead);
+            Utils.enhancedDeepEquals(this.responseGetProductCategoriesV1ProductsCategoriesGet, other.responseGetProductCategoriesV1ProductsCategoriesGet);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             contentType, statusCode, rawResponse,
-            productCategoryRead);
+            responseGetProductCategoriesV1ProductsCategoriesGet);
     }
     
     @Override
@@ -175,7 +176,7 @@ public class GetProductCategoriesV1ProductsCategoriesGetResponse implements Resp
                 "contentType", contentType,
                 "statusCode", statusCode,
                 "rawResponse", rawResponse,
-                "productCategoryRead", productCategoryRead);
+                "responseGetProductCategoriesV1ProductsCategoriesGet", responseGetProductCategoriesV1ProductsCategoriesGet);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -187,7 +188,7 @@ public class GetProductCategoriesV1ProductsCategoriesGetResponse implements Resp
 
         private HttpResponse<InputStream> rawResponse;
 
-        private Optional<? extends ProductCategoryRead> productCategoryRead = Optional.empty();
+        private Optional<? extends List<ProductCategoryRead>> responseGetProductCategoriesV1ProductsCategoriesGet = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -227,18 +228,18 @@ public class GetProductCategoriesV1ProductsCategoriesGetResponse implements Resp
         /**
          * Successfully retrieved product categories
          */
-        public Builder productCategoryRead(ProductCategoryRead productCategoryRead) {
-            Utils.checkNotNull(productCategoryRead, "productCategoryRead");
-            this.productCategoryRead = Optional.ofNullable(productCategoryRead);
+        public Builder responseGetProductCategoriesV1ProductsCategoriesGet(List<ProductCategoryRead> responseGetProductCategoriesV1ProductsCategoriesGet) {
+            Utils.checkNotNull(responseGetProductCategoriesV1ProductsCategoriesGet, "responseGetProductCategoriesV1ProductsCategoriesGet");
+            this.responseGetProductCategoriesV1ProductsCategoriesGet = Optional.ofNullable(responseGetProductCategoriesV1ProductsCategoriesGet);
             return this;
         }
 
         /**
          * Successfully retrieved product categories
          */
-        public Builder productCategoryRead(Optional<? extends ProductCategoryRead> productCategoryRead) {
-            Utils.checkNotNull(productCategoryRead, "productCategoryRead");
-            this.productCategoryRead = productCategoryRead;
+        public Builder responseGetProductCategoriesV1ProductsCategoriesGet(Optional<? extends List<ProductCategoryRead>> responseGetProductCategoriesV1ProductsCategoriesGet) {
+            Utils.checkNotNull(responseGetProductCategoriesV1ProductsCategoriesGet, "responseGetProductCategoriesV1ProductsCategoriesGet");
+            this.responseGetProductCategoriesV1ProductsCategoriesGet = responseGetProductCategoriesV1ProductsCategoriesGet;
             return this;
         }
 
@@ -246,7 +247,7 @@ public class GetProductCategoriesV1ProductsCategoriesGetResponse implements Resp
 
             return new GetProductCategoriesV1ProductsCategoriesGetResponse(
                 contentType, statusCode, rawResponse,
-                productCategoryRead);
+                responseGetProductCategoriesV1ProductsCategoriesGet);
         }
 
     }

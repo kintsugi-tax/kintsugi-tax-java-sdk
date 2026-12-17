@@ -174,7 +174,7 @@ public class GetProductCategoriesV1ProductsCategoriesGet {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/json")) {
-                    return res.withProductCategoryRead(Utils.unmarshal(response, new TypeReference<ProductCategoryRead>() {}));
+                    return res.withResponseGetProductCategoriesV1ProductsCategoriesGet(Utils.unmarshal(response, new TypeReference<List<ProductCategoryRead>>() {}));
                 } else {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }
@@ -273,8 +273,8 @@ public class GetProductCategoriesV1ProductsCategoriesGet {
             
             if (Utils.statusCodeMatches(response.statusCode(), "200")) {
                 if (Utils.contentTypeMatches(contentType, "application/json")) {
-                    return Utils.unmarshalAsync(response, new TypeReference<ProductCategoryRead>() {})
-                            .thenApply(res::withProductCategoryRead);
+                    return Utils.unmarshalAsync(response, new TypeReference<List<ProductCategoryRead>>() {})
+                            .thenApply(res::withResponseGetProductCategoriesV1ProductsCategoriesGet);
                 } else {
                     return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
                 }

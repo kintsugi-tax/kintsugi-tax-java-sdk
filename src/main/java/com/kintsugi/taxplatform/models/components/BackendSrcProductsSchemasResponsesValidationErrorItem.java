@@ -5,13 +5,17 @@ package com.kintsugi.taxplatform.models.components;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.kintsugi.taxplatform.utils.Utils;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 
 public class BackendSrcProductsSchemasResponsesValidationErrorItem {
@@ -35,35 +39,44 @@ public class BackendSrcProductsSchemasResponsesValidationErrorItem {
     private String msg;
 
     /**
-     * Invalid input value
+     * Invalid input value. Always sent, and null when the error has no input.
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("input")
-    private Object input;
+    private Optional<? extends Object> input;
 
     /**
-     * Additional context
+     * Additional context. An empty object when the error has no context.
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("ctx")
-    private Map<String, Object> ctx;
+    private Optional<? extends Map<String, Object>> ctx;
 
     @JsonCreator
     public BackendSrcProductsSchemasResponsesValidationErrorItem(
             @JsonProperty("type") String type,
             @JsonProperty("loc") List<String> loc,
             @JsonProperty("msg") String msg,
-            @JsonProperty("input") Object input,
-            @JsonProperty("ctx") Map<String, Object> ctx) {
+            @JsonProperty("input") Optional<? extends Object> input,
+            @JsonProperty("ctx") Optional<? extends Map<String, Object>> ctx) {
         Utils.checkNotNull(type, "type");
         Utils.checkNotNull(loc, "loc");
         Utils.checkNotNull(msg, "msg");
         Utils.checkNotNull(input, "input");
-        ctx = Utils.emptyMapIfNull(ctx);
         Utils.checkNotNull(ctx, "ctx");
         this.type = type;
         this.loc = loc;
         this.msg = msg;
         this.input = input;
         this.ctx = ctx;
+    }
+    
+    public BackendSrcProductsSchemasResponsesValidationErrorItem(
+            String type,
+            List<String> loc,
+            String msg) {
+        this(type, loc, msg,
+            Optional.empty(), Optional.empty());
     }
 
     /**
@@ -92,19 +105,21 @@ public class BackendSrcProductsSchemasResponsesValidationErrorItem {
     }
 
     /**
-     * Invalid input value
+     * Invalid input value. Always sent, and null when the error has no input.
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Object input() {
-        return input;
+    public Optional<Object> input() {
+        return (Optional<Object>) input;
     }
 
     /**
-     * Additional context
+     * Additional context. An empty object when the error has no context.
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Map<String, Object> ctx() {
-        return ctx;
+    public Optional<Map<String, Object>> ctx() {
+        return (Optional<Map<String, Object>>) ctx;
     }
 
     public static Builder builder() {
@@ -141,18 +156,38 @@ public class BackendSrcProductsSchemasResponsesValidationErrorItem {
     }
 
     /**
-     * Invalid input value
+     * Invalid input value. Always sent, and null when the error has no input.
      */
     public BackendSrcProductsSchemasResponsesValidationErrorItem withInput(Object input) {
+        Utils.checkNotNull(input, "input");
+        this.input = Optional.ofNullable(input);
+        return this;
+    }
+
+
+    /**
+     * Invalid input value. Always sent, and null when the error has no input.
+     */
+    public BackendSrcProductsSchemasResponsesValidationErrorItem withInput(Optional<? extends Object> input) {
         Utils.checkNotNull(input, "input");
         this.input = input;
         return this;
     }
 
     /**
-     * Additional context
+     * Additional context. An empty object when the error has no context.
      */
     public BackendSrcProductsSchemasResponsesValidationErrorItem withCtx(Map<String, Object> ctx) {
+        Utils.checkNotNull(ctx, "ctx");
+        this.ctx = Optional.ofNullable(ctx);
+        return this;
+    }
+
+
+    /**
+     * Additional context. An empty object when the error has no context.
+     */
+    public BackendSrcProductsSchemasResponsesValidationErrorItem withCtx(Optional<? extends Map<String, Object>> ctx) {
         Utils.checkNotNull(ctx, "ctx");
         this.ctx = ctx;
         return this;
@@ -201,9 +236,9 @@ public class BackendSrcProductsSchemasResponsesValidationErrorItem {
 
         private String msg;
 
-        private Object input;
+        private Optional<? extends Object> input = Optional.empty();
 
-        private Map<String, Object> ctx;
+        private Optional<? extends Map<String, Object>> ctx = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -242,9 +277,18 @@ public class BackendSrcProductsSchemasResponsesValidationErrorItem {
 
 
         /**
-         * Invalid input value
+         * Invalid input value. Always sent, and null when the error has no input.
          */
         public Builder input(Object input) {
+            Utils.checkNotNull(input, "input");
+            this.input = Optional.ofNullable(input);
+            return this;
+        }
+
+        /**
+         * Invalid input value. Always sent, and null when the error has no input.
+         */
+        public Builder input(Optional<? extends Object> input) {
             Utils.checkNotNull(input, "input");
             this.input = input;
             return this;
@@ -252,9 +296,18 @@ public class BackendSrcProductsSchemasResponsesValidationErrorItem {
 
 
         /**
-         * Additional context
+         * Additional context. An empty object when the error has no context.
          */
         public Builder ctx(Map<String, Object> ctx) {
+            Utils.checkNotNull(ctx, "ctx");
+            this.ctx = Optional.ofNullable(ctx);
+            return this;
+        }
+
+        /**
+         * Additional context. An empty object when the error has no context.
+         */
+        public Builder ctx(Optional<? extends Map<String, Object>> ctx) {
             Utils.checkNotNull(ctx, "ctx");
             this.ctx = ctx;
             return this;

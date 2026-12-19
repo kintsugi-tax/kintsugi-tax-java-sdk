@@ -176,8 +176,8 @@ public class Application {
                 .xOrganizationId("org_12345")
                 .call();
 
-        if (res.productCategoryRead().isPresent()) {
-            System.out.println(res.productCategoryRead().get());
+        if (res.responseGetProductCategoriesV1ProductsCategoriesGet().isPresent()) {
+            System.out.println(res.responseGetProductCategoriesV1ProductsCategoriesGet().get());
         }
     }
 }

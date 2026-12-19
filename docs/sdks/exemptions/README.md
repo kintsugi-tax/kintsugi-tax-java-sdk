@@ -340,10 +340,12 @@ package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
 import com.kintsugi.taxplatform.models.components.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost;
+import com.kintsugi.taxplatform.models.components.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile;
 import com.kintsugi.taxplatform.models.errors.BackendSrcExemptionsResponsesValidationErrorResponse;
 import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostResponse;
 import com.kintsugi.taxplatform.utils.Utils;
+import java.io.FileInputStream;
 import java.lang.Exception;
 
 public class Application {
@@ -358,13 +360,13 @@ public class Application {
                 .exemptionId("<id>")
                 .xOrganizationId("org_12345")
                 .bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost(BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost.builder()
-                    .file(Utils.readString("example.file"))
+                    .file(BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile.builder()
+                        .fileName("example.file")
+                        .content(Utils.readBytesAndClose(new FileInputStream("example.file")))
+                        .build())
                     .build())
                 .call();
 
-        if (res.attachmentRead().isPresent()) {
-            System.out.println(res.attachmentRead().get());
-        }
     }
 }
 ```

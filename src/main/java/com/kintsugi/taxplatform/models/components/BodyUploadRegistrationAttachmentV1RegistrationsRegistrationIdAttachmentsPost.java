@@ -13,18 +13,18 @@ import java.lang.String;
 
 public class BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost {
 
-    @SpeakeasyMetadata("multipartForm:name=file")
-    private String file;
+    @SpeakeasyMetadata("multipartForm:file,name=file")
+    private BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile file;
 
     @JsonCreator
     public BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost(
-            String file) {
+            BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile file) {
         Utils.checkNotNull(file, "file");
         this.file = file;
     }
 
     @JsonIgnore
-    public String file() {
+    public BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile file() {
         return file;
     }
 
@@ -33,7 +33,7 @@ public class BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttach
     }
 
 
-    public BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost withFile(String file) {
+    public BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost withFile(BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile file) {
         Utils.checkNotNull(file, "file");
         this.file = file;
         return this;
@@ -67,14 +67,14 @@ public class BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttach
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private String file;
+        private BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile file;
 
         private Builder() {
           // force use of static builder() method
         }
 
 
-        public Builder file(String file) {
+        public Builder file(BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile file) {
             Utils.checkNotNull(file, "file");
             this.file = file;
             return this;

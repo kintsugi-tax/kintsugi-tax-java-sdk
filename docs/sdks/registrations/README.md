@@ -2876,8 +2876,11 @@ package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
 import com.kintsugi.taxplatform.models.components.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;
+import com.kintsugi.taxplatform.models.components.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile;
 import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostResponse;
+import com.kintsugi.taxplatform.utils.Utils;
+import java.io.FileInputStream;
 import java.lang.Exception;
 
 public class Application {
@@ -2892,13 +2895,13 @@ public class Application {
                 .registrationId("<id>")
                 .xOrganizationId("org_12345")
                 .bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost(BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost.builder()
-                    .file("<value>")
+                    .file(BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile.builder()
+                        .fileName("example.file")
+                        .content(Utils.readBytesAndClose(new FileInputStream("example.file")))
+                        .build())
                     .build())
                 .call();
 
-        if (res.attachment().isPresent()) {
-            System.out.println(res.attachment().get());
-        }
     }
 }
 ```

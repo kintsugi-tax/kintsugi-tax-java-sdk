@@ -137,11 +137,12 @@ public class NexusResponse {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("tax_type")
@@ -336,6 +337,11 @@ public class NexusResponse {
     private Optional<? extends UseTaxRegistrationPath> useTaxRegistrationPath;
 
 
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("locality")
+    private JsonNullable<String> locality;
+
+
     @JsonProperty("threshold_sales")
     private long thresholdSales;
 
@@ -428,6 +434,7 @@ public class NexusResponse {
             @JsonProperty("ior_eligible_at_registration") Optional<Boolean> iorEligibleAtRegistration,
             @JsonProperty("requires_ior_number_to_register") Optional<Boolean> requiresIorNumberToRegister,
             @JsonProperty("use_tax_registration_path") Optional<? extends UseTaxRegistrationPath> useTaxRegistrationPath,
+            @JsonProperty("locality") JsonNullable<String> locality,
             @JsonProperty("threshold_sales") long thresholdSales,
             @JsonProperty("is_vda_eligible") boolean isVdaEligible,
             @JsonProperty("nexus_type") NexusTypeEnum nexusType,
@@ -494,6 +501,7 @@ public class NexusResponse {
         Utils.checkNotNull(iorEligibleAtRegistration, "iorEligibleAtRegistration");
         Utils.checkNotNull(requiresIorNumberToRegister, "requiresIorNumberToRegister");
         Utils.checkNotNull(useTaxRegistrationPath, "useTaxRegistrationPath");
+        Utils.checkNotNull(locality, "locality");
         Utils.checkNotNull(thresholdSales, "thresholdSales");
         Utils.checkNotNull(isVdaEligible, "isVdaEligible");
         Utils.checkNotNull(nexusType, "nexusType");
@@ -560,6 +568,7 @@ public class NexusResponse {
         this.iorEligibleAtRegistration = iorEligibleAtRegistration;
         this.requiresIorNumberToRegister = requiresIorNumberToRegister;
         this.useTaxRegistrationPath = useTaxRegistrationPath;
+        this.locality = locality;
         this.thresholdSales = thresholdSales;
         this.isVdaEligible = isVdaEligible;
         this.nexusType = nexusType;
@@ -609,9 +618,10 @@ public class NexusResponse {
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), thresholdSales, isVdaEligible,
-            nexusType, totalTransactions, totalTransactionsIncluded,
-            totalTransactionsExempted, totalTransactionsMarketplace, Optional.empty());
+            Optional.empty(), JsonNullable.undefined(), thresholdSales,
+            isVdaEligible, nexusType, totalTransactions,
+            totalTransactionsIncluded, totalTransactionsExempted, totalTransactionsMarketplace,
+            Optional.empty());
     }
 
     @SuppressWarnings("unchecked")
@@ -735,11 +745,12 @@ public class NexusResponse {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -948,6 +959,11 @@ public class NexusResponse {
     @JsonIgnore
     public Optional<UseTaxRegistrationPath> useTaxRegistrationPath() {
         return (Optional<UseTaxRegistrationPath>) useTaxRegistrationPath;
+    }
+
+    @JsonIgnore
+    public JsonNullable<String> locality() {
+        return locality;
     }
 
     @JsonIgnore
@@ -1236,11 +1252,12 @@ public class NexusResponse {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     public NexusResponse withTaxType(TaxTypeEnum taxType) {
         Utils.checkNotNull(taxType, "taxType");
@@ -1254,11 +1271,12 @@ public class NexusResponse {
      * 
      * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
      * one return can cover both taxes, and each is stored as a single row.
-     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-     * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-     * Swiss small-parcel threshold are separate obligations with their own met
-     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-     * tax registration covers it, and it has no account and no return of its own.
+     * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+     * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+     * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+     * registration covers it, and it has no account and no return of its own.
+     * LEASE_TAX is a city tax on leased goods, such as the
+     * Chicago lease tax. It has its own account and return.
      */
     public NexusResponse withTaxType(Optional<? extends TaxTypeEnum> taxType) {
         Utils.checkNotNull(taxType, "taxType");
@@ -1713,6 +1731,18 @@ public class NexusResponse {
         return this;
     }
 
+    public NexusResponse withLocality(String locality) {
+        Utils.checkNotNull(locality, "locality");
+        this.locality = JsonNullable.of(locality);
+        return this;
+    }
+
+    public NexusResponse withLocality(JsonNullable<String> locality) {
+        Utils.checkNotNull(locality, "locality");
+        this.locality = locality;
+        return this;
+    }
+
     public NexusResponse withThresholdSales(long thresholdSales) {
         Utils.checkNotNull(thresholdSales, "thresholdSales");
         this.thresholdSales = thresholdSales;
@@ -1836,6 +1866,7 @@ public class NexusResponse {
             Utils.enhancedDeepEquals(this.iorEligibleAtRegistration, other.iorEligibleAtRegistration) &&
             Utils.enhancedDeepEquals(this.requiresIorNumberToRegister, other.requiresIorNumberToRegister) &&
             Utils.enhancedDeepEquals(this.useTaxRegistrationPath, other.useTaxRegistrationPath) &&
+            Utils.enhancedDeepEquals(this.locality, other.locality) &&
             Utils.enhancedDeepEquals(this.thresholdSales, other.thresholdSales) &&
             Utils.enhancedDeepEquals(this.isVdaEligible, other.isVdaEligible) &&
             Utils.enhancedDeepEquals(this.nexusType, other.nexusType) &&
@@ -1868,9 +1899,10 @@ public class NexusResponse {
             registrationRegime, disregardedAt, disregardedBy,
             disregardedType, disregardedNexusTypes, isCurrentlyDisregarded,
             iorOptOutEligible, iorEligibleAtRegistration, requiresIorNumberToRegister,
-            useTaxRegistrationPath, thresholdSales, isVdaEligible,
-            nexusType, totalTransactions, totalTransactionsIncluded,
-            totalTransactionsExempted, totalTransactionsMarketplace, marketplaceIncluded);
+            useTaxRegistrationPath, locality, thresholdSales,
+            isVdaEligible, nexusType, totalTransactions,
+            totalTransactionsIncluded, totalTransactionsExempted, totalTransactionsMarketplace,
+            marketplaceIncluded);
     }
     
     @Override
@@ -1934,6 +1966,7 @@ public class NexusResponse {
                 "iorEligibleAtRegistration", iorEligibleAtRegistration,
                 "requiresIorNumberToRegister", requiresIorNumberToRegister,
                 "useTaxRegistrationPath", useTaxRegistrationPath,
+                "locality", locality,
                 "thresholdSales", thresholdSales,
                 "isVdaEligible", isVdaEligible,
                 "nexusType", nexusType,
@@ -2064,6 +2097,8 @@ public class NexusResponse {
         private Optional<Boolean> requiresIorNumberToRegister;
 
         private Optional<? extends UseTaxRegistrationPath> useTaxRegistrationPath = Optional.empty();
+
+        private JsonNullable<String> locality = JsonNullable.undefined();
 
         private Long thresholdSales;
 
@@ -2337,11 +2372,12 @@ public class NexusResponse {
          * 
          * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
          * one return can cover both taxes, and each is stored as a single row.
-         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-         * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-         * Swiss small-parcel threshold are separate obligations with their own met
-         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-         * tax registration covers it, and it has no account and no return of its own.
+         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+         * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+         * registration covers it, and it has no account and no return of its own.
+         * LEASE_TAX is a city tax on leased goods, such as the
+         * Chicago lease tax. It has its own account and return.
          */
         public Builder taxType(TaxTypeEnum taxType) {
             Utils.checkNotNull(taxType, "taxType");
@@ -2354,11 +2390,12 @@ public class NexusResponse {
          * 
          * <p>Registrations and filings may be SALES_AND_USE_TAX: one state account and
          * one return can cover both taxes, and each is stored as a single row.
-         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-         * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-         * Swiss small-parcel threshold are separate obligations with their own met
-         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-         * tax registration covers it, and it has no account and no return of its own.
+         * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+         * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+         * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+         * registration covers it, and it has no account and no return of its own.
+         * LEASE_TAX is a city tax on leased goods, such as the
+         * Chicago lease tax. It has its own account and return.
          */
         public Builder taxType(Optional<? extends TaxTypeEnum> taxType) {
             Utils.checkNotNull(taxType, "taxType");
@@ -2838,6 +2875,19 @@ public class NexusResponse {
         }
 
 
+        public Builder locality(String locality) {
+            Utils.checkNotNull(locality, "locality");
+            this.locality = JsonNullable.of(locality);
+            return this;
+        }
+
+        public Builder locality(JsonNullable<String> locality) {
+            Utils.checkNotNull(locality, "locality");
+            this.locality = locality;
+            return this;
+        }
+
+
         public Builder thresholdSales(long thresholdSales) {
             Utils.checkNotNull(thresholdSales, "thresholdSales");
             this.thresholdSales = thresholdSales;
@@ -2960,9 +3010,10 @@ public class NexusResponse {
                 registrationRegime, disregardedAt, disregardedBy,
                 disregardedType, disregardedNexusTypes, isCurrentlyDisregarded,
                 iorOptOutEligible, iorEligibleAtRegistration, requiresIorNumberToRegister,
-                useTaxRegistrationPath, thresholdSales, isVdaEligible,
-                nexusType, totalTransactions, totalTransactionsIncluded,
-                totalTransactionsExempted, totalTransactionsMarketplace, marketplaceIncluded);
+                useTaxRegistrationPath, locality, thresholdSales,
+                isVdaEligible, nexusType, totalTransactions,
+                totalTransactionsIncluded, totalTransactionsExempted, totalTransactionsMarketplace,
+                marketplaceIncluded);
         }
 
 

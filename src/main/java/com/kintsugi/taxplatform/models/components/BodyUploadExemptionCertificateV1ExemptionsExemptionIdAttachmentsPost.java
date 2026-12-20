@@ -15,12 +15,12 @@ public class BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPos
     /**
      * The file to be uploaded. Supported format: PDF. Max size: 10 MB.
      */
-    @SpeakeasyMetadata("multipartForm:name=file")
-    private String file;
+    @SpeakeasyMetadata("multipartForm:file,name=file")
+    private BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile file;
 
     @JsonCreator
     public BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost(
-            String file) {
+            BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile file) {
         Utils.checkNotNull(file, "file");
         this.file = file;
     }
@@ -29,7 +29,7 @@ public class BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPos
      * The file to be uploaded. Supported format: PDF. Max size: 10 MB.
      */
     @JsonIgnore
-    public String file() {
+    public BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile file() {
         return file;
     }
 
@@ -41,7 +41,7 @@ public class BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPos
     /**
      * The file to be uploaded. Supported format: PDF. Max size: 10 MB.
      */
-    public BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost withFile(String file) {
+    public BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost withFile(BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile file) {
         Utils.checkNotNull(file, "file");
         this.file = file;
         return this;
@@ -75,7 +75,7 @@ public class BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPos
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private String file;
+        private BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile file;
 
         private Builder() {
           // force use of static builder() method
@@ -85,7 +85,7 @@ public class BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPos
         /**
          * The file to be uploaded. Supported format: PDF. Max size: 10 MB.
          */
-        public Builder file(String file) {
+        public Builder file(BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile file) {
             Utils.checkNotNull(file, "file");
             this.file = file;
             return this;

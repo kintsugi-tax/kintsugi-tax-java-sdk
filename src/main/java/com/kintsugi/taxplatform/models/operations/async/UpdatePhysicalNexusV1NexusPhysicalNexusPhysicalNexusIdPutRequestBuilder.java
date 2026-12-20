@@ -6,8 +6,8 @@ package com.kintsugi.taxplatform.models.operations.async;
 import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperation;
 
 import com.kintsugi.taxplatform.SDKConfiguration;
-import com.kintsugi.taxplatform.models.components.PhysicalNexusUpdate;
 import com.kintsugi.taxplatform.models.operations.UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest;
+import com.kintsugi.taxplatform.models.v1.PhysicalNexusUpdate;
 import com.kintsugi.taxplatform.operations.UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPut;
 import com.kintsugi.taxplatform.utils.Headers;
 import com.kintsugi.taxplatform.utils.Options;

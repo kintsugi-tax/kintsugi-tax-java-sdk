@@ -5,10 +5,6 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.RequestOperation;
 
-import com.kintsugi.taxplatform.models.components.CreditNoteCreate;
-import com.kintsugi.taxplatform.models.components.TaxOnlyUpdate;
-import com.kintsugi.taxplatform.models.components.TransactionPublicRequest;
-import com.kintsugi.taxplatform.models.components.TransactionUpdate;
 import com.kintsugi.taxplatform.models.operations.ArchiveTransactionByIdV1TransactionsArchivePostRequest;
 import com.kintsugi.taxplatform.models.operations.ArchiveTransactionByIdV1TransactionsArchivePostRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.ArchiveTransactionByIdV1TransactionsArchivePostResponse;
@@ -36,6 +32,10 @@ import com.kintsugi.taxplatform.models.operations.SetTransactionTaxOnlyV1Transac
 import com.kintsugi.taxplatform.models.operations.UpdateTransactionV1TransactionsTransactionIdPutRequest;
 import com.kintsugi.taxplatform.models.operations.UpdateTransactionV1TransactionsTransactionIdPutRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.UpdateTransactionV1TransactionsTransactionIdPutResponse;
+import com.kintsugi.taxplatform.models.v1.CreditNoteCreate;
+import com.kintsugi.taxplatform.models.v1.TaxOnlyUpdate;
+import com.kintsugi.taxplatform.models.v1.TransactionPublicRequest;
+import com.kintsugi.taxplatform.models.v1.TransactionUpdate;
 import com.kintsugi.taxplatform.operations.ArchiveTransactionByIdV1TransactionsArchivePost;
 import com.kintsugi.taxplatform.operations.CreateTransactionV1TransactionsPost;
 import com.kintsugi.taxplatform.operations.GetTransactionByExternalIdV1TransactionsExternalExternalIdGet;
@@ -82,6 +82,8 @@ public class Transactions {
      * <p>The Get Transactions API retrieves a list of transactions with
      * optional filtering, sorting, and pagination.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetTransactionsV1TransactionsGetRequestBuilder get() {
@@ -93,6 +95,8 @@ public class Transactions {
      * 
      * <p>The Get Transactions API retrieves a list of transactions with
      * optional filtering, sorting, and pagination.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -107,6 +111,8 @@ public class Transactions {
      * 
      * <p>The Get Transactions API retrieves a list of transactions with
      * optional filtering, sorting, and pagination.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -125,6 +131,8 @@ public class Transactions {
      * <p>Create a transaction. Set `marketplace: true` for reseller or marketplace orders where tax was
      * remitted externally; gross sales still count toward nexus, but tax liability is excluded.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public CreateTransactionV1TransactionsPostRequestBuilder create() {
@@ -136,6 +144,8 @@ public class Transactions {
      * 
      * <p>Create a transaction. Set `marketplace: true` for reseller or marketplace orders where tax was
      * remitted externally; gross sales still count toward nexus, but tax liability is excluded.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionPublicRequest 
      * @return The response from the API call
@@ -151,6 +161,8 @@ public class Transactions {
      * <p>Create a transaction. Set `marketplace: true` for reseller or marketplace orders where tax was
      * remitted externally; gross sales still count toward nexus, but tax liability is excluded.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param transactionPublicRequest 
      * @return The response from the API call
@@ -165,6 +177,8 @@ public class Transactions {
      * 
      * <p>Create a transaction. Set `marketplace: true` for reseller or marketplace orders where tax was
      * remitted externally; gross sales still count toward nexus, but tax liability is excluded.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param transactionPublicRequest 
@@ -191,6 +205,8 @@ public class Transactions {
      * 
      * <p>Archive transactions by transaction id
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public ArchiveTransactionByIdV1TransactionsArchivePostRequestBuilder archiveTransactionByIdV1TransactionsArchivePost() {
@@ -201,6 +217,8 @@ public class Transactions {
      * Archive transaction by id
      * 
      * <p>Archive transactions by transaction id
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionId 
      * @return The response from the API call
@@ -215,6 +233,8 @@ public class Transactions {
      * 
      * <p>Archive transactions by transaction id
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param transactionId 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return The response from the API call
@@ -228,6 +248,8 @@ public class Transactions {
      * Archive transaction by id
      * 
      * <p>Archive transactions by transaction id
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -255,6 +277,8 @@ public class Transactions {
      * <p>Retrieves a specific transaction based on its external ID.
      * This allows users to fetch transaction details using an identifier from an external system.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetTransactionByExternalIdV1TransactionsExternalExternalIdGetRequestBuilder getByExternalId() {
@@ -266,6 +290,8 @@ public class Transactions {
      * 
      * <p>Retrieves a specific transaction based on its external ID.
      * This allows users to fetch transaction details using an identifier from an external system.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param externalId The unique external identifier of the transaction.
      * @return The response from the API call
@@ -281,6 +307,8 @@ public class Transactions {
      * <p>Retrieves a specific transaction based on its external ID.
      * This allows users to fetch transaction details using an identifier from an external system.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param externalId The unique external identifier of the transaction.
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return The response from the API call
@@ -295,6 +323,8 @@ public class Transactions {
      * 
      * <p>Retrieves a specific transaction based on its external ID.
      * This allows users to fetch transaction details using an identifier from an external system.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param externalId The unique external identifier of the transaction.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -321,6 +351,8 @@ public class Transactions {
      * 
      * <p>Retrieve transactions by filing ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetTransactionsByFilingIdV1TransactionsFilingsFilingIdGetRequestBuilder getByFilingId() {
@@ -331,6 +363,8 @@ public class Transactions {
      * Get transactions by filing id
      * 
      * <p>Retrieve transactions by filing ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param filingId The unique identifier of the filing
      *                 whose transactions you wish to retrieve.
@@ -347,6 +381,8 @@ public class Transactions {
      * 
      * <p>Retrieve transactions by filing ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param filingId The unique identifier of the filing
      *                 whose transactions you wish to retrieve.
      *                 
@@ -362,6 +398,8 @@ public class Transactions {
      * Get transactions by filing id
      * 
      * <p>Retrieve transactions by filing ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param filingId The unique identifier of the filing
      *                 whose transactions you wish to retrieve.
@@ -390,6 +428,8 @@ public class Transactions {
      * 
      * <p>Update an existing credit note for a specific transaction.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public PUTUpdateCreditNoteByTransactionIdRequestBuilder updateCreditNote() {
@@ -400,6 +440,8 @@ public class Transactions {
      * Update credit note by transaction id
      * 
      * <p>Update an existing credit note for a specific transaction.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param originalTransactionId 
      * @param creditNoteId 
@@ -419,6 +461,8 @@ public class Transactions {
      * 
      * <p>Update an existing credit note for a specific transaction.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param originalTransactionId 
      * @param creditNoteId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -437,6 +481,8 @@ public class Transactions {
      * Update credit note by transaction id
      * 
      * <p>Update an existing credit note for a specific transaction.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param originalTransactionId 
      * @param creditNoteId 
@@ -469,6 +515,8 @@ public class Transactions {
      * <p>The Get Transaction By Id API retrieves detailed information
      * about a specific transaction by providing its unique transaction ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetTransactionByIdV1TransactionsTransactionIdGetRequestBuilder getById() {
@@ -480,6 +528,8 @@ public class Transactions {
      * 
      * <p>The Get Transaction By Id API retrieves detailed information
      * about a specific transaction by providing its unique transaction ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionId The unique identifier of the transaction to retrieve.
      * @return The response from the API call
@@ -495,6 +545,8 @@ public class Transactions {
      * <p>The Get Transaction By Id API retrieves detailed information
      * about a specific transaction by providing its unique transaction ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param transactionId The unique identifier of the transaction to retrieve.
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return The response from the API call
@@ -509,6 +561,8 @@ public class Transactions {
      * 
      * <p>The Get Transaction By Id API retrieves detailed information
      * about a specific transaction by providing its unique transaction ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionId The unique identifier of the transaction to retrieve.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -535,6 +589,8 @@ public class Transactions {
      * 
      * <p>Update a specific transaction by its ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public UpdateTransactionV1TransactionsTransactionIdPutRequestBuilder update() {
@@ -545,6 +601,8 @@ public class Transactions {
      * Update transaction
      * 
      * <p>Update a specific transaction by its ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionId 
      * @param transactionUpdate 
@@ -560,6 +618,8 @@ public class Transactions {
      * Update transaction
      * 
      * <p>Update a specific transaction by its ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -578,6 +638,8 @@ public class Transactions {
      * Update transaction
      * 
      * <p>Update a specific transaction by its ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -609,6 +671,8 @@ public class Transactions {
      * 
      * <p>Only the type is changed; amounts are preserved.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public SetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPostRequestBuilder setTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPost() {
@@ -622,6 +686,8 @@ public class Transactions {
      * TAX_REFUND. Unmark restores SALE or re-derives FULL/PARTIAL credit note.
      * 
      * <p>Only the type is changed; amounts are preserved.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionId 
      * @param taxOnlyUpdate 
@@ -640,6 +706,8 @@ public class Transactions {
      * TAX_REFUND. Unmark restores SALE or re-derives FULL/PARTIAL credit note.
      * 
      * <p>Only the type is changed; amounts are preserved.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -661,6 +729,8 @@ public class Transactions {
      * TAX_REFUND. Unmark restores SALE or re-derives FULL/PARTIAL credit note.
      * 
      * <p>Only the type is changed; amounts are preserved.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionId 
      * @param xOrganizationId The unique identifier for the organization making the request

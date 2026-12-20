@@ -5,8 +5,6 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.RequestOperation;
 
-import com.kintsugi.taxplatform.models.components.BackFilingRequestCreate;
-import com.kintsugi.taxplatform.models.components.FilingApproveRequest;
 import com.kintsugi.taxplatform.models.operations.ApproveFilingV1FilingsFilingIdApprovePutRequest;
 import com.kintsugi.taxplatform.models.operations.ApproveFilingV1FilingsFilingIdApprovePutRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.ApproveFilingV1FilingsFilingIdApprovePutResponse;
@@ -28,6 +26,8 @@ import com.kintsugi.taxplatform.models.operations.GetFilingsByRegistrationIdV1Fi
 import com.kintsugi.taxplatform.models.operations.GetFilingsV1FilingsGetRequest;
 import com.kintsugi.taxplatform.models.operations.GetFilingsV1FilingsGetRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.GetFilingsV1FilingsGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackFilingRequestCreate;
+import com.kintsugi.taxplatform.models.v1.FilingApproveRequest;
 import com.kintsugi.taxplatform.operations.ApproveFilingV1FilingsFilingIdApprovePut;
 import com.kintsugi.taxplatform.operations.CreateBackFilingRequestV1FilingsBackFilingRequestPost;
 import com.kintsugi.taxplatform.operations.GetBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGet;
@@ -69,6 +69,8 @@ public class Filings {
      * filters such as dates, jurisdiction, Country, status, etc. This helps track
      * and manage tax filings efficiently across multiple jurisdictions.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetFilingsV1FilingsGetRequestBuilder get() {
@@ -81,6 +83,8 @@ public class Filings {
      * <p>The Get Filings API retrieves a paginated list of filings based on
      * filters such as dates, jurisdiction, Country, status, etc. This helps track
      * and manage tax filings efficiently across multiple jurisdictions.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -96,6 +100,8 @@ public class Filings {
      * <p>The Get Filings API retrieves a paginated list of filings based on
      * filters such as dates, jurisdiction, Country, status, etc. This helps track
      * and manage tax filings efficiently across multiple jurisdictions.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -113,6 +119,8 @@ public class Filings {
      * 
      * <p>Create unapproved BACK_FILING rows for requested in-bounds periods.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public CreateBackFilingRequestV1FilingsBackFilingRequestPostRequestBuilder createBackFilingRequestV1FilingsBackFilingRequestPost() {
@@ -123,6 +131,8 @@ public class Filings {
      * Create back filing request
      * 
      * <p>Create unapproved BACK_FILING rows for requested in-bounds periods.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param backFilingRequestCreate 
      * @return The response from the API call
@@ -137,6 +147,8 @@ public class Filings {
      * 
      * <p>Create unapproved BACK_FILING rows for requested in-bounds periods.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId 
      * @param backFilingRequestCreate 
      * @return The response from the API call
@@ -150,6 +162,8 @@ public class Filings {
      * Create back filing request
      * 
      * <p>Create unapproved BACK_FILING rows for requested in-bounds periods.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId 
      * @param backFilingRequestCreate 
@@ -176,6 +190,8 @@ public class Filings {
      * 
      * <p>Eligible US registrations and periods for a customer back-filing request.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGetRequestBuilder getBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGet() {
@@ -186,6 +202,8 @@ public class Filings {
      * Get back filing request options
      * 
      * <p>Eligible US registrations and periods for a customer back-filing request.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -199,6 +217,8 @@ public class Filings {
      * 
      * <p>Eligible US registrations and periods for a customer back-filing request.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -211,6 +231,8 @@ public class Filings {
      * Get back filing request options
      * 
      * <p>Eligible US registrations and periods for a customer back-filing request.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param options additional options
@@ -233,6 +255,8 @@ public class Filings {
      * 
      * <p>Current back filing terms shown before BACK_FILING approval.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGetRequestBuilder getCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGet() {
@@ -243,6 +267,8 @@ public class Filings {
      * Get current back filing terms
      * 
      * <p>Current back filing terms shown before BACK_FILING approval.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -256,6 +282,8 @@ public class Filings {
      * 
      * <p>Current back filing terms shown before BACK_FILING approval.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -268,6 +296,8 @@ public class Filings {
      * Get current back filing terms
      * 
      * <p>Current back filing terms shown before BACK_FILING approval.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param options additional options
@@ -294,6 +324,8 @@ public class Filings {
      * filing information tied to
      * a specific registration record.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetFilingsByRegistrationIdV1FilingsRegistrationRegistrationIdGetRequestBuilder getByRegistrationId() {
@@ -308,6 +340,8 @@ public class Filings {
      * associated with a specific registration ID. This allows users to query detailed
      * filing information tied to
      * a specific registration record.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId Unique identifier for the registration
      *                 associated with the filings.
@@ -327,6 +361,8 @@ public class Filings {
      * associated with a specific registration ID. This allows users to query detailed
      * filing information tied to
      * a specific registration record.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId Unique identifier for the registration
      *                 associated with the filings.
@@ -351,6 +387,8 @@ public class Filings {
      * associated with a specific registration ID. This allows users to query detailed
      * filing information tied to
      * a specific registration record.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId Unique identifier for the registration
      *                 associated with the filings.
@@ -384,6 +422,8 @@ public class Filings {
      * <p>This API retrieves detailed information about a specific
      * filing using its unique identifier (filing_id).
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetFilingByIdV1FilingsFilingIdGetRequestBuilder getById() {
@@ -395,6 +435,8 @@ public class Filings {
      * 
      * <p>This API retrieves detailed information about a specific
      * filing using its unique identifier (filing_id).
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param filingId Unique identifier for the filing to retrieve.
      * @return The response from the API call
@@ -410,6 +452,8 @@ public class Filings {
      * <p>This API retrieves detailed information about a specific
      * filing using its unique identifier (filing_id).
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param filingId Unique identifier for the filing to retrieve.
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return The response from the API call
@@ -424,6 +468,8 @@ public class Filings {
      * 
      * <p>This API retrieves detailed information about a specific
      * filing using its unique identifier (filing_id).
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param filingId Unique identifier for the filing to retrieve.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -451,6 +497,8 @@ public class Filings {
      * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the
      * request.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public ApproveFilingV1FilingsFilingIdApprovePutRequestBuilder approveFilingV1FilingsFilingIdApprovePut() {
@@ -462,6 +510,8 @@ public class Filings {
      * 
      * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the
      * request.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param filingId 
      * @return The response from the API call
@@ -477,6 +527,8 @@ public class Filings {
      * 
      * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the
      * request.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param filingId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -496,6 +548,8 @@ public class Filings {
      * 
      * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the
      * request.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param filingId 
      * @param xOrganizationId The unique identifier for the organization making the request

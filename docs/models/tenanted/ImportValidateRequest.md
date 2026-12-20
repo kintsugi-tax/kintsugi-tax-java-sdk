@@ -1,0 +1,13 @@
+# ImportValidateRequest
+
+Body for ``POST /imports/validate``: check a CSV file's contents before upload.
+
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `fileName`                                                                                                 | *String*                                                                                                   | :heavy_check_mark:                                                                                         | Name of the file being validated.                                                                          |
+| `data`                                                                                                     | *String*                                                                                                   | :heavy_check_mark:                                                                                         | Raw CSV file contents.                                                                                     |
+| `source`                                                                                                   | *String*                                                                                                   | :heavy_check_mark:                                                                                         | Import source the file was exported for.                                                                   |
+| `direction`                                                                                                | [JsonNullable\<PublicTransactionDirectionEnum>](../../models/components/PublicTransactionDirectionEnum.md) | :heavy_minus_sign:                                                                                         | SALE or PURCHASE for the whole file; blank per-row direction cells take this value.                        |

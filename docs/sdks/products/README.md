@@ -21,10 +21,10 @@ Retrieve a paginated list of products based on filters and search query.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcProductsSchemasResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetProductsV1ProductsGetRequest;
 import com.kintsugi.taxplatform.models.operations.GetProductsV1ProductsGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcProductsSchemasResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -32,7 +32,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcProductsSchemasResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetProductsV1ProductsGetRequest req = GetProductsV1ProductsGetRequest.builder()
@@ -91,10 +91,8 @@ The Create Product API allows users to manually create a new product
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcProductsSchemasResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateProductV1ProductsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 
 public class Application {
@@ -102,7 +100,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcProductsSchemasResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateProductV1ProductsPostResponse res = sdk.products().createProductV1ProductsPost()
@@ -110,12 +108,12 @@ public class Application {
                 .productCreateManual(ProductCreateManual.builder()
                     .externalId("prod_001")
                     .name("T-shirts")
-                    .productCategory(PublicProductCategoryEnum.PHYSICAL)
+                    .publicProductCategoryEnum(PublicProductCategoryEnum.PHYSICAL)
                     .productSubcategory("General Clothing")
                     .taxExempt(false)
                     .description("Common items of everyday wearing apparel designed for human use, covering a wide variety of non-specialized garments.")
-                    .status(ProductStatusEnum.APPROVED)
-                    .source(SourceEnum.BIGCOMMERCE)
+                    .productStatusEnum(ProductStatusEnum.APPROVED)
+                    .sourceEnum(SourceEnum.BIGCOMMERCE)
                     .build())
                 .call();
 
@@ -159,9 +157,9 @@ The Get Product Categories API retrieves all
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcProductsSchemasResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetProductCategoriesV1ProductsCategoriesGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcProductsSchemasResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -169,7 +167,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcProductsSchemasResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetProductCategoriesV1ProductsCategoriesGetResponse res = sdk.products().getProductCategoriesV1ProductsCategoriesGet()
@@ -215,9 +213,9 @@ The Get Product By ID API retrieves detailed information about
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcProductsSchemasResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetProductByIdV1ProductsProductIdGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcProductsSchemasResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -225,7 +223,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcProductsSchemasResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetProductByIdV1ProductsProductIdGetResponse res = sdk.products().getById()
@@ -276,12 +274,9 @@ The Update Product API allows users to modify the details of
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.ProductStatusEnum;
-import com.kintsugi.taxplatform.models.components.ProductUpdateV2;
-import com.kintsugi.taxplatform.models.errors.BackendSrcProductsSchemasResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.Product;
 import com.kintsugi.taxplatform.models.operations.UpdateProductV1ProductsProductIdPutResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 
 public class Application {
@@ -289,7 +284,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcProductsSchemasResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         UpdateProductV1ProductsProductIdPutResponse res = sdk.products().update()
@@ -297,7 +292,7 @@ public class Application {
                 .xOrganizationId("org_12345")
                 .requestBody(Product.of(ProductUpdateV2.builder()
                     .name("Updated T-Shirt")
-                    .status(ProductStatusEnum.APPROVED)
+                    .productStatusEnum(ProductStatusEnum.APPROVED)
                     .productCategory("Physical")
                     .productSubcategory("General Clothing")
                     .taxExempt(false)

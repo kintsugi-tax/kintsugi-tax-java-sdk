@@ -15,7 +15,7 @@ Developer-friendly & type-safe Java SDK specifically catered to leverage *tax-pl
 <!-- Start Summary [summary] -->
 ## Summary
 
-Kintsugi Customer API: Publicly documented Kintsugi Customer API endpoints. The source (openapi/_source/openapi-master.json) is the platform spec filtered to the documented customer surface (openapi/customer-endpoints.json); scripts/build-specs.mjs re-applies that filter here. Do not edit by hand.
+Kintsugi Customer and Tenanted APIs: Publicly documented Kintsugi Customer API and Tenanted API operations. Customer operations follow developer-docs openapi/customer-endpoints.json. Tenanted operations follow openapi/tenanted-endpoints.json after excluding partner-only operations. Do not edit by hand.
 <!-- End Summary [summary] -->
 
 <!-- Start Table of Contents [toc] -->
@@ -50,7 +50,7 @@ The samples below show how a published SDK artifact is used:
 
 Gradle:
 ```groovy
-implementation 'com.trykintsugi:kintsugi-tax-java-sdk:0.17.0'
+implementation 'com.trykintsugi:kintsugi-tax-java-sdk:0.18.0'
 ```
 
 Maven:
@@ -58,7 +58,7 @@ Maven:
 <dependency>
     <groupId>com.trykintsugi</groupId>
     <artifactId>kintsugi-tax-java-sdk</artifactId>
-    <version>0.17.0</version>
+    <version>0.18.0</version>
 </dependency>
 ```
 
@@ -86,11 +86,8 @@ gradlew.bat publishToMavenLocal -Pskip.signing
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.AddressBase;
-import com.kintsugi.taxplatform.models.components.CountryCodeEnum;
-import com.kintsugi.taxplatform.models.errors.BackendSrcAddressValidationResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.SearchV1AddressValidationSearchPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 
 public class Application {
@@ -98,7 +95,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcAddressValidationResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         AddressBase req = AddressBase.builder()
@@ -130,9 +127,9 @@ package hello.world;
 
 import com.kintsugi.taxplatform.AsyncSDK;
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.AddressBase;
-import com.kintsugi.taxplatform.models.components.CountryCodeEnum;
 import com.kintsugi.taxplatform.models.operations.async.SearchV1AddressValidationSearchPostResponse;
+import com.kintsugi.taxplatform.models.v1.AddressBase;
+import com.kintsugi.taxplatform.models.v1.CountryCodeEnum;
 import java.util.concurrent.CompletableFuture;
 
 public class Application {
@@ -140,7 +137,7 @@ public class Application {
     public static void main(String[] args) {
 
         AsyncSDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build()
             .async();
 
@@ -254,20 +251,17 @@ Async support is available for:
 
 This SDK supports the following security scheme globally:
 
-| Name           | Type   | Scheme  |
-| -------------- | ------ | ------- |
-| `apiKeyHeader` | apiKey | API key |
+| Name             | Type   | Scheme  |
+| ---------------- | ------ | ------- |
+| `v1APIKeyHeader` | apiKey | API key |
 
-To authenticate with the API the `apiKeyHeader` parameter must be set when initializing the SDK client instance. For example:
+To authenticate with the API the `v1APIKeyHeader` parameter must be set when initializing the SDK client instance. For example:
 ```java
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.AddressBase;
-import com.kintsugi.taxplatform.models.components.CountryCodeEnum;
-import com.kintsugi.taxplatform.models.errors.BackendSrcAddressValidationResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.SearchV1AddressValidationSearchPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 
 public class Application {
@@ -275,7 +269,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcAddressValidationResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         AddressBase req = AddressBase.builder()
@@ -296,6 +290,56 @@ public class Application {
 
         if (res.response200SearchV1AddressValidationSearchPost().isPresent()) {
             System.out.println(res.response200SearchV1AddressValidationSearchPost().get());
+        }
+    }
+}
+```
+
+### Per-Operation Security Schemes
+
+Some operations in this SDK require the security scheme to be specified at the request level. For example:
+```java
+package hello.world;
+
+import com.kintsugi.taxplatform.SDK;
+import com.kintsugi.taxplatform.models.operations.SuggestAddressesAddressesSuggestionsPostRequest;
+import com.kintsugi.taxplatform.models.operations.SuggestAddressesAddressesSuggestionsPostResponse;
+import com.kintsugi.taxplatform.models.tenanted.*;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws ErrorEnvelope, Exception {
+
+        SDK sdk = SDK.builder()
+            .build();
+
+        SuggestAddressesAddressesSuggestionsPostRequest req = SuggestAddressesAddressesSuggestionsPostRequest.builder()
+                .addressSuggestionsRequest(AddressSuggestionsRequest.builder()
+                    .street1("123 Main St")
+                    .street2("Suite 400")
+                    .city("San Francisco")
+                    .county("San Francisco County")
+                    .state("CA")
+                    .postalCode("94107")
+                    .countryCode("US")
+                    .fullAddress("123 Main St, San Francisco, CA 94107, US")
+                    .build())
+                .organizationId("orgn_12345")
+                .connectionId("conn_12345")
+                .entityId("realm_12345")
+                .entitySource("QUICKBOOKS")
+                .build();
+
+        SuggestAddressesAddressesSuggestionsPostResponse res = sdk.tenanted().addresses().suggestAddressesAddressesSuggestionsPost()
+                .request(req)
+                .security(SuggestAddressesAddressesSuggestionsPostSecurity.builder()
+                    .tenantedAPIKeyHeader(System.getenv().getOrDefault("TENANTED_API_KEY_HEADER", ""))
+                    .build())
+                .call();
+
+        if (res.responseSuggestAddressesAddressesSuggestionsPost().isPresent()) {
+            System.out.println(res.responseSuggestAddressesAddressesSuggestionsPost().get());
         }
     }
 }
@@ -383,6 +427,139 @@ public class Application {
 
 * [estimate](docs/sdks/taxestimation/README.md#estimate) - Estimate tax
 
+### [Tenanted.Addresses](docs/sdks/addresses/README.md)
+
+* [suggestAddressesAddressesSuggestionsPost](docs/sdks/addresses/README.md#suggestaddressesaddressessuggestionspost) - Suggest addresses for a partial input
+* [validateAddressAddressesValidatePost](docs/sdks/addresses/README.md#validateaddressaddressesvalidatepost) - Validate and enrich an address
+
+### [Tenanted.ApiKeys](docs/sdks/apikeys/README.md)
+
+* [listApiKeysApiKeysGet](docs/sdks/apikeys/README.md#listapikeysapikeysget) - List API keys
+* [createApiKey](docs/sdks/apikeys/README.md#createapikey) - Create an API key
+* [updateApiKeyApiKeysApiKeyIdPatch](docs/sdks/apikeys/README.md#updateapikeyapikeysapikeyidpatch) - Update an API key
+* [deleteApiKey](docs/sdks/apikeys/README.md#deleteapikey) - Revoke an API key
+
+### [Tenanted.Attachments](docs/sdks/attachments/README.md)
+
+* [listAttachmentsAttachmentsGet](docs/sdks/attachments/README.md#listattachmentsattachmentsget) - List attachments for a related entity
+
+### [Tenanted.Connections](docs/sdks/connections/README.md)
+
+* [listConnectionsConnectionsGet](docs/sdks/connections/README.md#listconnectionsconnectionsget) - List connections
+* [enableTaxCollectionConnectionsConnIdEnableTaxCollectionPost](docs/sdks/connections/README.md#enabletaxcollectionconnectionsconnidenabletaxcollectionpost) - Enable tax collection on a connection
+
+### [Tenanted.Credits](docs/sdks/credits/README.md)
+
+* [listCreditsCreditsGet](docs/sdks/credits/README.md#listcreditscreditsget) - List credits
+* [createCreditCreditsPost](docs/sdks/credits/README.md#createcreditcreditspost) - Create a credit
+
+### [Tenanted.Customers](docs/sdks/tenantedcustomers/README.md)
+
+* [createCustomerCustomersPost](docs/sdks/tenantedcustomers/README.md#createcustomercustomerspost) - Create a customer
+* [listCustomersCustomersGet](docs/sdks/tenantedcustomers/README.md#listcustomerscustomersget) - List customers
+* [getCustomerCustomersCustomerIdGet](docs/sdks/tenantedcustomers/README.md#getcustomercustomerscustomeridget) - Get a customer by id
+* [updateCustomerCustomersCustomerIdPatch](docs/sdks/tenantedcustomers/README.md#updatecustomercustomerscustomeridpatch) - Update a customer
+* [archiveCustomerCustomersCustomerIdDelete](docs/sdks/tenantedcustomers/README.md#archivecustomercustomerscustomeriddelete) - Archive a customer
+* [upsertCustomerTaxRegistrationCustomersCustomerIdTaxRegistrationsPost](docs/sdks/tenantedcustomers/README.md#upsertcustomertaxregistrationcustomerscustomeridtaxregistrationspost) - Upsert a customer tax registration by tax id
+
+### [Tenanted.ExemptionRequests](docs/sdks/exemptionrequests/README.md)
+
+* [createExemptionRequestExemptionRequestsPost](docs/sdks/exemptionrequests/README.md#createexemptionrequestexemptionrequestspost) - Create an exemption request
+* [listExemptionRequestsExemptionRequestsGet](docs/sdks/exemptionrequests/README.md#listexemptionrequestsexemptionrequestsget) - List exemption requests
+* [listExemptionRequestCertificatesExemptionRequestsRequestIdCertificatesGet](docs/sdks/exemptionrequests/README.md#listexemptionrequestcertificatesexemptionrequestsrequestidcertificatesget) - List an exemption request's certificates
+* [resendExemptionRequestExemptionRequestsRequestIdResendPost](docs/sdks/exemptionrequests/README.md#resendexemptionrequestexemptionrequestsrequestidresendpost) - Resend an exemption request's upload link
+
+### [Tenanted.Exemptions](docs/sdks/tenantedexemptions/README.md)
+
+* [createExemptionExemptionsPost](docs/sdks/tenantedexemptions/README.md#createexemptionexemptionspost) - Create an exemption
+* [listExemptionsExemptionsGet](docs/sdks/tenantedexemptions/README.md#listexemptionsexemptionsget) - List exemptions
+* [getExemptionExemptionsExemptionIdGet](docs/sdks/tenantedexemptions/README.md#getexemptionexemptionsexemptionidget) - Get an exemption by id
+* [updateExemptionExemptionsExemptionIdPatch](docs/sdks/tenantedexemptions/README.md#updateexemptionexemptionsexemptionidpatch) - Update an exemption
+* [archiveExemptionExemptionsExemptionIdDelete](docs/sdks/tenantedexemptions/README.md#archiveexemptionexemptionsexemptioniddelete) - Archive an exemption
+* [uploadExemptionCertificateExemptionsExemptionIdCertificatesPost](docs/sdks/tenantedexemptions/README.md#uploadexemptioncertificateexemptionsexemptionidcertificatespost) - Upload an exemption certificate
+* [downloadExemptionCertificateExemptionsExemptionIdCertificatesCertificateIdGet](docs/sdks/tenantedexemptions/README.md#downloadexemptioncertificateexemptionsexemptionidcertificatescertificateidget) - Download an exemption certificate
+
+### [Tenanted.Filings](docs/sdks/tenantedfilings/README.md)
+
+* [listFilingsFilingsGet](docs/sdks/tenantedfilings/README.md#listfilingsfilingsget) - List filings
+* [createBackFilingRequestFilingsBackFilingRequestPost](docs/sdks/tenantedfilings/README.md#createbackfilingrequestfilingsbackfilingrequestpost) - Request back-filings
+* [getBackFilingRequestOptionsFilingsBackFilingRequestOptionsGet](docs/sdks/tenantedfilings/README.md#getbackfilingrequestoptionsfilingsbackfilingrequestoptionsget) - List back-filing request options
+* [getBackFilingTermsFilingsBackFilingTermsCurrentGet](docs/sdks/tenantedfilings/README.md#getbackfilingtermsfilingsbackfilingtermscurrentget) - Get the current back-filing terms
+* [getFilingsSummaryFilingsSummaryGet](docs/sdks/tenantedfilings/README.md#getfilingssummaryfilingssummaryget) - Summarize filings
+* [getFilingFilingsFilingIdGet](docs/sdks/tenantedfilings/README.md#getfilingfilingsfilingidget) - Get a filing by id
+* [approveFilingFilingsFilingIdApprovePost](docs/sdks/tenantedfilings/README.md#approvefilingfilingsfilingidapprovepost) - Approve a filing
+* [getPaymentInstructionsFilingsFilingIdPaymentInstructionsGet](docs/sdks/tenantedfilings/README.md#getpaymentinstructionsfilingsfilingidpaymentinstructionsget) - Get a filing's payment instructions
+
+### [Tenanted.Imports](docs/sdks/imports/README.md)
+
+* [getImportTemplateImportsTemplateGet](docs/sdks/imports/README.md#getimporttemplateimportstemplateget) - Download a CSV import template
+* [validateImportImportsValidatePost](docs/sdks/imports/README.md#validateimportimportsvalidatepost) - Validate a CSV file
+* [getImportImportsImportIdGet](docs/sdks/imports/README.md#getimportimportsimportidget) - Get an import by id
+* [getImportErrorFileImportsImportIdErrorFileGet](docs/sdks/imports/README.md#getimporterrorfileimportsimportiderrorfileget) - Get a download link for an import's error artifact
+* [ingestImportImportsImportIdIngestPost](docs/sdks/imports/README.md#ingestimportimportsimportidingestpost) - Import the validated rows
+
+### [Tenanted.Nexus](docs/sdks/tenantednexus/README.md)
+
+* [listNexus](docs/sdks/tenantednexus/README.md#listnexus) - List nexus determinations
+* [getNexusNexusNexusIdGet](docs/sdks/tenantednexus/README.md#getnexusnexusnexusidget) - Get a nexus determination
+
+### [Tenanted.Organizations](docs/sdks/organizations/README.md)
+
+* [getOrganizationDetails](docs/sdks/organizations/README.md#getorganizationdetails) - Get organization details
+* [patchOrganizationDetails](docs/sdks/organizations/README.md#patchorganizationdetails) - Update organization details
+* [listOrganizations](docs/sdks/organizations/README.md#listorganizations) - List organizations
+
+### [Tenanted.PhysicalNexus](docs/sdks/physicalnexus/README.md)
+
+* [listPhysicalNexus](docs/sdks/physicalnexus/README.md#listphysicalnexus) - List physical presences
+* [createPhysicalNexus](docs/sdks/physicalnexus/README.md#createphysicalnexus) - Record a physical presence
+* [listPhysicalNexusCategories](docs/sdks/physicalnexus/README.md#listphysicalnexuscategories) - List the physical presence category catalog
+* [getPhysicalNexusPhysicalNexusPhysicalNexusIdGet](docs/sdks/physicalnexus/README.md#getphysicalnexusphysicalnexusphysicalnexusidget) - Get a physical presence
+* [updatePhysicalNexusPhysicalNexusPhysicalNexusIdPatch](docs/sdks/physicalnexus/README.md#updatephysicalnexusphysicalnexusphysicalnexusidpatch) - Update a physical presence
+* [deletePhysicalNexusPhysicalNexusPhysicalNexusIdDelete](docs/sdks/physicalnexus/README.md#deletephysicalnexusphysicalnexusphysicalnexusiddelete) - Delete a physical presence
+
+### [Tenanted.Products](docs/sdks/tenantedproducts/README.md)
+
+* [createProductProductsPost](docs/sdks/tenantedproducts/README.md#createproductproductspost) - Create a product
+* [listProductsProductsGet](docs/sdks/tenantedproducts/README.md#listproductsproductsget) - List products
+* [bulkApproveProductsProductsBulkApprovePost](docs/sdks/tenantedproducts/README.md#bulkapproveproductsproductsbulkapprovepost) - Approve partially-approved products in bulk
+* [listProductCategoriesProductsCategoriesGet](docs/sdks/tenantedproducts/README.md#listproductcategoriesproductscategoriesget) - List the product category catalog
+* [getProductProductsProductIdGet](docs/sdks/tenantedproducts/README.md#getproductproductsproductidget) - Get a product by id
+* [updateProductProductsProductIdPatch](docs/sdks/tenantedproducts/README.md#updateproductproductsproductidpatch) - Update a product
+* [archiveProductProductsProductIdDelete](docs/sdks/tenantedproducts/README.md#archiveproductproductsproductiddelete) - Archive a product
+
+### [Tenanted.Registrations](docs/sdks/tenantedregistrations/README.md)
+
+* [getRegistrationJurisdictionFieldsRegistrationJurisdictionFieldsGet](docs/sdks/tenantedregistrations/README.md#getregistrationjurisdictionfieldsregistrationjurisdictionfieldsget) - Get a jurisdiction's registration form
+* [listRegistrationJurisdictionsRegistrationJurisdictionsGet](docs/sdks/tenantedregistrations/README.md#listregistrationjurisdictionsregistrationjurisdictionsget) - List registration jurisdictions
+* [listRegistrationsRegistrationsGet](docs/sdks/tenantedregistrations/README.md#listregistrationsregistrationsget) - List registrations
+* [createRegistrationRegistrationsPost](docs/sdks/tenantedregistrations/README.md#createregistrationregistrationspost) - Create a registration
+* [getRegistrationRegistrationsRegistrationIdGet](docs/sdks/tenantedregistrations/README.md#getregistrationregistrationsregistrationidget) - Get a registration by id
+* [updateRegistrationRegistrationsRegistrationIdPatch](docs/sdks/tenantedregistrations/README.md#updateregistrationregistrationsregistrationidpatch) - Update a registration
+* [uploadRegistrationAttachmentRegistrationsRegistrationIdAttachmentsPost](docs/sdks/tenantedregistrations/README.md#uploadregistrationattachmentregistrationsregistrationidattachmentspost) - Upload an attachment for a registration
+* [deregisterRegistrationRegistrationsRegistrationIdDeregisterPost](docs/sdks/tenantedregistrations/README.md#deregisterregistrationregistrationsregistrationidderegisterpost) - Deregister a registration
+* [listRegistrationOssCountriesRegistrationsRegistrationIdOssCountriesGet](docs/sdks/tenantedregistrations/README.md#listregistrationosscountriesregistrationsregistrationidosscountriesget) - List a registration's OSS countries
+
+### [Tenanted.TaxEstimations](docs/sdks/taxestimations/README.md)
+
+* [createTaxEstimateTaxEstimationsPost](docs/sdks/taxestimations/README.md#createtaxestimatetaxestimationspost) - Estimate tax on a transaction
+
+### [Tenanted.Transactions](docs/sdks/tenantedtransactions/README.md)
+
+* [createTransactionTransactionsPost](docs/sdks/tenantedtransactions/README.md#createtransactiontransactionspost) - Create a transaction
+* [listTransactionsTransactionsGet](docs/sdks/tenantedtransactions/README.md#listtransactionstransactionsget) - List transactions
+* [archiveTransactionTransactionsArchivePost](docs/sdks/tenantedtransactions/README.md#archivetransactiontransactionsarchivepost) - Archive a transaction
+* [listTransactionsByFilingTransactionsFilingsFilingIdGet](docs/sdks/tenantedtransactions/README.md#listtransactionsbyfilingtransactionsfilingsfilingidget) - List a filing's transactions
+* [getTransactionTransactionsTransactionIdGet](docs/sdks/tenantedtransactions/README.md#gettransactiontransactionstransactionidget) - Get a transaction by id
+* [updateTransactionTransactionsTransactionIdPut](docs/sdks/tenantedtransactions/README.md#updatetransactiontransactionstransactionidput) - Update a transaction
+* [updateCreditNoteTransactionsTransactionIdPatch](docs/sdks/tenantedtransactions/README.md#updatecreditnotetransactionstransactionidpatch) - Update a credit note
+* [getRelatedTransactionsTransactionsTransactionIdRelatedGet](docs/sdks/tenantedtransactions/README.md#getrelatedtransactionstransactionstransactionidrelatedget) - List related transactions
+* [setTransactionTaxOnlyTransactionsTransactionIdTaxOnlyPatch](docs/sdks/tenantedtransactions/README.md#settransactiontaxonlytransactionstransactionidtaxonlypatch) - Mark or unmark a transaction as tax-only
+
+### [Tenanted.Users](docs/sdks/users/README.md)
+
+* [listUsersUsersGet](docs/sdks/users/README.md#listusersusersget) - List organization users
+
 ### [Transactions](docs/sdks/transactions/README.md)
 
 * [get](docs/sdks/transactions/README.md#get) - Get transactions
@@ -424,10 +601,9 @@ Handling errors in this SDK should largely match your expectations. All operatio
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.AddressBase;
-import com.kintsugi.taxplatform.models.components.CountryCodeEnum;
-import com.kintsugi.taxplatform.models.errors.*;
+import com.kintsugi.taxplatform.models.errors.SDKError;
 import com.kintsugi.taxplatform.models.operations.SearchV1AddressValidationSearchPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.io.UncheckedIOException;
 import java.lang.Exception;
 import java.lang.String;
@@ -438,7 +614,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcAddressValidationResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
         try {
 
@@ -500,7 +676,7 @@ public class Application {
 **Primary error:**
 * [`SDKError`](./src/main/java/models/errors/SDKError.java): The base class for HTTP error responses.
 
-<details><summary>Less common errors (17)</summary>
+<details><summary>Less common errors (18)</summary>
 
 <br />
 
@@ -510,17 +686,18 @@ public class Application {
 many more subclasses in the JDK platform).
 
 **Inherit from [`SDKError`](./src/main/java/models/errors/SDKError.java)**:
-* [`com.kintsugi.taxplatform.models.errors.ErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.errors.ErrorResponse.java): Applicable to 34 of 55 methods.*
-* [`com.kintsugi.taxplatform.models.errors.HTTPValidationError`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.errors.HTTPValidationError.java): Validation Error. Status code `422`. Applicable to 22 of 55 methods.*
-* [`com.kintsugi.taxplatform.models.errors.BackendSrcExemptionsResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.errors.BackendSrcExemptionsResponsesValidationErrorResponse.java): Validation issues, such as missing required fields or invalid field values. Status code `422`. Applicable to 5 of 55 methods.*
-* [`com.kintsugi.taxplatform.models.errors.BackendSrcProductsSchemasResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.errors.BackendSrcProductsSchemasResponsesValidationErrorResponse.java): Validation error. Status code `422`. Applicable to 5 of 55 methods.*
-* [`com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse.java): Validation error. Status code `422`. Applicable to 5 of 55 methods.*
-* [`com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse.java): Status code `422`. Applicable to 5 of 55 methods.*
-* [`com.kintsugi.taxplatform.models.errors.BackendSrcNexusResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.errors.BackendSrcNexusResponsesValidationErrorResponse.java): Validation error. Status code `422`. Applicable to 4 of 55 methods.*
-* [`com.kintsugi.taxplatform.models.errors.BackendSrcCustomersResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.errors.BackendSrcCustomersResponsesValidationErrorResponse.java): Query parameters failed validation, such as an out-of-range page number. Status code `422`. Applicable to 3 of 55 methods.*
-* [`com.kintsugi.taxplatform.models.errors.BackendSrcFilingsResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.errors.BackendSrcFilingsResponsesValidationErrorResponse.java): Validation error. Status code `422`. Applicable to 3 of 55 methods.*
-* [`com.kintsugi.taxplatform.models.errors.BackendSrcAddressValidationResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.errors.BackendSrcAddressValidationResponsesValidationErrorResponse.java): Validation error - Address fields failed validation or are incomplete. Status code `422`. Applicable to 2 of 55 methods.*
-* [`com.kintsugi.taxplatform.models.errors.BackendSrcTaxEstimationResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.errors.BackendSrcTaxEstimationResponsesValidationErrorResponse.java): Validation Error. Status code `422`. Applicable to 1 of 55 methods.*
+* [`com.kintsugi.taxplatform.models.tenanted.ErrorEnvelope`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.tenanted.ErrorEnvelope.java): The body returned with every error response. Applicable to 79 of 134 methods.*
+* [`com.kintsugi.taxplatform.models.v1.ErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.v1.ErrorResponse.java): Applicable to 34 of 134 methods.*
+* [`com.kintsugi.taxplatform.models.v1.HTTPValidationError`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.v1.HTTPValidationError.java): Validation Error. Status code `422`. Applicable to 23 of 134 methods.*
+* [`com.kintsugi.taxplatform.models.v1.BackendSrcExemptionsResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.v1.BackendSrcExemptionsResponsesValidationErrorResponse.java): Validation issues, such as missing required fields or invalid field values. Status code `422`. Applicable to 5 of 134 methods.*
+* [`com.kintsugi.taxplatform.models.v1.BackendSrcProductsSchemasResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.v1.BackendSrcProductsSchemasResponsesValidationErrorResponse.java): Validation error. Status code `422`. Applicable to 5 of 134 methods.*
+* [`com.kintsugi.taxplatform.models.v1.BackendSrcRegistrationsResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.v1.BackendSrcRegistrationsResponsesValidationErrorResponse.java): Validation error. Status code `422`. Applicable to 5 of 134 methods.*
+* [`com.kintsugi.taxplatform.models.v1.BackendSrcTransactionsResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.v1.BackendSrcTransactionsResponsesValidationErrorResponse.java): Status code `422`. Applicable to 5 of 134 methods.*
+* [`com.kintsugi.taxplatform.models.v1.BackendSrcNexusResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.v1.BackendSrcNexusResponsesValidationErrorResponse.java): Validation error. Status code `422`. Applicable to 4 of 134 methods.*
+* [`com.kintsugi.taxplatform.models.v1.BackendSrcCustomersResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.v1.BackendSrcCustomersResponsesValidationErrorResponse.java): Query parameters failed validation, such as an out-of-range page number. Status code `422`. Applicable to 3 of 134 methods.*
+* [`com.kintsugi.taxplatform.models.v1.BackendSrcFilingsResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.v1.BackendSrcFilingsResponsesValidationErrorResponse.java): Validation error. Status code `422`. Applicable to 3 of 134 methods.*
+* [`com.kintsugi.taxplatform.models.v1.BackendSrcAddressValidationResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.v1.BackendSrcAddressValidationResponsesValidationErrorResponse.java): Validation error - Address fields failed validation or are incomplete. Status code `422`. Applicable to 2 of 134 methods.*
+* [`com.kintsugi.taxplatform.models.v1.BackendSrcTaxEstimationResponsesValidationErrorResponse`](./src/main/java/models/errors/com.kintsugi.taxplatform.models.v1.BackendSrcTaxEstimationResponsesValidationErrorResponse.java): Validation Error. Status code `422`. Applicable to 1 of 134 methods.*
 
 
 </details>
@@ -538,11 +715,8 @@ The default server can be overridden globally using the `.serverURL(String serve
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.AddressBase;
-import com.kintsugi.taxplatform.models.components.CountryCodeEnum;
-import com.kintsugi.taxplatform.models.errors.BackendSrcAddressValidationResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.SearchV1AddressValidationSearchPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 
 public class Application {
@@ -551,7 +725,7 @@ public class Application {
 
         SDK sdk = SDK.builder()
                 .serverURL("https://api.trykintsugi.com")
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         AddressBase req = AddressBase.builder()

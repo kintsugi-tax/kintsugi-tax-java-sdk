@@ -6,54 +6,54 @@ package com.kintsugi.taxplatform.models.operations;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.kintsugi.taxplatform.models.components.AlabamaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.ArizonaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.ArkansasRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.CaliforniaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.ConnecticutRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.DistrictOfColumbiaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.FloridaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.GeorgiaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.HawaiiRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.IdahoRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.IllinoisRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.IndianaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.IowaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.KansasRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.KentuckyRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.LouisianaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.MaineRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.MarylandRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.MassachusettsRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.MichiganRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.MinnesotaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.MississippiRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.MissouriRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.NebraskaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.NevadaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.NewJerseyRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.NewMexicoRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.NewYorkRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.NorthCarolinaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.NorthDakotaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.OSSRegistrationCreatePayload;
-import com.kintsugi.taxplatform.models.components.OhioRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.OklahomaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.PennsylvaniaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.RegistrationCreatePayload;
-import com.kintsugi.taxplatform.models.components.RhodeIslandRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.SSTRegistrationCreatePayload;
-import com.kintsugi.taxplatform.models.components.SouthCarolinaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.SouthDakotaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.TennesseeRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.TexasRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.UtahRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.VermontRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.VirginiaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.WashingtonRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.WestVirginiaRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.WisconsinRegistrationPayload;
-import com.kintsugi.taxplatform.models.components.WyomingRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.AlabamaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.ArizonaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.ArkansasRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.CaliforniaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.ConnecticutRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.DistrictOfColumbiaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.FloridaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.GeorgiaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.HawaiiRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.IdahoRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.IllinoisRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.IndianaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.IowaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.KansasRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.KentuckyRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.LouisianaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.MaineRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.MarylandRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.MassachusettsRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.MichiganRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.MinnesotaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.MississippiRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.MissouriRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.NebraskaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.NevadaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.NewJerseyRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.NewMexicoRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.NewYorkRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.NorthCarolinaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.NorthDakotaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.OSSRegistrationCreatePayload;
+import com.kintsugi.taxplatform.models.v1.OhioRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.OklahomaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.PennsylvaniaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.RegistrationCreatePayload;
+import com.kintsugi.taxplatform.models.v1.RhodeIslandRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.SSTRegistrationCreatePayload;
+import com.kintsugi.taxplatform.models.v1.SouthCarolinaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.SouthDakotaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.TennesseeRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.TexasRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.UtahRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.VermontRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.VirginiaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.WashingtonRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.WestVirginiaRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.WisconsinRegistrationPayload;
+import com.kintsugi.taxplatform.models.v1.WyomingRegistrationPayload;
 import com.kintsugi.taxplatform.utils.OneOfDeserializer;
 import com.kintsugi.taxplatform.utils.TypedObject;
 import com.kintsugi.taxplatform.utils.Utils.JsonShape;
@@ -316,54 +316,54 @@ public class CreateRegistration {
     /**
      * Returns an instance of one of these types:
      * <ul>
-     * <li>{@code com.kintsugi.taxplatform.models.components.AlabamaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.ArizonaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.ArkansasRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.CaliforniaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.ConnecticutRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.DistrictOfColumbiaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.GeorgiaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.HawaiiRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.IdahoRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.IllinoisRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.IndianaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.IowaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.KansasRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.MassachusettsRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.MississippiRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.MichiganRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.MissouriRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.TennesseeRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.TexasRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.UtahRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.VermontRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.VirginiaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.WashingtonRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.WestVirginiaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.WisconsinRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.MaineRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.MinnesotaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.RegistrationCreatePayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.OSSRegistrationCreatePayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.SSTRegistrationCreatePayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.KentuckyRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.MarylandRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.NebraskaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.NevadaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.NewJerseyRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.NewMexicoRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.NewYorkRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.NorthDakotaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.SouthCarolinaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.OklahomaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.LouisianaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.OhioRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.PennsylvaniaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.RhodeIslandRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.SouthDakotaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.FloridaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.NorthCarolinaRegistrationPayload}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.WyomingRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.AlabamaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.ArizonaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.ArkansasRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.CaliforniaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.ConnecticutRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.DistrictOfColumbiaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.GeorgiaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.HawaiiRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.IdahoRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.IllinoisRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.IndianaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.IowaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.KansasRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.MassachusettsRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.MississippiRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.MichiganRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.MissouriRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.TennesseeRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.TexasRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.UtahRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.VermontRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.VirginiaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.WashingtonRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.WestVirginiaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.WisconsinRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.MaineRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.MinnesotaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.RegistrationCreatePayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.OSSRegistrationCreatePayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.SSTRegistrationCreatePayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.KentuckyRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.MarylandRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.NebraskaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.NevadaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.NewJerseyRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.NewMexicoRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.NewYorkRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.NorthDakotaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.SouthCarolinaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.OklahomaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.LouisianaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.OhioRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.PennsylvaniaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.RhodeIslandRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.SouthDakotaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.FloridaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.NorthCarolinaRegistrationPayload}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.WyomingRegistrationPayload}</li>
      * </ul>
      * 
      * <p>Use {@code instanceof} to determine what type is returned. For example:

@@ -1,0 +1,10 @@
+# RegistrationJurisdictionList
+
+The distinct jurisdictions in scope, for building a registration filter.
+
+
+## Fields
+
+| Field                                                                                                                                                    | Type                                                                                                                                                     | Required                                                                                                                                                 | Description                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `jurisdictions`                                                                                                                                          | List\<[RegistrationJurisdiction](../../models/components/RegistrationJurisdiction.md)>                                                                   | :heavy_check_mark:                                                                                                                                       | Distinct country/state jurisdictions across the organizations in scope, ordered by country then state. Streamlined Sales Tax registrations are excluded. |

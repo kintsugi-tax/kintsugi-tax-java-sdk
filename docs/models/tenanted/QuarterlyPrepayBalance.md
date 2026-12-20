@@ -1,0 +1,12 @@
+# QuarterlyPrepayBalance
+
+Display-only balance-due breakdown for a CA Quarterly Prepayment reconciliation.
+
+
+## Fields
+
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            | Example                                                                                |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `grossTaxLiability`                                                                    | *String*                                                                               | :heavy_check_mark:                                                                     | The filing's stored full-quarter total tax liability.                                  | 10.00                                                                                  |
+| `balanceDue`                                                                           | *String*                                                                               | :heavy_check_mark:                                                                     | grossTaxLiability minus the sum of prepayment deductions.                              | 10.00                                                                                  |
+| `prepaymentDeductions`                                                                 | List\<[QuarterlyPrepayDeduction](../../models/components/QuarterlyPrepayDeduction.md)> | :heavy_minus_sign:                                                                     | The monthly prepayments netted out, ordered by period.                                 |                                                                                        |

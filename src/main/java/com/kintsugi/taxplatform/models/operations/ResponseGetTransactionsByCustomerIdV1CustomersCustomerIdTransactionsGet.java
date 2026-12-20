@@ -6,8 +6,8 @@ package com.kintsugi.taxplatform.models.operations;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.kintsugi.taxplatform.models.components.PageTransactionRead;
-import com.kintsugi.taxplatform.models.components.TransactionRead;
+import com.kintsugi.taxplatform.models.v1.PageTransactionRead;
+import com.kintsugi.taxplatform.models.v1.TransactionRead;
 import com.kintsugi.taxplatform.utils.OneOfDeserializer;
 import com.kintsugi.taxplatform.utils.TypedObject;
 import com.kintsugi.taxplatform.utils.Utils.JsonShape;
@@ -46,8 +46,8 @@ public class ResponseGetTransactionsByCustomerIdV1CustomersCustomerIdTransaction
     /**
      * Returns an instance of one of these types:
      * <ul>
-     * <li>{@code java.util.List<com.kintsugi.taxplatform.models.components.TransactionRead>}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.PageTransactionRead}</li>
+     * <li>{@code java.util.List<com.kintsugi.taxplatform.models.v1.TransactionRead>}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.PageTransactionRead}</li>
      * </ul>
      * 
      * <p>Use {@code instanceof} to determine what type is returned. For example:

@@ -4,8 +4,15 @@ sources:
     kintsugi-overlay:
         inputs:
             - location: https://api-doc.trykintsugi.com/openapi.json
+              modelNamespace: v1
+            # Current public Tenanted spec. Generate discovers the latest
+            # release from https://docs.trykintsugi.com/llms.txt and
+            # scripts/prepare_public_tenanted_spec.py pins this URL.
+            - location: https://docs.trykintsugi.com/reference/tenanted-2026-12-12.json
+              modelNamespace: tenanted
         overlays:
             - location: .speakeasy/speakeasy-modifications-overlay-1.yaml
+            - location: .speakeasy/speakeasy-modifications-overlay-tenanted.yaml
         output: output.yaml
         registry:
             location: registry.speakeasyapi.dev/kintsugi-ai/tax-platform/kintsugi-overlay

@@ -22,7 +22,38 @@ permissions:
       - labeled
       - unlabeled
 jobs:
+  resolve-public-tenanted:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Resolve the current public Tenanted spec
+        run: |
+          python3 scripts/prepare_public_tenanted_spec.py --print-only
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess, sys
+          workflow = Path(".speakeasy/workflow.yaml").read_text()
+          discovered = subprocess.check_output(
+              [sys.executable, "scripts/prepare_public_tenanted_spec.py", "--print-only"],
+              text=True,
+          )
+          url = [line.split(": ", 1)[1] for line in discovered.splitlines() if line.startswith("public Tenanted spec: ")][0]
+          version = [line.split(": ", 1)[1] for line in discovered.splitlines() if line.startswith("current public Tenanted release: ")][0]
+          if "https://api-doc.trykintsugi.com/tenanted/openapi.json" in workflow:
+              raise SystemExit("workflow.yaml still points at the gated api-doc Tenanted URL")
+          if url not in workflow:
+              raise SystemExit(f"workflow.yaml is not pinned to the current public Tenanted spec {url}")
+          overlay = Path(".speakeasy/speakeasy-modifications-overlay-tenanted.yaml").read_text()
+          defaults = set(re.findall(r'default:\s*"(\d{4}-\d{2}-\d{2})"', overlay))
+          if defaults != {version}:
+              raise SystemExit(f"Tenanted overlay Api-Version defaults {sorted(defaults)} != {version}")
+          print(f"Generate will use {url} with Api-Version {version}")
+          PY
   generate:
+    needs: resolve-public-tenanted
     uses: speakeasy-api/sdk-generation-action/.github/workflows/workflow-executor.yaml@v15
     with:
       force: ${{ github.event.inputs.force }}

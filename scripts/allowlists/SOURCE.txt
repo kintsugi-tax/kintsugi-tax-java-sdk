@@ -1,0 +1,11 @@
+Vendored copies of the public SDK allowlists.
+
+developer-docs is authoritative:
+  - developer-docs/openapi/customer-endpoints.json
+  - developer-docs/openapi/tenanted-endpoints.json
+  - developer-docs/lib/partner-surface.mjs  (partner-only exclusion)
+
+These files exist so this SDK repo can validate output.yaml in CI without
+depending on a sibling clone. Refresh them from developer-docs when the
+documented public surface changes. Do not treat this directory as the source
+of truth.

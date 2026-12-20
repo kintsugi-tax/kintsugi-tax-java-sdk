@@ -1,0 +1,222 @@
+[
+  {
+    "method": "post",
+    "path": "/v1/address_validation/search"
+  },
+  {
+    "method": "post",
+    "path": "/v1/address_validation/suggestions"
+  },
+  {
+    "method": "get",
+    "path": "/v1/customers"
+  },
+  {
+    "method": "post",
+    "path": "/v1/customers"
+  },
+  {
+    "method": "get",
+    "path": "/v1/customers/external/{external_id}"
+  },
+  {
+    "method": "get",
+    "path": "/v1/customers/{customer_id}"
+  },
+  {
+    "method": "put",
+    "path": "/v1/customers/{customer_id}"
+  },
+  {
+    "method": "post",
+    "path": "/v1/customers/{customer_id}/tax-registrations"
+  },
+  {
+    "method": "get",
+    "path": "/v1/customers/{customer_id}/transactions"
+  },
+  {
+    "method": "post",
+    "path": "/v1/customers/{customer_id}/transactions"
+  },
+  {
+    "method": "get",
+    "path": "/v1/exemptions"
+  },
+  {
+    "method": "post",
+    "path": "/v1/exemptions"
+  },
+  {
+    "method": "get",
+    "path": "/v1/exemptions/partial-certificate-types"
+  },
+  {
+    "method": "get",
+    "path": "/v1/exemptions/{exemption_id}"
+  },
+  {
+    "method": "get",
+    "path": "/v1/exemptions/{exemption_id}/attachments"
+  },
+  {
+    "method": "post",
+    "path": "/v1/exemptions/{exemption_id}/attachments"
+  },
+  {
+    "method": "get",
+    "path": "/v1/filings"
+  },
+  {
+    "method": "post",
+    "path": "/v1/filings/back-filing-request"
+  },
+  {
+    "method": "get",
+    "path": "/v1/filings/back-filing-request/options"
+  },
+  {
+    "method": "get",
+    "path": "/v1/filings/back-filing-terms/current"
+  },
+  {
+    "method": "get",
+    "path": "/v1/filings/registration/{registration_id}"
+  },
+  {
+    "method": "get",
+    "path": "/v1/filings/{filing_id}"
+  },
+  {
+    "method": "put",
+    "path": "/v1/filings/{filing_id}/approve"
+  },
+  {
+    "method": "get",
+    "path": "/v1/nexus"
+  },
+  {
+    "method": "get",
+    "path": "/v1/nexus/physical_nexus"
+  },
+  {
+    "method": "post",
+    "path": "/v1/nexus/physical_nexus"
+  },
+  {
+    "method": "get",
+    "path": "/v1/nexus/physical_nexus/categories"
+  },
+  {
+    "method": "delete",
+    "path": "/v1/nexus/physical_nexus/{physical_nexus_id}"
+  },
+  {
+    "method": "put",
+    "path": "/v1/nexus/physical_nexus/{physical_nexus_id}"
+  },
+  {
+    "method": "get",
+    "path": "/v1/nexus/{nexus_id}"
+  },
+  {
+    "method": "get",
+    "path": "/v1/products"
+  },
+  {
+    "method": "post",
+    "path": "/v1/products"
+  },
+  {
+    "method": "get",
+    "path": "/v1/products/categories"
+  },
+  {
+    "method": "get",
+    "path": "/v1/products/{product_id}"
+  },
+  {
+    "method": "put",
+    "path": "/v1/products/{product_id}"
+  },
+  {
+    "method": "get",
+    "path": "/v1/registrations"
+  },
+  {
+    "method": "post",
+    "path": "/v1/registrations"
+  },
+  {
+    "method": "get",
+    "path": "/v1/registrations/jurisdiction-specific-fields"
+  },
+  {
+    "method": "get",
+    "path": "/v1/registrations/jurisdictions"
+  },
+  {
+    "method": "get",
+    "path": "/v1/registrations/{registration_id}"
+  },
+  {
+    "method": "put",
+    "path": "/v1/registrations/{registration_id}"
+  },
+  {
+    "method": "post",
+    "path": "/v1/registrations/{registration_id}/attachments"
+  },
+  {
+    "method": "post",
+    "path": "/v1/registrations/{registration_id}/deregister"
+  },
+  {
+    "method": "get",
+    "path": "/v1/registrations/{registration_id}/oss-countries"
+  },
+  {
+    "method": "post",
+    "path": "/v1/tax/estimate"
+  },
+  {
+    "method": "get",
+    "path": "/v1/transactions"
+  },
+  {
+    "method": "post",
+    "path": "/v1/transactions"
+  },
+  {
+    "method": "post",
+    "path": "/v1/transactions/archive"
+  },
+  {
+    "method": "get",
+    "path": "/v1/transactions/external/{external_id}"
+  },
+  {
+    "method": "get",
+    "path": "/v1/transactions/filings/{filing_id}"
+  },
+  {
+    "method": "post",
+    "path": "/v1/transactions/{original_transaction_id}/credit_notes"
+  },
+  {
+    "method": "put",
+    "path": "/v1/transactions/{original_transaction_id}/credit_notes/{credit_note_id}"
+  },
+  {
+    "method": "get",
+    "path": "/v1/transactions/{transaction_id}"
+  },
+  {
+    "method": "put",
+    "path": "/v1/transactions/{transaction_id}"
+  },
+  {
+    "method": "post",
+    "path": "/v1/transactions/{transaction_id}/tax_only"
+  }
+]

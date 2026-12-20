@@ -1,0 +1,318 @@
+[
+  {
+    "method": "post",
+    "path": "/addresses/suggestions"
+  },
+  {
+    "method": "post",
+    "path": "/addresses/validate"
+  },
+  {
+    "method": "get",
+    "path": "/api-keys"
+  },
+  {
+    "method": "post",
+    "path": "/api-keys"
+  },
+  {
+    "method": "delete",
+    "path": "/api-keys/{api_key_id}"
+  },
+  {
+    "method": "patch",
+    "path": "/api-keys/{api_key_id}"
+  },
+  {
+    "method": "get",
+    "path": "/attachments"
+  },
+  {
+    "method": "get",
+    "path": "/connections"
+  },
+  {
+    "method": "post",
+    "path": "/connections/{conn_id}/enable-tax-collection"
+  },
+  {
+    "method": "get",
+    "path": "/credits"
+  },
+  {
+    "method": "post",
+    "path": "/credits"
+  },
+  {
+    "method": "get",
+    "path": "/customers"
+  },
+  {
+    "method": "post",
+    "path": "/customers"
+  },
+  {
+    "method": "delete",
+    "path": "/customers/{customer_id}"
+  },
+  {
+    "method": "get",
+    "path": "/customers/{customer_id}"
+  },
+  {
+    "method": "patch",
+    "path": "/customers/{customer_id}"
+  },
+  {
+    "method": "post",
+    "path": "/customers/{customer_id}/tax-registrations"
+  },
+  {
+    "method": "get",
+    "path": "/exemption-requests"
+  },
+  {
+    "method": "post",
+    "path": "/exemption-requests"
+  },
+  {
+    "method": "get",
+    "path": "/exemption-requests/{request_id}/certificates"
+  },
+  {
+    "method": "post",
+    "path": "/exemption-requests/{request_id}/resend"
+  },
+  {
+    "method": "get",
+    "path": "/exemptions"
+  },
+  {
+    "method": "post",
+    "path": "/exemptions"
+  },
+  {
+    "method": "delete",
+    "path": "/exemptions/{exemption_id}"
+  },
+  {
+    "method": "get",
+    "path": "/exemptions/{exemption_id}"
+  },
+  {
+    "method": "patch",
+    "path": "/exemptions/{exemption_id}"
+  },
+  {
+    "method": "post",
+    "path": "/exemptions/{exemption_id}/certificates"
+  },
+  {
+    "method": "get",
+    "path": "/exemptions/{exemption_id}/certificates/{certificate_id}"
+  },
+  {
+    "method": "get",
+    "path": "/filings"
+  },
+  {
+    "method": "post",
+    "path": "/filings/backFilingRequest"
+  },
+  {
+    "method": "get",
+    "path": "/filings/backFilingRequest/options"
+  },
+  {
+    "method": "get",
+    "path": "/filings/backFilingTerms/current"
+  },
+  {
+    "method": "get",
+    "path": "/filings/summary"
+  },
+  {
+    "method": "get",
+    "path": "/filings/{filing_id}"
+  },
+  {
+    "method": "post",
+    "path": "/filings/{filing_id}/approve"
+  },
+  {
+    "method": "get",
+    "path": "/filings/{filing_id}/paymentInstructions"
+  },
+  {
+    "method": "get",
+    "path": "/imports/template"
+  },
+  {
+    "method": "post",
+    "path": "/imports/validate"
+  },
+  {
+    "method": "get",
+    "path": "/imports/{import_id}"
+  },
+  {
+    "method": "get",
+    "path": "/imports/{import_id}/error-file"
+  },
+  {
+    "method": "post",
+    "path": "/imports/{import_id}/ingest"
+  },
+  {
+    "method": "get",
+    "path": "/nexus"
+  },
+  {
+    "method": "get",
+    "path": "/nexus/{nexus_id}"
+  },
+  {
+    "method": "get",
+    "path": "/organization-details"
+  },
+  {
+    "method": "patch",
+    "path": "/organization-details"
+  },
+  {
+    "method": "get",
+    "path": "/organizations"
+  },
+  {
+    "method": "get",
+    "path": "/physical-nexus"
+  },
+  {
+    "method": "post",
+    "path": "/physical-nexus"
+  },
+  {
+    "method": "get",
+    "path": "/physical-nexus/categories"
+  },
+  {
+    "method": "delete",
+    "path": "/physical-nexus/{physical_nexus_id}"
+  },
+  {
+    "method": "get",
+    "path": "/physical-nexus/{physical_nexus_id}"
+  },
+  {
+    "method": "patch",
+    "path": "/physical-nexus/{physical_nexus_id}"
+  },
+  {
+    "method": "get",
+    "path": "/products"
+  },
+  {
+    "method": "post",
+    "path": "/products"
+  },
+  {
+    "method": "post",
+    "path": "/products/bulk-approve"
+  },
+  {
+    "method": "get",
+    "path": "/products/categories"
+  },
+  {
+    "method": "delete",
+    "path": "/products/{product_id}"
+  },
+  {
+    "method": "get",
+    "path": "/products/{product_id}"
+  },
+  {
+    "method": "patch",
+    "path": "/products/{product_id}"
+  },
+  {
+    "method": "get",
+    "path": "/registration-jurisdiction-fields"
+  },
+  {
+    "method": "get",
+    "path": "/registration-jurisdictions"
+  },
+  {
+    "method": "get",
+    "path": "/registrations"
+  },
+  {
+    "method": "post",
+    "path": "/registrations"
+  },
+  {
+    "method": "get",
+    "path": "/registrations/{registration_id}"
+  },
+  {
+    "method": "patch",
+    "path": "/registrations/{registration_id}"
+  },
+  {
+    "method": "post",
+    "path": "/registrations/{registration_id}/attachments"
+  },
+  {
+    "method": "post",
+    "path": "/registrations/{registration_id}/deregister"
+  },
+  {
+    "method": "get",
+    "path": "/registrations/{registration_id}/oss-countries"
+  },
+  {
+    "method": "post",
+    "path": "/tax-estimations"
+  },
+  {
+    "method": "get",
+    "path": "/transactions"
+  },
+  {
+    "method": "post",
+    "path": "/transactions"
+  },
+  {
+    "method": "post",
+    "path": "/transactions/archive"
+  },
+  {
+    "method": "get",
+    "path": "/transactions/filings/{filing_id}"
+  },
+  {
+    "method": "get",
+    "path": "/transactions/{transaction_id}"
+  },
+  {
+    "method": "patch",
+    "path": "/transactions/{transaction_id}"
+  },
+  {
+    "method": "put",
+    "path": "/transactions/{transaction_id}"
+  },
+  {
+    "method": "get",
+    "path": "/transactions/{transaction_id}/related"
+  },
+  {
+    "method": "patch",
+    "path": "/transactions/{transaction_id}/tax-only"
+  },
+  {
+    "method": "get",
+    "path": "/users"
+  }
+]

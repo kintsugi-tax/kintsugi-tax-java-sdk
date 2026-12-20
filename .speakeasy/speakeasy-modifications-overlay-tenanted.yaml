@@ -1,0 +1,581 @@
+overlay: 1.0.0
+x-speakeasy-jsonpath: rfc9535
+info:
+  title: Tenanted SDK modifications
+  version: 0.0.1
+  description: >-
+    Groups public Tenanted operations under tenanted.* so v1 method names stay
+    stable, and sets Api-Version defaults to the latest public release
+    2026-12-12. Does not add endpoints or rewrite paths. developer-docs is
+    authoritative for the public Tenanted surface.
+actions:
+  # Merge has no global security, so Speakeasy would hoist the more common
+  # Tenanted scheme and force every v1 call to take operation-level security.
+  # Keep the existing v1 API key as the SDK global. Tenanted operations still
+  # declare tenanted_APIKeyHeader / HTTPBearer on the operation.
+  - target: $
+    update:
+      security:
+        - v1_APIKeyHeader: []
+  - target: $["info"]
+    update:
+      title: Kintsugi Customer and Tenanted APIs
+      version: "1.0.0"
+      description: >-
+        Publicly documented Kintsugi Customer API and Tenanted API operations.
+        Customer operations follow developer-docs openapi/customer-endpoints.json.
+        Tenanted operations follow openapi/tenanted-endpoints.json after excluding
+        partner-only operations. Do not edit by hand.
+  - target: $["paths"]["/addresses/suggestions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.addresses
+  - target: $["paths"]["/addresses/suggestions"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/addresses/validate"]["post"]
+    update:
+      x-speakeasy-group: tenanted.addresses
+  - target: $["paths"]["/addresses/validate"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/api-keys"]["get"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/api-keys"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/api-keys"]["post"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/api-keys"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/api-keys/{api_key_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/api-keys/{api_key_id}"]["patch"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/api-keys/{api_key_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/api-keys/{api_key_id}"]["delete"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/attachments"]["get"]
+    update:
+      x-speakeasy-group: tenanted.attachments
+  - target: $["paths"]["/attachments"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/connections"]["get"]
+    update:
+      x-speakeasy-group: tenanted.connections
+  - target: $["paths"]["/connections"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/connections/{conn_id}/enable-tax-collection"]["post"]
+    update:
+      x-speakeasy-group: tenanted.connections
+  - target: $["paths"]["/connections/{conn_id}/enable-tax-collection"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/credits"]["get"]
+    update:
+      x-speakeasy-group: tenanted.credits
+  - target: $["paths"]["/credits"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/credits"]["post"]
+    update:
+      x-speakeasy-group: tenanted.credits
+  - target: $["paths"]["/credits"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/customers"]["get"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/customers"]["post"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/customers/{customer_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/customers/{customer_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}"]["patch"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/customers/{customer_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}"]["delete"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/customers/{customer_id}/tax-registrations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}/tax-registrations"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/exemption-requests"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemption-requests"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/exemption-requests"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemption-requests"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/exemption-requests/{request_id}/certificates"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemption-requests/{request_id}/certificates"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/exemption-requests/{request_id}/resend"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemption-requests/{request_id}/resend"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/exemptions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/exemptions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/exemptions/{exemption_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/exemptions/{exemption_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}"]["patch"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/exemptions/{exemption_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}"]["delete"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates/{certificate_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates/{certificate_id}"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/filings"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/filings/backFilingRequest"]["post"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/backFilingRequest"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/filings/backFilingRequest/options"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/backFilingRequest/options"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/filings/backFilingTerms/current"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/backFilingTerms/current"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/filings/summary"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/summary"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/filings/{filing_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/{filing_id}"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/filings/{filing_id}/approve"]["post"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/{filing_id}/approve"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/filings/{filing_id}/paymentInstructions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/{filing_id}/paymentInstructions"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/imports/template"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/template"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/imports/validate"]["post"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/validate"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/imports/{import_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/{import_id}"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/imports/{import_id}/error-file"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/{import_id}/error-file"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/imports/{import_id}/ingest"]["post"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/{import_id}/ingest"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/nexus"]["get"]
+    update:
+      x-speakeasy-group: tenanted.nexus
+  - target: $["paths"]["/nexus"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/nexus/{nexus_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.nexus
+  - target: $["paths"]["/nexus/{nexus_id}"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/organization-details"]["get"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+  - target: $["paths"]["/organization-details"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/organization-details"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+  - target: $["paths"]["/organization-details"]["patch"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/organizations"]["get"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+  - target: $["paths"]["/organizations"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus"]["post"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus/categories"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/categories"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["patch"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["delete"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/products"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/products"]["post"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/products/bulk-approve"]["post"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/bulk-approve"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/products/categories"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/categories"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/products/{product_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/{product_id}"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/products/{product_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/{product_id}"]["patch"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/products/{product_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/{product_id}"]["delete"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/registration-jurisdiction-fields"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registration-jurisdiction-fields"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/registration-jurisdictions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registration-jurisdictions"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/registrations"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/registrations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/registrations/{registration_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/registrations/{registration_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}"]["patch"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/registrations/{registration_id}/attachments"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}/attachments"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/registrations/{registration_id}/deregister"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}/deregister"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/registrations/{registration_id}/oss-countries"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}/oss-countries"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/tax-estimations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.taxEstimations
+  - target: $["paths"]["/tax-estimations"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/transactions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/transactions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/transactions/archive"]["post"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/archive"]["post"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/transactions/filings/{filing_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/filings/{filing_id}"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/transactions/{transaction_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/transactions/{transaction_id}"]["put"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}"]["put"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/transactions/{transaction_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}"]["patch"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/transactions/{transaction_id}/related"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}/related"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/transactions/{transaction_id}/tax-only"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}/tax-only"]["patch"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"
+  - target: $["paths"]["/users"]["get"]
+    update:
+      x-speakeasy-group: tenanted.users
+  - target: $["paths"]["/users"]["get"]["parameters"][?(@.name == "Api-Version")]
+    update:
+      schema:
+        default: "2026-12-12"

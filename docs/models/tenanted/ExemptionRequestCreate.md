@@ -1,0 +1,13 @@
+# ExemptionRequestCreate
+
+The body to create an exemption request and email the customer.
+
+
+## Fields
+
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                | Example                                                                    |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `customerId`                                                               | *String*                                                                   | :heavy_check_mark:                                                         | Kintsugi customer id to link the request to, in the resolved organization. | cust_2mNpQr7Ls8f3k                                                         |
+| `customerEmail`                                                            | *String*                                                                   | :heavy_check_mark:                                                         | Email address the exemption-request email is sent to.                      | buyer@example.com                                                          |
+| `jurisdictions`                                                            | List\<*String*>                                                            | :heavy_check_mark:                                                         | Uppercase two-letter US state codes the certificate is requested for.      | [<br/>"CA",<br/>"NY"<br/>]                                                 |
+| `notesForCustomer`                                                         | *JsonNullable\<String>*                                                    | :heavy_minus_sign:                                                         | Optional note included in the email to the customer.                       | Please upload your resale certificate.                                     |

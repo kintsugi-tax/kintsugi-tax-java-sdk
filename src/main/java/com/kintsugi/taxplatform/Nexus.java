@@ -5,9 +5,6 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.RequestOperation;
 
-import com.kintsugi.taxplatform.models.components.CountryCodeEnum;
-import com.kintsugi.taxplatform.models.components.PhysicalNexusCreate;
-import com.kintsugi.taxplatform.models.components.PhysicalNexusUpdate;
 import com.kintsugi.taxplatform.models.operations.CreatePhysicalNexusV1NexusPhysicalNexusPostRequest;
 import com.kintsugi.taxplatform.models.operations.CreatePhysicalNexusV1NexusPhysicalNexusPostRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.CreatePhysicalNexusV1NexusPhysicalNexusPostResponse;
@@ -29,6 +26,9 @@ import com.kintsugi.taxplatform.models.operations.GetPhysicalNexusV1NexusPhysica
 import com.kintsugi.taxplatform.models.operations.UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest;
 import com.kintsugi.taxplatform.models.operations.UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse;
+import com.kintsugi.taxplatform.models.v1.CountryCodeEnum;
+import com.kintsugi.taxplatform.models.v1.PhysicalNexusCreate;
+import com.kintsugi.taxplatform.models.v1.PhysicalNexusUpdate;
 import com.kintsugi.taxplatform.operations.CreatePhysicalNexusV1NexusPhysicalNexusPost;
 import com.kintsugi.taxplatform.operations.DeletePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdDelete;
 import com.kintsugi.taxplatform.operations.GetNexusDetailsForIdV1NexusNexusIdGet;
@@ -67,6 +67,8 @@ public class Nexus {
      * 
      * <p>Get a list of all nexuses for the organization.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetNexusForOrgV1NexusGetRequestBuilder get() {
@@ -77,6 +79,8 @@ public class Nexus {
      * Get nexus for org
      * 
      * <p>Get a list of all nexuses for the organization.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -90,6 +94,8 @@ public class Nexus {
      * Get nexus for org
      * 
      * <p>Get a list of all nexuses for the organization.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -108,6 +114,8 @@ public class Nexus {
      * <p>Retrieve a paginated list of
      * physical nexuses for a specific organization.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetPhysicalNexusV1NexusPhysicalNexusGetRequestBuilder getPhysical() {
@@ -119,6 +127,8 @@ public class Nexus {
      * 
      * <p>Retrieve a paginated list of
      * physical nexuses for a specific organization.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -133,6 +143,8 @@ public class Nexus {
      * 
      * <p>Retrieve a paginated list of
      * physical nexuses for a specific organization.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -152,6 +164,8 @@ public class Nexus {
      * nexus by specifying its attributes, including the location,
      * start date, end date, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public CreatePhysicalNexusV1NexusPhysicalNexusPostRequestBuilder createPhysical() {
@@ -164,6 +178,8 @@ public class Nexus {
      * <p>The Create Physical Nexus API allows you to create a new physical
      * nexus by specifying its attributes, including the location,
      * start date, end date, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusCreate 
      * @return The response from the API call
@@ -180,6 +196,8 @@ public class Nexus {
      * nexus by specifying its attributes, including the location,
      * start date, end date, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param physicalNexusCreate 
      * @return The response from the API call
@@ -195,6 +213,8 @@ public class Nexus {
      * <p>The Create Physical Nexus API allows you to create a new physical
      * nexus by specifying its attributes, including the location,
      * start date, end date, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param physicalNexusCreate 
@@ -221,6 +241,8 @@ public class Nexus {
      * 
      * <p>Get physical nexus categories
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequestBuilder getPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet() {
@@ -231,6 +253,8 @@ public class Nexus {
      * Get physical nexus categories
      * 
      * <p>Get physical nexus categories
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -244,6 +268,8 @@ public class Nexus {
      * Get physical nexus categories
      * 
      * <p>Get physical nexus categories
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param countryCode 
      * @param stateCode 
@@ -262,6 +288,8 @@ public class Nexus {
      * Get physical nexus categories
      * 
      * <p>Get physical nexus categories
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param countryCode 
      * @param stateCode 
@@ -291,6 +319,8 @@ public class Nexus {
      * <p>The Delete Physical Nexus API allows you to remove an existing
      * physical nexus by its unique ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public DeletePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdDeleteRequestBuilder deletePhysical() {
@@ -302,6 +332,8 @@ public class Nexus {
      * 
      * <p>The Delete Physical Nexus API allows you to remove an existing
      * physical nexus by its unique ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to delete.
@@ -318,6 +350,8 @@ public class Nexus {
      * <p>The Delete Physical Nexus API allows you to remove an existing
      * physical nexus by its unique ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to delete.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -333,6 +367,8 @@ public class Nexus {
      * 
      * <p>The Delete Physical Nexus API allows you to remove an existing
      * physical nexus by its unique ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to delete.
@@ -361,6 +397,8 @@ public class Nexus {
      * <p>The Update Physical Nexus API allows you to modify the details of
      * an existing physical nexus by its unique ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequestBuilder updatePhysical() {
@@ -372,6 +410,8 @@ public class Nexus {
      * 
      * <p>The Update Physical Nexus API allows you to modify the details of
      * an existing physical nexus by its unique ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to update.
@@ -389,6 +429,8 @@ public class Nexus {
      * 
      * <p>The Update Physical Nexus API allows you to modify the details of
      * an existing physical nexus by its unique ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to update.
@@ -409,6 +451,8 @@ public class Nexus {
      * 
      * <p>The Update Physical Nexus API allows you to modify the details of
      * an existing physical nexus by its unique ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to update.
@@ -438,6 +482,8 @@ public class Nexus {
      * 
      * <p>Get details for a specific nexus by its ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetNexusDetailsForIdV1NexusNexusIdGetRequestBuilder getNexusDetailsForIdV1NexusNexusIdGet() {
@@ -448,6 +494,8 @@ public class Nexus {
      * Get nexus details for id
      * 
      * <p>Get details for a specific nexus by its ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param nexusId The unique identifier of the nexus.
      * @return The response from the API call
@@ -462,6 +510,8 @@ public class Nexus {
      * 
      * <p>Get details for a specific nexus by its ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param nexusId The unique identifier of the nexus.
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return The response from the API call
@@ -475,6 +525,8 @@ public class Nexus {
      * Get nexus details for id
      * 
      * <p>Get details for a specific nexus by its ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param nexusId The unique identifier of the nexus.
      * @param xOrganizationId The unique identifier for the organization making the request

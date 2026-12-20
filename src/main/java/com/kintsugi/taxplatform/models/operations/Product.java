@@ -6,8 +6,8 @@ package com.kintsugi.taxplatform.models.operations;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.kintsugi.taxplatform.models.components.ProductUpdate;
-import com.kintsugi.taxplatform.models.components.ProductUpdateV2;
+import com.kintsugi.taxplatform.models.v1.ProductUpdate;
+import com.kintsugi.taxplatform.models.v1.ProductUpdateV2;
 import com.kintsugi.taxplatform.utils.OneOfDeserializer;
 import com.kintsugi.taxplatform.utils.TypedObject;
 import com.kintsugi.taxplatform.utils.Utils.JsonShape;
@@ -40,8 +40,8 @@ public class Product {
     /**
      * Returns an instance of one of these types:
      * <ul>
-     * <li>{@code com.kintsugi.taxplatform.models.components.ProductUpdate}</li>
-     * <li>{@code com.kintsugi.taxplatform.models.components.ProductUpdateV2}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.ProductUpdate}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.ProductUpdateV2}</li>
      * </ul>
      * 
      * <p>Use {@code instanceof} to determine what type is returned. For example:

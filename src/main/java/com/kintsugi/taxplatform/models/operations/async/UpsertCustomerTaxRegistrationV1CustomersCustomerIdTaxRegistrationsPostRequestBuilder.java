@@ -6,8 +6,8 @@ package com.kintsugi.taxplatform.models.operations.async;
 import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperation;
 
 import com.kintsugi.taxplatform.SDKConfiguration;
-import com.kintsugi.taxplatform.models.components.CustomerTaxRegistrationCreateUpdate;
 import com.kintsugi.taxplatform.models.operations.UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostRequest;
+import com.kintsugi.taxplatform.models.v1.CustomerTaxRegistrationCreateUpdate;
 import com.kintsugi.taxplatform.operations.UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPost;
 import com.kintsugi.taxplatform.utils.Headers;
 import com.kintsugi.taxplatform.utils.Options;

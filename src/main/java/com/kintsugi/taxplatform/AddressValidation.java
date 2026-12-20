@@ -5,13 +5,13 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.RequestOperation;
 
-import com.kintsugi.taxplatform.models.components.AddressBase;
-import com.kintsugi.taxplatform.models.components.ValidationAddress;
 import com.kintsugi.taxplatform.models.operations.SearchV1AddressValidationSearchPostRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.SearchV1AddressValidationSearchPostResponse;
 import com.kintsugi.taxplatform.models.operations.SuggestionsV1AddressValidationSuggestionsPostRequest;
 import com.kintsugi.taxplatform.models.operations.SuggestionsV1AddressValidationSuggestionsPostRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.SuggestionsV1AddressValidationSuggestionsPostResponse;
+import com.kintsugi.taxplatform.models.v1.AddressBase;
+import com.kintsugi.taxplatform.models.v1.ValidationAddress;
 import com.kintsugi.taxplatform.operations.SearchV1AddressValidationSearchPost;
 import com.kintsugi.taxplatform.operations.SuggestionsV1AddressValidationSuggestionsPost;
 import com.kintsugi.taxplatform.utils.Headers;
@@ -47,6 +47,8 @@ public class AddressValidation {
      * and compliant with geographical and postal standards.
      * The API also adds additional fields, such as county, when possible.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public SearchV1AddressValidationSearchPostRequestBuilder search() {
@@ -60,6 +62,8 @@ public class AddressValidation {
      * submitted by the user. It ensures that the address is standardized, accurate,
      * and compliant with geographical and postal standards.
      * The API also adds additional fields, such as county, when possible.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -76,6 +80,8 @@ public class AddressValidation {
      * submitted by the user. It ensures that the address is standardized, accurate,
      * and compliant with geographical and postal standards.
      * The API also adds additional fields, such as county, when possible.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -97,6 +103,8 @@ public class AddressValidation {
      * This improves accuracy, increases speed, reduces errors,
      * and streamlines the data entry process.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public SuggestionsV1AddressValidationSuggestionsPostRequestBuilder suggest() {
@@ -111,6 +119,8 @@ public class AddressValidation {
      * by returning a list of suggested addresses that match the input criteria.
      * This improves accuracy, increases speed, reduces errors,
      * and streamlines the data entry process.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param validationAddress 
      * @return The response from the API call
@@ -129,6 +139,8 @@ public class AddressValidation {
      * This improves accuracy, increases speed, reduces errors,
      * and streamlines the data entry process.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param validationAddress 
      * @return The response from the API call
@@ -146,6 +158,8 @@ public class AddressValidation {
      * by returning a list of suggested addresses that match the input criteria.
      * This improves accuracy, increases speed, reduces errors,
      * and streamlines the data entry process.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param validationAddress 

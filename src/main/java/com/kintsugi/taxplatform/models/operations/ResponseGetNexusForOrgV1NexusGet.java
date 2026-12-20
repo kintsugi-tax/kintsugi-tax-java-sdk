@@ -6,8 +6,8 @@ package com.kintsugi.taxplatform.models.operations;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.kintsugi.taxplatform.models.components.NexusResponse;
-import com.kintsugi.taxplatform.models.components.PageNexusResponse;
+import com.kintsugi.taxplatform.models.v1.NexusResponse;
+import com.kintsugi.taxplatform.models.v1.PageNexusResponse;
 import com.kintsugi.taxplatform.utils.OneOfDeserializer;
 import com.kintsugi.taxplatform.utils.TypedObject;
 import com.kintsugi.taxplatform.utils.Utils.JsonShape;
@@ -46,8 +46,8 @@ public class ResponseGetNexusForOrgV1NexusGet {
     /**
      * Returns an instance of one of these types:
      * <ul>
-     * <li>{@code com.kintsugi.taxplatform.models.components.PageNexusResponse}</li>
-     * <li>{@code java.util.List<com.kintsugi.taxplatform.models.components.NexusResponse>}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.PageNexusResponse}</li>
+     * <li>{@code java.util.List<com.kintsugi.taxplatform.models.v1.NexusResponse>}</li>
      * </ul>
      * 
      * <p>Use {@code instanceof} to determine what type is returned. For example:

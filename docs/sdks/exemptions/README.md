@@ -22,9 +22,9 @@ Retrieve a list of exemptions based on filters.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcExemptionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.*;
+import com.kintsugi.taxplatform.models.v1.BackendSrcExemptionsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.List;
@@ -34,7 +34,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcExemptionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetExemptionsV1ExemptionsGetRequest req = GetExemptionsV1ExemptionsGetRequest.builder()
@@ -96,10 +96,8 @@ The Create Exemption API allows you to create a new exemption record.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcExemptionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateExemptionV1ExemptionsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -108,7 +106,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcExemptionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateExemptionV1ExemptionsPostResponse res = sdk.exemptions().create()
@@ -119,7 +117,7 @@ public class Application {
                     .customerId("cust_001")
                     .fein("12-3456789")
                     .salesTaxId("ST-98765")
-                    .status(ExemptionStatus.ACTIVE)
+                    .exemptionStatus(ExemptionStatus.ACTIVE)
                     .jurisdiction("CA")
                     .countryCode(CountryCodeEnum.US)
                     .endDate(LocalDate.parse("2026-01-01"))
@@ -166,8 +164,8 @@ Certificate forms a partial exemption may use. Pass jurisdiction to limit the li
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -175,7 +173,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetResponse res = sdk.exemptions().listPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet()
@@ -222,9 +220,9 @@ The Get Exemption By ID API retrieves a specific exemption record by
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcExemptionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetExemptionByIdV1ExemptionsExemptionIdGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcExemptionsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -232,7 +230,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcExemptionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetExemptionByIdV1ExemptionsExemptionIdGetResponse res = sdk.exemptions().getById()
@@ -281,9 +279,9 @@ The Get Attachments for Exemption API retrieves all
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcExemptionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetAttachmentsForExemptionV1ExemptionsExemptionIdAttachmentsGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcExemptionsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -291,7 +289,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcExemptionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetAttachmentsForExemptionV1ExemptionsExemptionIdAttachmentsGetResponse res = sdk.exemptions().getAttachments()
@@ -339,11 +337,8 @@ The Upload Exemption Certificate API allows you
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost;
-import com.kintsugi.taxplatform.models.components.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile;
-import com.kintsugi.taxplatform.models.errors.BackendSrcExemptionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import com.kintsugi.taxplatform.utils.Utils;
 import java.io.FileInputStream;
 import java.lang.Exception;
@@ -353,7 +348,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcExemptionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostResponse res = sdk.exemptions().uploadCertificate()

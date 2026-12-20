@@ -5,10 +5,10 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.RequestOperation;
 
-import com.kintsugi.taxplatform.models.components.CustomerTaxRegistrationCreateUpdate;
 import com.kintsugi.taxplatform.models.operations.UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostRequest;
 import com.kintsugi.taxplatform.models.operations.UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.CustomerTaxRegistrationCreateUpdate;
 import com.kintsugi.taxplatform.operations.UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPost;
 import com.kintsugi.taxplatform.utils.Headers;
 import com.kintsugi.taxplatform.utils.Options;
@@ -41,6 +41,8 @@ public class CustomerTaxRegistration {
      * <p>Creates or updates a customer tax registration record. If a registration already exists
      * for this customer with the same tax type and country code, it will be updated.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostRequestBuilder upsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPost() {
@@ -52,6 +54,8 @@ public class CustomerTaxRegistration {
      * 
      * <p>Creates or updates a customer tax registration record. If a registration already exists
      * for this customer with the same tax type and country code, it will be updated.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param customerTaxRegistrationCreateUpdate 
@@ -68,6 +72,8 @@ public class CustomerTaxRegistration {
      * 
      * <p>Creates or updates a customer tax registration record. If a registration already exists
      * for this customer with the same tax type and country code, it will be updated.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -87,6 +93,8 @@ public class CustomerTaxRegistration {
      * 
      * <p>Creates or updates a customer tax registration record. If a registration already exists
      * for this customer with the same tax type and country code, it will be updated.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param xOrganizationId The unique identifier for the organization making the request

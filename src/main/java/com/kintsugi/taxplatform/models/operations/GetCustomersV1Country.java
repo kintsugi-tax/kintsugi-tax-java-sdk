@@ -6,7 +6,7 @@ package com.kintsugi.taxplatform.models.operations;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.kintsugi.taxplatform.models.components.CountryCodeEnum;
+import com.kintsugi.taxplatform.models.v1.CountryCodeEnum;
 import com.kintsugi.taxplatform.utils.OneOfDeserializer;
 import com.kintsugi.taxplatform.utils.TypedObject;
 import com.kintsugi.taxplatform.utils.Utils.JsonShape;
@@ -39,7 +39,7 @@ public class GetCustomersV1Country {
     /**
      * Returns an instance of one of these types:
      * <ul>
-     * <li>{@code com.kintsugi.taxplatform.models.components.CountryCodeEnum}</li>
+     * <li>{@code com.kintsugi.taxplatform.models.v1.CountryCodeEnum}</li>
      * <li>{@code java.lang.String}</li>
      * </ul>
      * 

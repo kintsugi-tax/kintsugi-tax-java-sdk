@@ -5,9 +5,6 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperation;
 
-import com.kintsugi.taxplatform.models.components.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;
-import com.kintsugi.taxplatform.models.components.DeregisterRegistrationRequest;
-import com.kintsugi.taxplatform.models.components.RegistrationUpdateAPI;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostRequest;
 import com.kintsugi.taxplatform.models.operations.DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostRequest;
@@ -36,6 +33,9 @@ import com.kintsugi.taxplatform.models.operations.async.UpdateRegistrationV1Regi
 import com.kintsugi.taxplatform.models.operations.async.UpdateRegistrationV1RegistrationsRegistrationIdPutResponse;
 import com.kintsugi.taxplatform.models.operations.async.UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.async.UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostResponse;
+import com.kintsugi.taxplatform.models.v1.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;
+import com.kintsugi.taxplatform.models.v1.DeregisterRegistrationRequest;
+import com.kintsugi.taxplatform.models.v1.RegistrationUpdateAPI;
 import com.kintsugi.taxplatform.operations.CreateRegistrationV1RegistrationsPost;
 import com.kintsugi.taxplatform.operations.DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPost;
 import com.kintsugi.taxplatform.operations.GetJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGet;
@@ -82,6 +82,8 @@ public class AsyncRegistrations {
      * jurisdictions. Stored credential fields come back masked; use the reveal parameter
      * of the Get Registration By ID API to read them.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetRegistrationsV1RegistrationsGetRequestBuilder get() {
@@ -96,6 +98,8 @@ public class AsyncRegistrations {
      * This API helps in tracking and managing registrations efficiently across multiple
      * jurisdictions. Stored credential fields come back masked; use the reveal parameter
      * of the Get Registration By ID API to read them.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<GetRegistrationsV1RegistrationsGetResponse>} - The async response
@@ -112,6 +116,8 @@ public class AsyncRegistrations {
      * This API helps in tracking and managing registrations efficiently across multiple
      * jurisdictions. Stored credential fields come back masked; use the reveal parameter
      * of the Get Registration By ID API to read them.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -131,6 +137,8 @@ public class AsyncRegistrations {
      * <p>The Create Registration API allows users to create a new registration
      * for tracking and managing tax filings efficiently across multiple jurisdictions.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public CreateRegistrationV1RegistrationsPostRequestBuilder create() {
@@ -142,6 +150,8 @@ public class AsyncRegistrations {
      * 
      * <p>The Create Registration API allows users to create a new registration
      * for tracking and managing tax filings efficiently across multiple jurisdictions.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param requestBody 
      * @return {@code CompletableFuture<CreateRegistrationV1RegistrationsPostResponse>} - The async response
@@ -156,6 +166,8 @@ public class AsyncRegistrations {
      * <p>The Create Registration API allows users to create a new registration
      * for tracking and managing tax filings efficiently across multiple jurisdictions.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId 
      * @param requestBody 
      * @return {@code CompletableFuture<CreateRegistrationV1RegistrationsPostResponse>} - The async response
@@ -169,6 +181,8 @@ public class AsyncRegistrations {
      * 
      * <p>The Create Registration API allows users to create a new registration
      * for tracking and managing tax filings efficiently across multiple jurisdictions.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId 
      * @param requestBody 
@@ -197,6 +211,8 @@ public class AsyncRegistrations {
      * <p>Returns the JSON Schema and UI metadata for a state-specific registration form, and the tax types
      * that can be imported there.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGetRequestBuilder getJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGet() {
@@ -208,6 +224,8 @@ public class AsyncRegistrations {
      * 
      * <p>Returns the JSON Schema and UI metadata for a state-specific registration form, and the tax types
      * that can be imported there.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param countryCode ISO 3166-1 alpha-2 country code (e.g., US).
      * @param stateCode State/province code (e.g., AL, LA).
@@ -224,6 +242,8 @@ public class AsyncRegistrations {
      * 
      * <p>Returns the JSON Schema and UI metadata for a state-specific registration form, and the tax types
      * that can be imported there.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param countryCode ISO 3166-1 alpha-2 country code (e.g., US).
      * @param stateCode State/province code (e.g., AL, LA).
@@ -243,6 +263,8 @@ public class AsyncRegistrations {
      * 
      * <p>Returns the JSON Schema and UI metadata for a state-specific registration form, and the tax types
      * that can be imported there.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param countryCode ISO 3166-1 alpha-2 country code (e.g., US).
      * @param stateCode State/province code (e.g., AL, LA).
@@ -273,6 +295,8 @@ public class AsyncRegistrations {
      * <p>Distinct registration jurisdictions (country + state) for filter dropdowns. Non-SST only. Default
      * status__in matches GET /registrations (all statuses).
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public ListRegistrationJurisdictionsV1RegistrationsJurisdictionsGetRequestBuilder listRegistrationJurisdictionsV1RegistrationsJurisdictionsGet() {
@@ -285,6 +309,8 @@ public class AsyncRegistrations {
      * <p>Distinct registration jurisdictions (country + state) for filter dropdowns. Non-SST only. Default
      * status__in matches GET /registrations (all statuses).
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return {@code CompletableFuture<ListRegistrationJurisdictionsV1RegistrationsJurisdictionsGetResponse>} - The async response
      */
     public CompletableFuture<ListRegistrationJurisdictionsV1RegistrationsJurisdictionsGetResponse> listRegistrationJurisdictionsV1RegistrationsJurisdictionsGetDirect() {
@@ -296,6 +322,8 @@ public class AsyncRegistrations {
      * 
      * <p>Distinct registration jurisdictions (country + state) for filter dropdowns. Non-SST only. Default
      * status__in matches GET /registrations (all statuses).
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param statusIn Filter by registration status (comma-separated); same as GET /registrations.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -310,6 +338,8 @@ public class AsyncRegistrations {
      * 
      * <p>Distinct registration jurisdictions (country + state) for filter dropdowns. Non-SST only. Default
      * status__in matches GET /registrations (all statuses).
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param statusIn Filter by registration status (comma-separated); same as GET /registrations.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -338,6 +368,8 @@ public class AsyncRegistrations {
      * <p>The Get Registration By ID API retrieves a single registration record
      * based on its unique identifier.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetRegistrationByIdV1RegistrationsRegistrationIdGetRequestBuilder getById() {
@@ -349,6 +381,8 @@ public class AsyncRegistrations {
      * 
      * <p>The Get Registration By ID API retrieves a single registration record
      * based on its unique identifier.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId The unique identifier of the
      *                                         registration to retrieve.
@@ -365,6 +399,8 @@ public class AsyncRegistrations {
      * 
      * <p>The Get Registration By ID API retrieves a single registration record
      * based on its unique identifier.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId The unique identifier of the
      *                                         registration to retrieve.
@@ -385,6 +421,8 @@ public class AsyncRegistrations {
      * 
      * <p>The Get Registration By ID API retrieves a single registration record
      * based on its unique identifier.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId The unique identifier of the
      *                                         registration to retrieve.
@@ -426,6 +464,8 @@ public class AsyncRegistrations {
      * only of asterisks, the mask a read shows, gets 400. Stored credential fields in the
      * response come back masked.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public UpdateRegistrationV1RegistrationsRegistrationIdPutRequestBuilder update() {
@@ -447,6 +487,8 @@ public class AsyncRegistrations {
      * questions. A masked username sent back unchanged is ignored. A password made
      * only of asterisks, the mask a read shows, gets 400. Stored credential fields in the
      * response come back masked.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId The unique identifier of the registration to be updated.
      * @param registrationUpdateAPI 
@@ -473,6 +515,8 @@ public class AsyncRegistrations {
      * questions. A masked username sent back unchanged is ignored. A password made
      * only of asterisks, the mask a read shows, gets 400. Stored credential fields in the
      * response come back masked.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId The unique identifier of the registration to be updated.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -503,6 +547,8 @@ public class AsyncRegistrations {
      * only of asterisks, the mask a read shows, gets 400. Stored credential fields in the
      * response come back masked.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param registrationId The unique identifier of the registration to be updated.
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param registrationUpdateAPI 
@@ -531,6 +577,8 @@ public class AsyncRegistrations {
      * 
      * <p>Upload an attachment for a specific registration.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRequestBuilder uploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost() {
@@ -541,6 +589,8 @@ public class AsyncRegistrations {
      * Upload registration attachment
      * 
      * <p>Upload an attachment for a specific registration.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId 
      * @param bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost 
@@ -556,6 +606,8 @@ public class AsyncRegistrations {
      * Upload registration attachment
      * 
      * <p>Upload an attachment for a specific registration.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -574,6 +626,8 @@ public class AsyncRegistrations {
      * Upload registration attachment
      * 
      * <p>Upload an attachment for a specific registration.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -604,6 +658,8 @@ public class AsyncRegistrations {
      * <p>Deregister an existing registration. Stored credential fields in the
      * response come back masked.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostRequestBuilder deregister() {
@@ -615,6 +671,8 @@ public class AsyncRegistrations {
      * 
      * <p>Deregister an existing registration. Stored credential fields in the
      * response come back masked.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId The unique identifier of the registration to deregister.
      * @param deregisterRegistrationRequest Body for POST /registrations/{id}/deregister.
@@ -631,6 +689,8 @@ public class AsyncRegistrations {
      * 
      * <p>Deregister an existing registration. Stored credential fields in the
      * response come back masked.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId The unique identifier of the registration to deregister.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -650,6 +710,8 @@ public class AsyncRegistrations {
      * 
      * <p>Deregister an existing registration. Stored credential fields in the
      * response come back masked.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId The unique identifier of the registration to deregister.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -680,6 +742,8 @@ public class AsyncRegistrations {
      * <p>Get all OSS countries for a specific registration. This endpoint returns
      * a list of EU countries that are covered by the OSS registration.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGetRequestBuilder getOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet() {
@@ -691,6 +755,8 @@ public class AsyncRegistrations {
      * 
      * <p>Get all OSS countries for a specific registration. This endpoint returns
      * a list of EU countries that are covered by the OSS registration.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId The unique identifier of the registration.
      * @return {@code CompletableFuture<GetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGetResponse>} - The async response
@@ -705,6 +771,8 @@ public class AsyncRegistrations {
      * <p>Get all OSS countries for a specific registration. This endpoint returns
      * a list of EU countries that are covered by the OSS registration.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param registrationId The unique identifier of the registration.
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return {@code CompletableFuture<GetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGetResponse>} - The async response
@@ -718,6 +786,8 @@ public class AsyncRegistrations {
      * 
      * <p>Get all OSS countries for a specific registration. This endpoint returns
      * a list of EU countries that are covered by the OSS registration.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param registrationId The unique identifier of the registration.
      * @param xOrganizationId The unique identifier for the organization making the request

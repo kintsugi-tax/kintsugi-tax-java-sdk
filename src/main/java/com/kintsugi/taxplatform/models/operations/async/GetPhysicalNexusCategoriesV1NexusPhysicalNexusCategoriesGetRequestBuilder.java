@@ -6,8 +6,8 @@ package com.kintsugi.taxplatform.models.operations.async;
 import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperation;
 
 import com.kintsugi.taxplatform.SDKConfiguration;
-import com.kintsugi.taxplatform.models.components.CountryCodeEnum;
 import com.kintsugi.taxplatform.models.operations.GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequest;
+import com.kintsugi.taxplatform.models.v1.CountryCodeEnum;
 import com.kintsugi.taxplatform.operations.GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet;
 import com.kintsugi.taxplatform.utils.Headers;
 import com.kintsugi.taxplatform.utils.Options;

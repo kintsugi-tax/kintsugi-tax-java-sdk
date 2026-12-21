@@ -5,8 +5,6 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperation;
 
-import com.kintsugi.taxplatform.models.components.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost;
-import com.kintsugi.taxplatform.models.components.ExemptionCreate;
 import com.kintsugi.taxplatform.models.operations.CreateExemptionV1ExemptionsPostRequest;
 import com.kintsugi.taxplatform.models.operations.GetAttachmentsForExemptionV1ExemptionsExemptionIdAttachmentsGetRequest;
 import com.kintsugi.taxplatform.models.operations.GetExemptionByIdV1ExemptionsExemptionIdGetRequest;
@@ -25,6 +23,8 @@ import com.kintsugi.taxplatform.models.operations.async.ListPartialCertificateTy
 import com.kintsugi.taxplatform.models.operations.async.ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetResponse;
 import com.kintsugi.taxplatform.models.operations.async.UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.async.UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostResponse;
+import com.kintsugi.taxplatform.models.v1.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost;
+import com.kintsugi.taxplatform.models.v1.ExemptionCreate;
 import com.kintsugi.taxplatform.operations.CreateExemptionV1ExemptionsPost;
 import com.kintsugi.taxplatform.operations.GetAttachmentsForExemptionV1ExemptionsExemptionIdAttachmentsGet;
 import com.kintsugi.taxplatform.operations.GetExemptionByIdV1ExemptionsExemptionIdGet;
@@ -64,6 +64,8 @@ public class AsyncExemptions {
      * 
      * <p>Retrieve a list of exemptions based on filters.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetExemptionsV1ExemptionsGetRequestBuilder get() {
@@ -74,6 +76,8 @@ public class AsyncExemptions {
      * Get exemptions
      * 
      * <p>Retrieve a list of exemptions based on filters.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<GetExemptionsV1ExemptionsGetResponse>} - The async response
@@ -86,6 +90,8 @@ public class AsyncExemptions {
      * Get exemptions
      * 
      * <p>Retrieve a list of exemptions based on filters.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -106,6 +112,8 @@ public class AsyncExemptions {
      * This includes defining details such as exemption type, jurisdiction,
      * Country, State, validity dates, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public CreateExemptionV1ExemptionsPostRequestBuilder create() {
@@ -118,6 +126,8 @@ public class AsyncExemptions {
      * <p>The Create Exemption API allows you to create a new exemption record.
      * This includes defining details such as exemption type, jurisdiction,
      * Country, State, validity dates, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param exemptionCreate 
      * @return {@code CompletableFuture<CreateExemptionV1ExemptionsPostResponse>} - The async response
@@ -133,6 +143,8 @@ public class AsyncExemptions {
      * This includes defining details such as exemption type, jurisdiction,
      * Country, State, validity dates, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param exemptionCreate 
      * @return {@code CompletableFuture<CreateExemptionV1ExemptionsPostResponse>} - The async response
@@ -147,6 +159,8 @@ public class AsyncExemptions {
      * <p>The Create Exemption API allows you to create a new exemption record.
      * This includes defining details such as exemption type, jurisdiction,
      * Country, State, validity dates, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param exemptionCreate 
@@ -174,6 +188,8 @@ public class AsyncExemptions {
      * 
      * <p>Certificate forms a partial exemption may use. Pass jurisdiction to limit the list to that state.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetRequestBuilder listPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet() {
@@ -185,6 +201,8 @@ public class AsyncExemptions {
      * 
      * <p>Certificate forms a partial exemption may use. Pass jurisdiction to limit the list to that state.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return {@code CompletableFuture<ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetResponse>} - The async response
      */
     public CompletableFuture<ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetResponse> listPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetDirect() {
@@ -195,6 +213,8 @@ public class AsyncExemptions {
      * List partial certificate types
      * 
      * <p>Certificate forms a partial exemption may use. Pass jurisdiction to limit the list to that state.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param jurisdiction Jurisdiction code. Only forms for this jurisdiction are returned.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -208,6 +228,8 @@ public class AsyncExemptions {
      * List partial certificate types
      * 
      * <p>Certificate forms a partial exemption may use. Pass jurisdiction to limit the list to that state.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param jurisdiction Jurisdiction code. Only forms for this jurisdiction are returned.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -238,6 +260,8 @@ public class AsyncExemptions {
      * about a particular exemption, including its associated
      * customer, organisation id, status, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetExemptionByIdV1ExemptionsExemptionIdGetRequestBuilder getById() {
@@ -251,6 +275,8 @@ public class AsyncExemptions {
      * its unique ID. This API is useful for retrieving detailed information
      * about a particular exemption, including its associated
      * customer, organisation id, status, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param exemptionId The unique identifier for the exemption being retrieved.
      * @return {@code CompletableFuture<GetExemptionByIdV1ExemptionsExemptionIdGetResponse>} - The async response
@@ -267,6 +293,8 @@ public class AsyncExemptions {
      * about a particular exemption, including its associated
      * customer, organisation id, status, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param exemptionId The unique identifier for the exemption being retrieved.
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return {@code CompletableFuture<GetExemptionByIdV1ExemptionsExemptionIdGetResponse>} - The async response
@@ -282,6 +310,8 @@ public class AsyncExemptions {
      * its unique ID. This API is useful for retrieving detailed information
      * about a particular exemption, including its associated
      * customer, organisation id, status, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param exemptionId The unique identifier for the exemption being retrieved.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -312,6 +342,8 @@ public class AsyncExemptions {
      * This is used to view and manage supporting documents
      * like exemption certificates uploaded for a particular exemption record.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetAttachmentsForExemptionV1ExemptionsExemptionIdAttachmentsGetRequestBuilder getAttachments() {
@@ -325,6 +357,8 @@ public class AsyncExemptions {
      * attachments associated with a specific exemption.
      * This is used to view and manage supporting documents
      * like exemption certificates uploaded for a particular exemption record.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param exemptionId The unique identifier for the exemption
      *                 whose attachments are being retrieved.
@@ -342,6 +376,8 @@ public class AsyncExemptions {
      * This is used to view and manage supporting documents
      * like exemption certificates uploaded for a particular exemption record.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param exemptionId The unique identifier for the exemption
      *                 whose attachments are being retrieved.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -358,6 +394,8 @@ public class AsyncExemptions {
      * attachments associated with a specific exemption.
      * This is used to view and manage supporting documents
      * like exemption certificates uploaded for a particular exemption record.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param exemptionId The unique identifier for the exemption
      *                 whose attachments are being retrieved.
@@ -389,6 +427,8 @@ public class AsyncExemptions {
      * This is primarily used to associate supporting documents with an exemption record
      * to ensure compliance and facilitate verification.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequestBuilder uploadCertificate() {
@@ -402,6 +442,8 @@ public class AsyncExemptions {
      * to upload a file attachment (e.g., exemption certificate) for a specific exemption.
      * This is primarily used to associate supporting documents with an exemption record
      * to ensure compliance and facilitate verification.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param exemptionId The unique identifier for the exemption to which the attachment will be associated.
      * @param bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost 
@@ -420,6 +462,8 @@ public class AsyncExemptions {
      * to upload a file attachment (e.g., exemption certificate) for a specific exemption.
      * This is primarily used to associate supporting documents with an exemption record
      * to ensure compliance and facilitate verification.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param exemptionId The unique identifier for the exemption to which the attachment will be associated.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -441,6 +485,8 @@ public class AsyncExemptions {
      * to upload a file attachment (e.g., exemption certificate) for a specific exemption.
      * This is primarily used to associate supporting documents with an exemption record
      * to ensure compliance and facilitate verification.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param exemptionId The unique identifier for the exemption to which the attachment will be associated.
      * @param xOrganizationId The unique identifier for the organization making the request

@@ -26,10 +26,10 @@ The Get Transactions API retrieves a list of transactions with
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetTransactionsV1TransactionsGetRequest;
 import com.kintsugi.taxplatform.models.operations.GetTransactionsV1TransactionsGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcTransactionsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -37,7 +37,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetTransactionsV1TransactionsGetRequest req = GetTransactionsV1TransactionsGetRequest.builder()
@@ -88,10 +88,8 @@ Create a transaction. Set `marketplace: true` for reseller or marketplace orders
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateTransactionV1TransactionsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -101,7 +99,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateTransactionV1TransactionsPostResponse res = sdk.transactions().create()
@@ -115,7 +113,7 @@ public class Application {
                     .customer(Customer.of(CustomerBaseBase.builder()
                         .organizationId("<id>")
                         .build()))
-                    .type(TransactionTypeEnum.ARCHIVE)
+                    .transactionTypeEnum(TransactionTypeEnum.ARCHIVE)
                     .build())
                 .call();
 
@@ -132,10 +130,8 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateTransactionV1TransactionsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -145,7 +141,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateTransactionV1TransactionsPostResponse res = sdk.transactions().create()
@@ -159,7 +155,7 @@ public class Application {
                     .customer(Customer.of(CustomerBaseBase.builder()
                         .organizationId("<id>")
                         .build()))
-                    .type(TransactionTypeEnum.ARCHIVE)
+                    .transactionTypeEnum(TransactionTypeEnum.ARCHIVE)
                     .build())
                 .call();
 
@@ -176,10 +172,8 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateTransactionV1TransactionsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -189,7 +183,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateTransactionV1TransactionsPostResponse res = sdk.transactions().create()
@@ -203,7 +197,7 @@ public class Application {
                     .customer(Customer.of(CustomerBaseBase.builder()
                         .organizationId("<id>")
                         .build()))
-                    .type(TransactionTypeEnum.ARCHIVE)
+                    .transactionTypeEnum(TransactionTypeEnum.ARCHIVE)
                     .build())
                 .call();
 
@@ -220,10 +214,8 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateTransactionV1TransactionsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -233,7 +225,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateTransactionV1TransactionsPostResponse res = sdk.transactions().create()
@@ -247,7 +239,7 @@ public class Application {
                     .customer(Customer.of(CustomerBaseBase.builder()
                         .organizationId("<id>")
                         .build()))
-                    .type(TransactionTypeEnum.ARCHIVE)
+                    .transactionTypeEnum(TransactionTypeEnum.ARCHIVE)
                     .build())
                 .call();
 
@@ -264,10 +256,8 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateTransactionV1TransactionsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -277,7 +267,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateTransactionV1TransactionsPostResponse res = sdk.transactions().create()
@@ -291,7 +281,7 @@ public class Application {
                     .customer(Customer.of(CustomerBaseBase.builder()
                         .organizationId("<id>")
                         .build()))
-                    .type(TransactionTypeEnum.ARCHIVE)
+                    .transactionTypeEnum(TransactionTypeEnum.ARCHIVE)
                     .build())
                 .call();
 
@@ -308,10 +298,8 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateTransactionV1TransactionsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -321,7 +309,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateTransactionV1TransactionsPostResponse res = sdk.transactions().create()
@@ -335,7 +323,7 @@ public class Application {
                     .customer(Customer.of(CustomerBaseBase.builder()
                         .organizationId("<id>")
                         .build()))
-                    .type(TransactionTypeEnum.ARCHIVE)
+                    .transactionTypeEnum(TransactionTypeEnum.ARCHIVE)
                     .build())
                 .call();
 
@@ -352,10 +340,8 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateTransactionV1TransactionsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -365,7 +351,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateTransactionV1TransactionsPostResponse res = sdk.transactions().create()
@@ -379,7 +365,7 @@ public class Application {
                     .customer(Customer.of(CustomerBaseBase.builder()
                         .organizationId("<id>")
                         .build()))
-                    .type(TransactionTypeEnum.ARCHIVE)
+                    .transactionTypeEnum(TransactionTypeEnum.ARCHIVE)
                     .build())
                 .call();
 
@@ -396,10 +382,8 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateTransactionV1TransactionsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -409,7 +393,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateTransactionV1TransactionsPostResponse res = sdk.transactions().create()
@@ -423,7 +407,7 @@ public class Application {
                     .customer(Customer.of(CustomerBaseBase.builder()
                         .organizationId("<id>")
                         .build()))
-                    .type(TransactionTypeEnum.ARCHIVE)
+                    .transactionTypeEnum(TransactionTypeEnum.ARCHIVE)
                     .build())
                 .call();
 
@@ -465,8 +449,8 @@ Archive transactions by transaction id
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.ArchiveTransactionByIdV1TransactionsArchivePostResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -474,7 +458,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         ArchiveTransactionByIdV1TransactionsArchivePostResponse res = sdk.transactions().archiveTransactionByIdV1TransactionsArchivePost()
@@ -519,9 +503,9 @@ Retrieves a specific transaction based on its external ID.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetTransactionByExternalIdV1TransactionsExternalExternalIdGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcTransactionsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -529,7 +513,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetTransactionByExternalIdV1TransactionsExternalExternalIdGetResponse res = sdk.transactions().getByExternalId()
@@ -575,9 +559,9 @@ Retrieve transactions by filing ID.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetTransactionsByFilingIdV1TransactionsFilingsFilingIdGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcTransactionsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -585,7 +569,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetTransactionsByFilingIdV1TransactionsFilingsFilingIdGetResponse res = sdk.transactions().getByFilingId()
@@ -631,9 +615,8 @@ Update an existing credit note for a specific transaction.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.PUTUpdateCreditNoteByTransactionIdResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -643,7 +626,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         PUTUpdateCreditNoteByTransactionIdResponse res = sdk.transactions().updateCreditNote()
@@ -655,7 +638,7 @@ public class Application {
                     .date(OffsetDateTime.parse("2023-07-25T11:01:44.924Z"))
                     .status(Status.CANCELLED)
                     .totalAmount(CreditNoteCreateTotalAmount.of(0d))
-                    .currency(CurrencyEnum.SPL)
+                    .currencyEnum(CurrencyEnum.SPL)
                     .transactionItems(List.of(
                         CreditNoteItemCreateUpdate.builder()
                             .externalId("<id>")
@@ -706,9 +689,9 @@ The Get Transaction By Id API retrieves detailed information
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTransactionsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetTransactionByIdV1TransactionsTransactionIdGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcTransactionsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -716,7 +699,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTransactionsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetTransactionByIdV1TransactionsTransactionIdGetResponse res = sdk.transactions().getById()
@@ -762,9 +745,8 @@ Update a specific transaction by its ID.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.UpdateTransactionV1TransactionsTransactionIdPutResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -774,7 +756,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         UpdateTransactionV1TransactionsTransactionIdPutResponse res = sdk.transactions().update()
@@ -786,7 +768,7 @@ public class Application {
                     .date(OffsetDateTime.parse("2025-04-02T17:36:59.814Z"))
                     .addresses(TransactionUpdateAddresses.ofTransactionAddressBuilder(List.of(
                         TransactionAddressBuilder.builder()
-                            .type(AddressType.BILL_TO)
+                            .addressType(AddressType.BILL_TO)
                             .build())))
                     .transactionItems(List.of(
                         TransactionItemCreateUpdate.builder()
@@ -794,7 +776,7 @@ public class Application {
                             .date(OffsetDateTime.parse("2025-04-02T17:36:59.814Z"))
                             .externalProductId("1186DUMMYITEM")
                             .build()))
-                    .customer(CustomerUpdate.builder()
+                    .customerUpdate(CustomerUpdate.builder()
                         .build())
                     .build())
                 .call();
@@ -836,9 +818,9 @@ Mark or unmark a transaction as tax-only. SALE becomes TAX_COLLECTION; credit no
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.TaxOnlyUpdate;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.SetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPostResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
+import com.kintsugi.taxplatform.models.v1.TaxOnlyUpdate;
 import java.lang.Exception;
 
 public class Application {
@@ -846,7 +828,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         SetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPostResponse res = sdk.transactions().setTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPost()

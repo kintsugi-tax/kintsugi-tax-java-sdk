@@ -5,7 +5,7 @@ package com.kintsugi.taxplatform.models.operations.async;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.kintsugi.taxplatform.models.components.PageProductRead;
+import com.kintsugi.taxplatform.models.v1.PageProductRead;
 import com.kintsugi.taxplatform.utils.AsyncResponse;
 import com.kintsugi.taxplatform.utils.Blob;
 import com.kintsugi.taxplatform.utils.Utils;

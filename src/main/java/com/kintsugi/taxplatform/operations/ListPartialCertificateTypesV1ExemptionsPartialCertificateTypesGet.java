@@ -10,11 +10,11 @@ import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperati
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.kintsugi.taxplatform.SDKConfiguration;
 import com.kintsugi.taxplatform.SecuritySource;
-import com.kintsugi.taxplatform.models.components.PartialCertificateTypeRead;
 import com.kintsugi.taxplatform.models.errors.APIException;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetRequest;
 import com.kintsugi.taxplatform.models.operations.ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
+import com.kintsugi.taxplatform.models.v1.PartialCertificateTypeRead;
 import com.kintsugi.taxplatform.utils.Blob;
 import com.kintsugi.taxplatform.utils.HTTPClient;
 import com.kintsugi.taxplatform.utils.HTTPRequest;
@@ -105,7 +105,7 @@ public class ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet {
                     request,
                     null));
             req.addHeaders(Utils.getHeadersFromMetadata(request, null));
-            Utils.configureSecurity(req, this.sdkConfiguration.securitySource().getSecurity());
+            Utils.configureSecurity(req, this.sdkConfiguration.securitySource().getSecurity(), "v1APIKeyHeader");
 
             return req.build();
         }

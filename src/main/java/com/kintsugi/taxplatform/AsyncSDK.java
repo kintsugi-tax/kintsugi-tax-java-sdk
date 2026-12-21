@@ -6,10 +6,11 @@ package com.kintsugi.taxplatform;
 import com.kintsugi.taxplatform.utils.Headers;
 
 /**
- * Kintsugi Customer API: Publicly documented Kintsugi Customer API endpoints. The source
- * (openapi/_source/openapi-master.json) is the platform spec filtered to the documented customer
- * surface (openapi/customer-endpoints.json); scripts/build-specs.mjs re-applies that filter here. Do
- * not edit by hand.
+ * Kintsugi Customer and Tenanted APIs: Publicly documented Kintsugi Customer API and Tenanted API
+ * operations. Customer operations follow developer-docs openapi/customer-endpoints.json. Tenanted
+ * operations follow openapi/tenanted-endpoints.json after excluding partner-only operations.
+ * 
+ * <p>Do not edit by hand.
  */
 public class AsyncSDK {
     private static final Headers _headers = Headers.EMPTY;
@@ -33,6 +34,8 @@ public class AsyncSDK {
     private final AsyncTaxEstimation taxEstimation;
 
     private final AsyncTransactions transactions;
+
+    private final AsyncTenanted tenanted;
 
     public AsyncAddressValidation addressValidation() {
         return addressValidation;
@@ -74,6 +77,10 @@ public class AsyncSDK {
         return transactions;
     }
 
+    public AsyncTenanted tenanted() {
+        return tenanted;
+    }
+
     private final SDKConfiguration sdkConfiguration;
     private final SDK syncSDK;
 
@@ -90,6 +97,7 @@ public class AsyncSDK {
         this.registrations = new AsyncRegistrations(syncSDK.registrations(), sdkConfiguration);
         this.taxEstimation = new AsyncTaxEstimation(syncSDK.taxEstimation(), sdkConfiguration);
         this.transactions = new AsyncTransactions(syncSDK.transactions(), sdkConfiguration);
+        this.tenanted = new AsyncTenanted(syncSDK.tenanted(), sdkConfiguration);
     }
 
     /**

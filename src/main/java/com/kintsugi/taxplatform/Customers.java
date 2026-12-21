@@ -5,9 +5,6 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.RequestOperation;
 
-import com.kintsugi.taxplatform.models.components.CustomerCreate;
-import com.kintsugi.taxplatform.models.components.CustomerUpdate;
-import com.kintsugi.taxplatform.models.components.TransactionCreate;
 import com.kintsugi.taxplatform.models.operations.CreateCustomerV1CustomersPostRequest;
 import com.kintsugi.taxplatform.models.operations.CreateCustomerV1CustomersPostRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.CreateCustomerV1CustomersPostResponse;
@@ -26,6 +23,9 @@ import com.kintsugi.taxplatform.models.operations.GetCustomersV1Response;
 import com.kintsugi.taxplatform.models.operations.UpdateCustomerV1CustomersCustomerIdPutRequest;
 import com.kintsugi.taxplatform.models.operations.UpdateCustomerV1CustomersCustomerIdPutRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.UpdateCustomerV1CustomersCustomerIdPutResponse;
+import com.kintsugi.taxplatform.models.v1.CustomerCreate;
+import com.kintsugi.taxplatform.models.v1.CustomerUpdate;
+import com.kintsugi.taxplatform.models.v1.TransactionCreate;
 import com.kintsugi.taxplatform.operations.CreateCustomerV1CustomersPost;
 import com.kintsugi.taxplatform.operations.CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPost;
 import com.kintsugi.taxplatform.operations.GetCustomerByExternalIdV1CustomersExternalExternalIdGet;
@@ -70,6 +70,8 @@ public class Customers {
      * a paginated list of customers based on specified filters.
      * This API allows searching, filtering by country and state, and sorting the results.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetCustomersV1RequestBuilder get() {
@@ -82,6 +84,8 @@ public class Customers {
      * <p>The Get Customers API retrieves
      * a paginated list of customers based on specified filters.
      * This API allows searching, filtering by country and state, and sorting the results.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -97,6 +101,8 @@ public class Customers {
      * <p>The Get Customers API retrieves
      * a paginated list of customers based on specified filters.
      * This API allows searching, filtering by country and state, and sorting the results.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -115,6 +121,8 @@ public class Customers {
      * <p>The Create Customer API enables the creation of a new customer record with essential
      * details like name, contact information, and address, along with optional metadata.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public CreateCustomerV1CustomersPostRequestBuilder create() {
@@ -126,6 +134,8 @@ public class Customers {
      * 
      * <p>The Create Customer API enables the creation of a new customer record with essential
      * details like name, contact information, and address, along with optional metadata.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerCreate 
      * @return The response from the API call
@@ -141,6 +151,8 @@ public class Customers {
      * <p>The Create Customer API enables the creation of a new customer record with essential
      * details like name, contact information, and address, along with optional metadata.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param customerCreate 
      * @return The response from the API call
@@ -155,6 +167,8 @@ public class Customers {
      * 
      * <p>The Create Customer API enables the creation of a new customer record with essential
      * details like name, contact information, and address, along with optional metadata.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param customerCreate 
@@ -183,6 +197,8 @@ public class Customers {
      * their external identifier. This endpoint is useful for accessing customer data when only
      * an external ID is available.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetCustomerByExternalIdV1CustomersExternalExternalIdGetRequestBuilder getByExternalId() {
@@ -195,6 +211,8 @@ public class Customers {
      * <p>The Get Customer By External ID API retrieves the details of a single customer using
      * their external identifier. This endpoint is useful for accessing customer data when only
      * an external ID is available.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param externalId The external identifier of the customer to retrieve.
      * @return The response from the API call
@@ -211,6 +229,8 @@ public class Customers {
      * their external identifier. This endpoint is useful for accessing customer data when only
      * an external ID is available.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param externalId The external identifier of the customer to retrieve.
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return The response from the API call
@@ -226,6 +246,8 @@ public class Customers {
      * <p>The Get Customer By External ID API retrieves the details of a single customer using
      * their external identifier. This endpoint is useful for accessing customer data when only
      * an external ID is available.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param externalId The external identifier of the customer to retrieve.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -254,6 +276,8 @@ public class Customers {
      * using their unique identifier. It returns customer-specific data,
      * including contact information, address, name and metadata, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetCustomerByIdV1CustomersCustomerIdGetRequestBuilder getById() {
@@ -266,6 +290,8 @@ public class Customers {
      * <p>The Get Customer By ID API retrieves the details of a single customer
      * using their unique identifier. It returns customer-specific data,
      * including contact information, address, name and metadata, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId Unique identifier of the customer
      * @return The response from the API call
@@ -282,6 +308,8 @@ public class Customers {
      * using their unique identifier. It returns customer-specific data,
      * including contact information, address, name and metadata, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param customerId Unique identifier of the customer
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return The response from the API call
@@ -297,6 +325,8 @@ public class Customers {
      * <p>The Get Customer By ID API retrieves the details of a single customer
      * using their unique identifier. It returns customer-specific data,
      * including contact information, address, name and metadata, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId Unique identifier of the customer
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -325,6 +355,8 @@ public class Customers {
      * information using their unique identifier,
      * enabling updates to their details as needed.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public UpdateCustomerV1CustomersCustomerIdPutRequestBuilder update() {
@@ -337,6 +369,8 @@ public class Customers {
      * <p>The Update Customer API allows you to modify an existing customer's
      * information using their unique identifier,
      * enabling updates to their details as needed.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId Unique identifier of the customer to be retrieved.
      * @param customerUpdate 
@@ -354,6 +388,8 @@ public class Customers {
      * <p>The Update Customer API allows you to modify an existing customer's
      * information using their unique identifier,
      * enabling updates to their details as needed.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId Unique identifier of the customer to be retrieved.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -374,6 +410,8 @@ public class Customers {
      * <p>The Update Customer API allows you to modify an existing customer's
      * information using their unique identifier,
      * enabling updates to their details as needed.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId Unique identifier of the customer to be retrieved.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -402,6 +440,8 @@ public class Customers {
      * 
      * <p>Create a new transaction for a specific customer.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostRequestBuilder createTransaction() {
@@ -412,6 +452,8 @@ public class Customers {
      * Create transaction by customer id
      * 
      * <p>Create a new transaction for a specific customer.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param transactionCreate 
@@ -427,6 +469,8 @@ public class Customers {
      * Create transaction by customer id
      * 
      * <p>Create a new transaction for a specific customer.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -445,6 +489,8 @@ public class Customers {
      * Create transaction by customer id
      * 
      * <p>Create a new transaction for a specific customer.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param xOrganizationId The unique identifier for the organization making the request

@@ -29,10 +29,10 @@ The Get Registrations API retrieves a
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetRegistrationsV1RegistrationsGetRequest;
 import com.kintsugi.taxplatform.models.operations.GetRegistrationsV1RegistrationsGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcRegistrationsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -40,7 +40,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetRegistrationsV1RegistrationsGetRequest req = GetRegistrationsV1RegistrationsGetRequest.builder()
@@ -89,12 +89,9 @@ The Create Registration API allows users to create a new registration
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.CountryCodeEnum;
-import com.kintsugi.taxplatform.models.components.OSSRegistrationCreatePayload;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 
 public class Application {
@@ -102,7 +99,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
@@ -128,11 +125,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -141,17 +136,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(AlabamaRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("AL")
                     .stateName("Alabama")
-                    .jurisdictionSpecificFields(AlabamaFields.builder()
-                        .registrationType(AlabamaRegistrationType.SALES_TAX)
+                    .alabamaFields(AlabamaFields.builder()
+                        .alabamaRegistrationType(AlabamaRegistrationType.SALES_TAX)
                         .businessName("Acme Corp")
                         .signOnId("acme_sign_on")
                         .accessCode("abc123")
@@ -181,11 +176,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.util.Optional;
 
@@ -194,20 +187,20 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId(Optional.empty())
                 .requestBody(CreateRegistration.of(MississippiRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.TD)
+                    .countryCodeEnum(CountryCodeEnum.TD)
                     .stateCode("<value>")
                     .stateName("<value>")
-                    .jurisdictionSpecificFields(MississippiFields.builder()
-                        .registrationType(MississippiRegistrationType.SALES_AND_USE_TAX)
+                    .mississippiFields(MississippiFields.builder()
+                        .mississippiRegistrationType(MississippiRegistrationType.SALES_AND_USE_TAX)
                         .businessName("<value>")
                         .msStateTaxId("<id>")
-                        .msAccountType(MississippiAccountType.USE_TAX_LICENSE)
+                        .mississippiAccountType(MississippiAccountType.USE_TAX_LICENSE)
                         .letterId("<id>")
                         .build())
                     .filingFrequency(FilingFrequencyEnum.FOUR_MONTHLY)
@@ -227,11 +220,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -240,17 +231,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(ArkansasRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("AR")
                     .stateName("Arkansas")
-                    .jurisdictionSpecificFields(ArkansasFields.builder()
-                        .registrationType(ArkansasRegistrationType.REMOTE_SELLER)
+                    .arkansasFields(ArkansasFields.builder()
+                        .arkansasRegistrationType(ArkansasRegistrationType.REMOTE_SELLER)
                         .businessName("Acme Corp")
                         .arAccountId("AR-123456789")
                         .zipCode("72201")
@@ -280,11 +271,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -293,17 +282,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(CaliforniaRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("CA")
                     .stateName("California")
-                    .jurisdictionSpecificFields(CaliforniaFields.builder()
-                        .registrationType(CaliforniaRegistrationType.REMOTE_SELLER)
+                    .californiaFields(CaliforniaFields.builder()
+                        .californiaRegistrationType(CaliforniaRegistrationType.REMOTE_SELLER)
                         .businessName("Acme Corp")
                         .salesTaxId("CA-1234567890")
                         .mfaCompleted(true)
@@ -332,11 +321,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -345,17 +332,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(ConnecticutRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("CT")
                     .stateName("Connecticut")
-                    .jurisdictionSpecificFields(ConnecticutFields.builder()
-                        .registrationType(ConnecticutRegistrationType.SALES_TAX)
+                    .connecticutFields(ConnecticutFields.builder()
+                        .connecticutRegistrationType(ConnecticutRegistrationType.SALES_TAX)
                         .businessName("Test Connecticut Biz")
                         .ctTaxRegistrationNumber("CT-REG-999")
                         .lastPaymentToState("0.00")
@@ -385,11 +372,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -398,17 +383,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(DistrictOfColumbiaRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("DC")
                     .stateName("District of Columbia")
-                    .jurisdictionSpecificFields(DistrictOfColumbiaFields.builder()
-                        .registrationType(DistrictOfColumbiaRegistrationType.SALES_AND_USE_TAX)
+                    .districtOfColumbiaFields(DistrictOfColumbiaFields.builder()
+                        .districtOfColumbiaRegistrationType(DistrictOfColumbiaRegistrationType.SALES_AND_USE_TAX)
                         .businessName("Acme Corp District of Columbia")
                         .dcStateTaxId("123456789012")
                         .mfaCompleted(true)
@@ -437,11 +422,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -451,13 +434,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("FL")
                     .stateName("Florida")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -488,11 +471,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -501,17 +482,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(GeorgiaRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("GA")
                     .stateName("Georgia")
-                    .jurisdictionSpecificFields(GeorgiaFields.builder()
-                        .registrationType(GeorgiaRegistrationType.SALES_TAX)
+                    .georgiaFields(GeorgiaFields.builder()
+                        .georgiaRegistrationType(GeorgiaRegistrationType.SALES_TAX)
                         .businessName("Acme Corp Georgia")
                         .salesTaxId("GA-ST-12345")
                         .zipCode("30301")
@@ -541,11 +522,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -555,13 +534,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("HI")
                     .stateName("Hawaii")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -595,11 +574,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -608,17 +585,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(IdahoRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("ID")
                     .stateName("Idaho")
-                    .jurisdictionSpecificFields(IdahoFields.builder()
-                        .registrationType(IdahoRegistrationType.SALES_TAX)
+                    .idahoFields(IdahoFields.builder()
+                        .idahoRegistrationType(IdahoRegistrationType.SALES_TAX)
                         .businessName("Acme Corp Idaho")
                         .salesTaxId("ID-ST-12345")
                         .mfaCompleted(true)
@@ -647,11 +624,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -660,17 +635,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(IllinoisRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("IL")
                     .stateName("Illinois")
-                    .jurisdictionSpecificFields(IllinoisFields.builder()
-                        .registrationType(IllinoisRegistrationType.SALES_AND_USE_TAX)
+                    .illinoisFields(IllinoisFields.builder()
+                        .illinoisRegistrationType(IllinoisRegistrationType.SALES_AND_USE_TAX)
                         .businessName("Acme Corp Illinois")
                         .illinoisAccountId("IL-9876543210")
                         .lastPaymentToState("0.00")
@@ -703,11 +678,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -716,16 +689,16 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(IndianaRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("IN")
                     .stateName("Indiana")
-                    .jurisdictionSpecificFields(IndianaFields.builder()
+                    .indianaFields(IndianaFields.builder()
                         .businessName("Acme Corp Indiana")
                         .inStateTaxId("1234567890")
                         .locationId("LOC-IND-01")
@@ -756,11 +729,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -769,19 +740,19 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(IowaRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("IA")
                     .stateName("Iowa")
-                    .jurisdictionSpecificFields(IowaFields.builder()
-                        .registrationType(IowaRegistrationType.SALES_TAX)
+                    .iowaFields(IowaFields.builder()
+                        .iowaRegistrationType(IowaRegistrationType.SALES_TAX)
                         .businessName("Acme Corp Iowa")
-                        .iaAccountType(IowaAccountType.SALES_TAX_LICENSE)
+                        .iowaAccountType(IowaAccountType.SALES_TAX_LICENSE)
                         .iaStateTaxPermitNumber("IA-PERMIT-123")
                         .idrNumber("1234567890")
                         .mfaCompleted(true)
@@ -809,11 +780,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -822,17 +791,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(KansasRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("KS")
                     .stateName("Kansas")
-                    .jurisdictionSpecificFields(KansasFields.builder()
-                        .registrationType(KansasRegistrationType.RETAILERS_SALES_TAX)
+                    .kansasFields(KansasFields.builder()
+                        .kansasRegistrationType(KansasRegistrationType.RETAILERS_SALES_TAX)
                         .businessName("Acme Corp Kansas")
                         .ksStateTaxId("KS-TAX-001")
                         .accessCode("ks-access-secret")
@@ -860,11 +829,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -874,13 +841,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("KY")
                     .stateName("Kentucky")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -913,11 +880,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -926,13 +891,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("TX")
                     .stateName("Texas")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -958,11 +923,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -972,13 +935,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("LA")
                     .stateName("Louisiana")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1014,11 +977,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -1027,16 +988,16 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(MaineRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("ME")
                     .stateName("Maine")
-                    .jurisdictionSpecificFields(MaineFields.builder()
+                    .maineFields(MaineFields.builder()
                         .businessName("Acme Corp Maine")
                         .meStateTaxId("12345678")
                         .mfaCompleted(true)
@@ -1064,11 +1025,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -1078,13 +1037,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("MD")
                     .stateName("Maryland")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1116,11 +1075,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -1129,17 +1086,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(MassachusettsRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("MA")
                     .stateName("Massachusetts")
-                    .jurisdictionSpecificFields(MassachusettsFields.builder()
-                        .registrationType(MassachusettsRegistrationType.SALES_TAX)
+                    .massachusettsFields(MassachusettsFields.builder()
+                        .massachusettsRegistrationType(MassachusettsRegistrationType.SALES_TAX)
                         .businessName("Acme Corp Massachusetts")
                         .maStateAccountId("MA-ACCT-001")
                         .mfaCompleted(true)
@@ -1168,11 +1125,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -1182,17 +1137,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId(Optional.empty())
                 .requestBody(CreateRegistration.of(MichiganRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("MI")
                     .stateName("Michigan")
-                    .jurisdictionSpecificFields(MichiganFields.builder()
-                        .registrationType(MichiganRegistrationType.SALES_TAX)
+                    .michiganFields(MichiganFields.builder()
+                        .michiganRegistrationType(MichiganRegistrationType.SALES_TAX)
                         .businessName("Acme Corp Michigan")
                         .miStateTaxId("MI-ACCT-001")
                         .thirdPartyAccessEnabled(true)
@@ -1220,11 +1175,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -1233,16 +1186,16 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(MinnesotaRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("MN")
                     .stateName("Minnesota")
-                    .jurisdictionSpecificFields(MinnesotaFields.builder()
+                    .minnesotaFields(MinnesotaFields.builder()
                         .businessName("Acme Corp Minnesota")
                         .mnStateTaxId("1234567")
                         .mfaCompleted(true)
@@ -1270,11 +1223,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -1283,20 +1234,20 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(MississippiRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("MS")
                     .stateName("Mississippi")
-                    .jurisdictionSpecificFields(MississippiFields.builder()
-                        .registrationType(MississippiRegistrationType.SALES_AND_USE_TAX)
+                    .mississippiFields(MississippiFields.builder()
+                        .mississippiRegistrationType(MississippiRegistrationType.SALES_AND_USE_TAX)
                         .businessName("Acme Corp Mississippi")
                         .msStateTaxId("12345678")
-                        .msAccountType(MississippiAccountType.SALES_TAX_LICENSE)
+                        .mississippiAccountType(MississippiAccountType.SALES_TAX_LICENSE)
                         .letterId("LTR-MS-001")
                         .mfaCompleted(true)
                         .build())
@@ -1323,11 +1274,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -1336,17 +1285,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(MissouriRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("MO")
                     .stateName("Missouri")
-                    .jurisdictionSpecificFields(MissouriFields.builder()
-                        .registrationType(MissouriRegistrationType.SALES_TAX)
+                    .missouriFields(MissouriFields.builder()
+                        .missouriRegistrationType(MissouriRegistrationType.SALES_TAX)
                         .businessName("Acme Corp Missouri")
                         .moStateTaxId("MO-ACCT-001")
                         .thirdPartyAccessEnabled(true)
@@ -1374,11 +1323,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -1388,17 +1335,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId(Optional.empty())
                 .requestBody(CreateRegistration.of(NebraskaRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("NE")
                     .stateName("Nebraska")
-                    .jurisdictionSpecificFields(NebraskaFields.builder()
-                        .registrationType(NebraskaRegistrationType.SALES_TAX)
+                    .nebraskaFields(NebraskaFields.builder()
+                        .nebraskaRegistrationType(NebraskaRegistrationType.SALES_TAX)
                         .businessName("Acme Corp Nebraska")
                         .neUserId("12345678")
                         .mfaCompleted(true)
@@ -1427,11 +1374,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -1441,13 +1386,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("NV")
                     .stateName("Nevada")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1478,11 +1423,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -1492,13 +1435,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId(Optional.empty())
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("TX")
                     .stateName("Texas")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1524,11 +1467,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 
 public class Application {
@@ -1536,17 +1477,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(TennesseeRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.SZ)
+                    .countryCodeEnum(CountryCodeEnum.SZ)
                     .stateCode("<value>")
                     .stateName("<value>")
-                    .jurisdictionSpecificFields(TennesseeFields.builder()
-                        .registrationType(TennesseeRegistrationType.USE_TAX)
+                    .tennesseeFields(TennesseeFields.builder()
+                        .tennesseeRegistrationType(TennesseeRegistrationType.USE_TAX)
                         .businessName("<value>")
                         .tnStateTaxId("<id>")
                         .zipCode("43158-4492")
@@ -1569,11 +1510,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -1583,13 +1522,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("NM")
                     .stateName("New Mexico")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1620,11 +1559,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -1634,13 +1571,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("NY")
                     .stateName("New York")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1670,11 +1607,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -1684,13 +1619,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("NC")
                     .stateName("North Carolina")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1723,11 +1658,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -1737,13 +1670,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("ND")
                     .stateName("North Dakota")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1775,11 +1708,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -1789,13 +1720,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("OH")
                     .stateName("Ohio")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1827,11 +1758,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -1841,13 +1770,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("OK")
                     .stateName("Oklahoma")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1879,11 +1808,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -1893,13 +1820,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("PA")
                     .stateName("Pennsylvania")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1937,11 +1864,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -1951,13 +1876,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("RI")
                     .stateName("Rhode Island")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -1990,11 +1915,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -2004,13 +1927,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("SC")
                     .stateName("South Carolina")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -2043,11 +1966,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Map;
@@ -2057,13 +1978,13 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(RegistrationCreatePayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("SD")
                     .stateName("South Dakota")
                     .registrationDate(LocalDate.parse("2025-02-01"))
@@ -2093,11 +2014,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -2106,17 +2025,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(TennesseeRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("TN")
                     .stateName("Tennessee")
-                    .jurisdictionSpecificFields(TennesseeFields.builder()
-                        .registrationType(TennesseeRegistrationType.SALES_TAX)
+                    .tennesseeFields(TennesseeFields.builder()
+                        .tennesseeRegistrationType(TennesseeRegistrationType.SALES_TAX)
                         .businessName("Acme Corp Tennessee")
                         .tnStateTaxId("TN-ACCT-001")
                         .zipCode("37201")
@@ -2146,11 +2065,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -2159,17 +2076,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(TexasRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("TX")
                     .stateName("Texas")
-                    .jurisdictionSpecificFields(TexasFields.builder()
-                        .registrationType(TexasRegistrationType.SALES_TAX)
+                    .texasFields(TexasFields.builder()
+                        .texasRegistrationType(TexasRegistrationType.SALES_TAX)
                         .businessName("Acme Corp Texas")
                         .texasTaxpayerNumber("12345678901")
                         .webfileNumber("RT888777")
@@ -2200,11 +2117,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -2214,17 +2129,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId(Optional.empty())
                 .requestBody(CreateRegistration.of(UtahRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("UT")
                     .stateName("Utah")
-                    .jurisdictionSpecificFields(UtahFields.builder()
-                        .registrationType(UtahRegistrationType.SALES_TAX)
+                    .utahFields(UtahFields.builder()
+                        .utahRegistrationType(UtahRegistrationType.SALES_TAX)
                         .businessName("Acme Corp Utah")
                         .utStateTaxId("UT-9876543210")
                         .mfaCompleted(true)
@@ -2253,11 +2168,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -2266,17 +2179,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(VermontRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("VT")
                     .stateName("Vermont")
-                    .jurisdictionSpecificFields(VermontFields.builder()
-                        .registrationType(VermontRegistrationType.SALES_TAX)
+                    .vermontFields(VermontFields.builder()
+                        .vermontRegistrationType(VermontRegistrationType.SALES_TAX)
                         .businessName("Acme Corp Vermont")
                         .vtStateTaxId("SUT-12345678")
                         .mfaCompleted(true)
@@ -2305,11 +2218,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -2318,17 +2229,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(VirginiaRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("VA")
                     .stateName("Virginia")
-                    .jurisdictionSpecificFields(VirginiaFields.builder()
-                        .registrationType(VirginiaRegistrationType.RETAIL_SALES_TAX)
+                    .virginiaFields(VirginiaFields.builder()
+                        .virginiaRegistrationType(VirginiaRegistrationType.RETAIL_SALES_TAX)
                         .businessName("Acme Corp Virginia")
                         .vaStateTaxId("54-9876543")
                         .mfaCompleted(true)
@@ -2356,11 +2267,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -2369,16 +2278,16 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(WashingtonRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("WA")
                     .stateName("Washington")
-                    .jurisdictionSpecificFields(WashingtonFields.builder()
+                    .washingtonFields(WashingtonFields.builder()
                         .businessName("Acme Corp Washington")
                         .waStateTaxId("600123456")
                         .mfaCompleted(true)
@@ -2408,11 +2317,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -2421,17 +2328,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(WestVirginiaRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("WV")
                     .stateName("West Virginia")
-                    .jurisdictionSpecificFields(WestVirginiaFields.builder()
-                        .registrationType(WestVirginiaRegistrationType.SALES_AND_USE_TAX)
+                    .westVirginiaFields(WestVirginiaFields.builder()
+                        .westVirginiaRegistrationType(WestVirginiaRegistrationType.SALES_AND_USE_TAX)
                         .businessName("Acme Corp West Virginia")
                         .wvStateTaxId("WV-12345678")
                         .mfaCompleted(true)
@@ -2460,11 +2367,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -2473,17 +2378,17 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(WisconsinRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("WI")
                     .stateName("Wisconsin")
-                    .jurisdictionSpecificFields(WisconsinFields.builder()
-                        .registrationType(WisconsinRegistrationType.SALES_AND_USE_TAX)
+                    .wisconsinFields(WisconsinFields.builder()
+                        .wisconsinRegistrationType(WisconsinRegistrationType.SALES_AND_USE_TAX)
                         .businessName("Acme Corp Wisconsin")
                         .wiStateTaxId("WI-12345678")
                         .mfaCompleted(true)
@@ -2512,11 +2417,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -2525,16 +2428,16 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
                 .xOrganizationId("<id>")
                 .requestBody(CreateRegistration.of(WyomingRegistrationPayload.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("WY")
                     .stateName("Wyoming")
-                    .jurisdictionSpecificFields(WyomingFields.builder()
+                    .wyomingFields(WyomingFields.builder()
                         .businessName("Acme Corp Wyoming")
                         .wyStateTaxId("WY-ACCT-001")
                         .build())
@@ -2562,11 +2465,9 @@ public class Application {
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.SSTRegistrationCreatePayload;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateRegistration;
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationV1RegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 
 public class Application {
@@ -2574,7 +2475,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateRegistrationV1RegistrationsPostResponse res = sdk.registrations().create()
@@ -2624,8 +2525,8 @@ Returns the JSON Schema and UI metadata for a state-specific registration form, 
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.GetJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGetResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -2633,7 +2534,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGetResponse res = sdk.registrations().getJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGet()
@@ -2679,8 +2580,8 @@ Distinct registration jurisdictions (country + state) for filter dropdowns. Non-
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.ListRegistrationJurisdictionsV1RegistrationsJurisdictionsGetResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -2688,7 +2589,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         ListRegistrationJurisdictionsV1RegistrationsJurisdictionsGetResponse res = sdk.registrations().listRegistrationJurisdictionsV1RegistrationsJurisdictionsGet()
@@ -2733,9 +2634,9 @@ The Get Registration By ID API retrieves a single registration record
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetRegistrationByIdV1RegistrationsRegistrationIdGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcRegistrationsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -2743,7 +2644,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetRegistrationByIdV1RegistrationsRegistrationIdGetResponse res = sdk.registrations().getById()
@@ -2801,10 +2702,8 @@ The Update Registration API allows you to modify
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.UpdateRegistrationV1RegistrationsRegistrationIdPutResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -2814,7 +2713,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         UpdateRegistrationV1RegistrationsRegistrationIdPutResponse res = sdk.registrations().update()
@@ -2875,10 +2774,8 @@ Upload an attachment for a specific registration.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;
-import com.kintsugi.taxplatform.models.components.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import com.kintsugi.taxplatform.utils.Utils;
 import java.io.FileInputStream;
 import java.lang.Exception;
@@ -2888,7 +2785,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostResponse res = sdk.registrations().uploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost()
@@ -2937,11 +2834,8 @@ Deregister an existing registration. Stored credential fields in the
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.DeregisterRegistrationRequest;
-import com.kintsugi.taxplatform.models.components.DeregistrationReasonEnum;
-import com.kintsugi.taxplatform.models.errors.BackendSrcRegistrationsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -2950,7 +2844,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcRegistrationsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostResponse res = sdk.registrations().deregister()
@@ -2958,7 +2852,7 @@ public class Application {
                 .xOrganizationId("org_12345")
                 .deregisterRegistrationRequest(DeregisterRegistrationRequest.builder()
                     .closureDate(LocalDate.parse("2026-01-04"))
-                    .reason(DeregistrationReasonEnum.CLOSING_NEXUS_IN_STATE)
+                    .deregistrationReasonEnum(DeregistrationReasonEnum.CLOSING_NEXUS_IN_STATE)
                     .build())
                 .call();
 
@@ -3002,8 +2896,8 @@ Get all OSS countries for a specific registration. This endpoint returns
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.GetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGetResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -3011,7 +2905,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGetResponse res = sdk.registrations().getOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet()

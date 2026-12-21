@@ -10,12 +10,12 @@ import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperati
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.kintsugi.taxplatform.SDKConfiguration;
 import com.kintsugi.taxplatform.SecuritySource;
-import com.kintsugi.taxplatform.models.components.PagePhysicalNexusRead;
 import com.kintsugi.taxplatform.models.errors.APIException;
-import com.kintsugi.taxplatform.models.errors.BackendSrcNexusResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetPhysicalNexusV1NexusPhysicalNexusGetRequest;
 import com.kintsugi.taxplatform.models.operations.GetPhysicalNexusV1NexusPhysicalNexusGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcNexusResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
+import com.kintsugi.taxplatform.models.v1.PagePhysicalNexusRead;
 import com.kintsugi.taxplatform.utils.Blob;
 import com.kintsugi.taxplatform.utils.HTTPClient;
 import com.kintsugi.taxplatform.utils.HTTPRequest;
@@ -106,7 +106,7 @@ public class GetPhysicalNexusV1NexusPhysicalNexusGet {
                     request,
                     null));
             req.addHeaders(Utils.getHeadersFromMetadata(request, null));
-            Utils.configureSecurity(req, this.sdkConfiguration.securitySource().getSecurity());
+            Utils.configureSecurity(req, this.sdkConfiguration.securitySource().getSecurity(), "v1APIKeyHeader");
 
             return req.build();
         }

@@ -5,9 +5,6 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperation;
 
-import com.kintsugi.taxplatform.models.components.CountryCodeEnum;
-import com.kintsugi.taxplatform.models.components.PhysicalNexusCreate;
-import com.kintsugi.taxplatform.models.components.PhysicalNexusUpdate;
 import com.kintsugi.taxplatform.models.operations.CreatePhysicalNexusV1NexusPhysicalNexusPostRequest;
 import com.kintsugi.taxplatform.models.operations.DeletePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdDeleteRequest;
 import com.kintsugi.taxplatform.models.operations.GetNexusDetailsForIdV1NexusNexusIdGetRequest;
@@ -29,6 +26,9 @@ import com.kintsugi.taxplatform.models.operations.async.GetPhysicalNexusV1NexusP
 import com.kintsugi.taxplatform.models.operations.async.GetPhysicalNexusV1NexusPhysicalNexusGetResponse;
 import com.kintsugi.taxplatform.models.operations.async.UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.async.UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse;
+import com.kintsugi.taxplatform.models.v1.CountryCodeEnum;
+import com.kintsugi.taxplatform.models.v1.PhysicalNexusCreate;
+import com.kintsugi.taxplatform.models.v1.PhysicalNexusUpdate;
 import com.kintsugi.taxplatform.operations.CreatePhysicalNexusV1NexusPhysicalNexusPost;
 import com.kintsugi.taxplatform.operations.DeletePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdDelete;
 import com.kintsugi.taxplatform.operations.GetNexusDetailsForIdV1NexusNexusIdGet;
@@ -69,6 +69,8 @@ public class AsyncNexus {
      * 
      * <p>Get a list of all nexuses for the organization.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetNexusForOrgV1NexusGetRequestBuilder get() {
@@ -79,6 +81,8 @@ public class AsyncNexus {
      * Get nexus for org
      * 
      * <p>Get a list of all nexuses for the organization.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<GetNexusForOrgV1NexusGetResponse>} - The async response
@@ -91,6 +95,8 @@ public class AsyncNexus {
      * Get nexus for org
      * 
      * <p>Get a list of all nexuses for the organization.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -110,6 +116,8 @@ public class AsyncNexus {
      * <p>Retrieve a paginated list of
      * physical nexuses for a specific organization.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetPhysicalNexusV1NexusPhysicalNexusGetRequestBuilder getPhysical() {
@@ -121,6 +129,8 @@ public class AsyncNexus {
      * 
      * <p>Retrieve a paginated list of
      * physical nexuses for a specific organization.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<GetPhysicalNexusV1NexusPhysicalNexusGetResponse>} - The async response
@@ -134,6 +144,8 @@ public class AsyncNexus {
      * 
      * <p>Retrieve a paginated list of
      * physical nexuses for a specific organization.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -154,6 +166,8 @@ public class AsyncNexus {
      * nexus by specifying its attributes, including the location,
      * start date, end date, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public CreatePhysicalNexusV1NexusPhysicalNexusPostRequestBuilder createPhysical() {
@@ -166,6 +180,8 @@ public class AsyncNexus {
      * <p>The Create Physical Nexus API allows you to create a new physical
      * nexus by specifying its attributes, including the location,
      * start date, end date, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusCreate 
      * @return {@code CompletableFuture<CreatePhysicalNexusV1NexusPhysicalNexusPostResponse>} - The async response
@@ -181,6 +197,8 @@ public class AsyncNexus {
      * nexus by specifying its attributes, including the location,
      * start date, end date, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param physicalNexusCreate 
      * @return {@code CompletableFuture<CreatePhysicalNexusV1NexusPhysicalNexusPostResponse>} - The async response
@@ -195,6 +213,8 @@ public class AsyncNexus {
      * <p>The Create Physical Nexus API allows you to create a new physical
      * nexus by specifying its attributes, including the location,
      * start date, end date, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param physicalNexusCreate 
@@ -222,6 +242,8 @@ public class AsyncNexus {
      * 
      * <p>Get physical nexus categories
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequestBuilder getPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet() {
@@ -232,6 +254,8 @@ public class AsyncNexus {
      * Get physical nexus categories
      * 
      * <p>Get physical nexus categories
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @return {@code CompletableFuture<GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetResponse>} - The async response
      */
@@ -245,6 +269,8 @@ public class AsyncNexus {
      * Get physical nexus categories
      * 
      * <p>Get physical nexus categories
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param countryCode 
      * @param stateCode 
@@ -263,6 +289,8 @@ public class AsyncNexus {
      * Get physical nexus categories
      * 
      * <p>Get physical nexus categories
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param countryCode 
      * @param stateCode 
@@ -293,6 +321,8 @@ public class AsyncNexus {
      * <p>The Delete Physical Nexus API allows you to remove an existing
      * physical nexus by its unique ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public DeletePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdDeleteRequestBuilder deletePhysical() {
@@ -304,6 +334,8 @@ public class AsyncNexus {
      * 
      * <p>The Delete Physical Nexus API allows you to remove an existing
      * physical nexus by its unique ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to delete.
@@ -319,6 +351,8 @@ public class AsyncNexus {
      * <p>The Delete Physical Nexus API allows you to remove an existing
      * physical nexus by its unique ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to delete.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -333,6 +367,8 @@ public class AsyncNexus {
      * 
      * <p>The Delete Physical Nexus API allows you to remove an existing
      * physical nexus by its unique ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to delete.
@@ -362,6 +398,8 @@ public class AsyncNexus {
      * <p>The Update Physical Nexus API allows you to modify the details of
      * an existing physical nexus by its unique ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequestBuilder updatePhysical() {
@@ -373,6 +411,8 @@ public class AsyncNexus {
      * 
      * <p>The Update Physical Nexus API allows you to modify the details of
      * an existing physical nexus by its unique ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to update.
@@ -390,6 +430,8 @@ public class AsyncNexus {
      * 
      * <p>The Update Physical Nexus API allows you to modify the details of
      * an existing physical nexus by its unique ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to update.
@@ -410,6 +452,8 @@ public class AsyncNexus {
      * 
      * <p>The Update Physical Nexus API allows you to modify the details of
      * an existing physical nexus by its unique ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param physicalNexusId The unique identifier of the physical
      *                                         nexus to update.
@@ -440,6 +484,8 @@ public class AsyncNexus {
      * 
      * <p>Get details for a specific nexus by its ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetNexusDetailsForIdV1NexusNexusIdGetRequestBuilder getNexusDetailsForIdV1NexusNexusIdGet() {
@@ -450,6 +496,8 @@ public class AsyncNexus {
      * Get nexus details for id
      * 
      * <p>Get details for a specific nexus by its ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param nexusId The unique identifier of the nexus.
      * @return {@code CompletableFuture<GetNexusDetailsForIdV1NexusNexusIdGetResponse>} - The async response
@@ -463,6 +511,8 @@ public class AsyncNexus {
      * 
      * <p>Get details for a specific nexus by its ID.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param nexusId The unique identifier of the nexus.
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return {@code CompletableFuture<GetNexusDetailsForIdV1NexusNexusIdGetResponse>} - The async response
@@ -475,6 +525,8 @@ public class AsyncNexus {
      * Get nexus details for id
      * 
      * <p>Get details for a specific nexus by its ID.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param nexusId The unique identifier of the nexus.
      * @param xOrganizationId The unique identifier for the organization making the request

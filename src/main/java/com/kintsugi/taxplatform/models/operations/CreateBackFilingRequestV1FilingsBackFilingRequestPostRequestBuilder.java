@@ -6,7 +6,7 @@ package com.kintsugi.taxplatform.models.operations;
 import static com.kintsugi.taxplatform.operations.Operations.RequestOperation;
 
 import com.kintsugi.taxplatform.SDKConfiguration;
-import com.kintsugi.taxplatform.models.components.BackFilingRequestCreate;
+import com.kintsugi.taxplatform.models.v1.BackFilingRequestCreate;
 import com.kintsugi.taxplatform.operations.CreateBackFilingRequestV1FilingsBackFilingRequestPost;
 import com.kintsugi.taxplatform.utils.Headers;
 import com.kintsugi.taxplatform.utils.Options;

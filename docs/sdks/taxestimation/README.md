@@ -19,10 +19,8 @@ The Estimate Tax API calculates the estimated tax for a specific
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcTaxEstimationResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.EstimateTaxV1TaxEstimatePostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -32,7 +30,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcTaxEstimationResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         EstimateTaxV1TaxEstimatePostResponse res = sdk.taxEstimation().estimate()
@@ -40,7 +38,7 @@ public class Application {
                 .transactionEstimatePublicRequest(TransactionEstimatePublicRequest.builder()
                     .date(OffsetDateTime.parse("2025-01-23T13:01:29.949Z"))
                     .externalId("txn_12345")
-                    .currency(CurrencyEnum.USD)
+                    .currencyEnum(CurrencyEnum.USD)
                     .transactionItems(List.of(
                         TransactionItemEstimateBase.builder()
                             .date(OffsetDateTime.parse("2024-10-28T10:00:00Z"))

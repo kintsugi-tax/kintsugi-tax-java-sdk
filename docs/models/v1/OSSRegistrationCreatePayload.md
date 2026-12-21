@@ -1,0 +1,14 @@
+# OSSRegistrationCreatePayload
+
+
+## Fields
+
+| Field                                                                         | Type                                                                          | Required                                                                      | Description                                                                   |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `registrationImportType`                                                      | *Optional\<String>*                                                           | :heavy_minus_sign:                                                            | Specifies this is an OSS registration import.                                 |
+| `passwordPlainText`                                                           | *JsonNullable\<String>*                                                       | :heavy_minus_sign:                                                            | The plaintext password for accessing the tax registration account.            |
+| `passwordMetadataPlainText`                                                   | *JsonNullable\<String>*                                                       | :heavy_minus_sign:                                                            | Metadata related to the password.                                             |
+| `memberStateOfIdentificationCode`                                             | [JsonNullable\<CountryCodeEnum>](../../models/components/CountryCodeEnum.md)  | :heavy_minus_sign:                                                            | If importing an OSS registration, specify the Member State of Identification. |
+| `ossTypeEnum`                                                                 | [Optional\<OssTypeEnum>](../../models/components/OssTypeEnum.md)              | :heavy_minus_sign:                                                            | Type of OSS registration.                                                     |
+| `imported`                                                                    | *Optional\<Boolean>*                                                          | :heavy_minus_sign:                                                            | Whether the registration was imported from another system.                    |
+| `requestId`                                                                   | *JsonNullable\<String>*                                                       | :heavy_minus_sign:                                                            | Optional client-minted id for this confirm attempt.                           |

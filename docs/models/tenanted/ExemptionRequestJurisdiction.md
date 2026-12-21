@@ -1,0 +1,11 @@
+# ExemptionRequestJurisdiction
+
+One requested state and its derived, per-jurisdiction progress.
+
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   | Example                                                                                       |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `state`                                                                                       | *String*                                                                                      | :heavy_check_mark:                                                                            | Two-letter US state code the certificate is requested for.                                    | CA                                                                                            |
+| `publicJurisdictionChipStateEnum`                                                             | [PublicJurisdictionChipStateEnum](../../models/components/PublicJurisdictionChipStateEnum.md) | :heavy_check_mark:                                                                            | Per-jurisdiction progress of an exemption request, derived on read.                           |                                                                                               |

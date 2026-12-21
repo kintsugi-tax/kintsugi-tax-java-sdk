@@ -25,9 +25,9 @@ The Get Filings API retrieves a paginated list of filings based on
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcFilingsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.*;
+import com.kintsugi.taxplatform.models.v1.BackendSrcFilingsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.List;
@@ -37,7 +37,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcFilingsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetFilingsV1FilingsGetRequest req = GetFilingsV1FilingsGetRequest.builder()
@@ -97,9 +97,8 @@ Create unapproved BACK_FILING rows for requested in-bounds periods.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.CreateBackFilingRequestV1FilingsBackFilingRequestPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 import java.util.List;
@@ -109,7 +108,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateBackFilingRequestV1FilingsBackFilingRequestPostResponse res = sdk.filings().createBackFilingRequestV1FilingsBackFilingRequestPost()
@@ -163,8 +162,8 @@ Eligible US registrations and periods for a customer back-filing request.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.GetBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGetResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -172,7 +171,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGetResponse res = sdk.filings().getBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGet()
@@ -214,8 +213,8 @@ Current back filing terms shown before BACK_FILING approval.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.GetCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGetResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -223,7 +222,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGetResponse res = sdk.filings().getCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGet()
@@ -269,9 +268,9 @@ The Get Filings By Registration ID API
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcFilingsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetFilingsByRegistrationIdV1FilingsRegistrationRegistrationIdGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcFilingsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -279,7 +278,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcFilingsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetFilingsByRegistrationIdV1FilingsRegistrationRegistrationIdGetResponse res = sdk.filings().getByRegistrationId()
@@ -330,9 +329,9 @@ This API retrieves detailed information about a specific
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcFilingsResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetFilingByIdV1FilingsFilingIdGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcFilingsResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -340,7 +339,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcFilingsResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetFilingByIdV1FilingsFilingIdGetResponse res = sdk.filings().getById()
@@ -386,9 +385,9 @@ Approve a specific filing by its ID. Returns 409 while the filing is being recal
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.ApproveFilingV1FilingsFilingIdApprovePutResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -396,7 +395,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         ApproveFilingV1FilingsFilingIdApprovePutResponse res = sdk.filings().approveFilingV1FilingsFilingIdApprovePut()

@@ -2,8 +2,8 @@ speakeasyVersion: 1.814.7
 sources:
     kintsugi-overlay:
         sourceNamespace: kintsugi-overlay
-        sourceRevisionDigest: sha256:2644aed3728fa80424110d8e08e3699dcd04a938e2a087c3638f6e028c8a2656
-        sourceBlobDigest: sha256:aeff99cf4a59b450d9a54d7a01416577da486d3182ad2acc4a651453935631b6
+        sourceRevisionDigest: sha256:ee2ca8146d1f3c7f5519fce3b656ac5fc9346431c7dedc3047b69f319b11806b
+        sourceBlobDigest: sha256:ec77aad936ee2d2d5c039fc0d0dedaad9d1d0ae549e150328a0b5216ad2bd1b0
         tags:
             - latest
             - 1.0.0
@@ -11,10 +11,10 @@ targets:
     java:
         source: kintsugi-overlay
         sourceNamespace: kintsugi-overlay
-        sourceRevisionDigest: sha256:2644aed3728fa80424110d8e08e3699dcd04a938e2a087c3638f6e028c8a2656
-        sourceBlobDigest: sha256:aeff99cf4a59b450d9a54d7a01416577da486d3182ad2acc4a651453935631b6
+        sourceRevisionDigest: sha256:ee2ca8146d1f3c7f5519fce3b656ac5fc9346431c7dedc3047b69f319b11806b
+        sourceBlobDigest: sha256:ec77aad936ee2d2d5c039fc0d0dedaad9d1d0ae549e150328a0b5216ad2bd1b0
         codeSamplesNamespace: kintsugi-overlay-java-code-samples
-        codeSamplesRevisionDigest: sha256:cb81b6438945608e0c1c52484ed31a26d99f3f6c4d23ac09f311607e19f79fed
+        codeSamplesRevisionDigest: sha256:e3780bded0b2663895f7de9595124d97118c71f866ff52f0237b70580fa007ae
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
@@ -22,8 +22,12 @@ workflow:
         kintsugi-overlay:
             inputs:
                 - location: https://api-doc.trykintsugi.com/openapi.json
+                  modelNamespace: v1
+                - location: https://docs.trykintsugi.com/reference/tenanted-2026-12-12.json
+                  modelNamespace: tenanted
             overlays:
                 - location: .speakeasy/speakeasy-modifications-overlay-1.yaml
+                - location: .speakeasy/speakeasy-modifications-overlay-tenanted.yaml
             output: output.yaml
             registry:
                 location: registry.speakeasyapi.dev/kintsugi-ai/tax-platform/kintsugi-overlay

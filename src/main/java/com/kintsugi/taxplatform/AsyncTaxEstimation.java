@@ -5,10 +5,10 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperation;
 
-import com.kintsugi.taxplatform.models.components.TransactionEstimatePublicRequest;
 import com.kintsugi.taxplatform.models.operations.EstimateTaxV1TaxEstimatePostRequest;
 import com.kintsugi.taxplatform.models.operations.async.EstimateTaxV1TaxEstimatePostRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.async.EstimateTaxV1TaxEstimatePostResponse;
+import com.kintsugi.taxplatform.models.v1.TransactionEstimatePublicRequest;
 import com.kintsugi.taxplatform.operations.EstimateTaxV1TaxEstimatePost;
 import com.kintsugi.taxplatform.utils.Headers;
 import com.kintsugi.taxplatform.utils.Options;
@@ -47,6 +47,8 @@ public class AsyncTaxEstimation {
      * calculation purposes. The `simulate_nexus_met` parameter is deprecated and will be removed in future
      * releases.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public EstimateTaxV1TaxEstimatePostRequestBuilder estimate() {
@@ -61,6 +63,8 @@ public class AsyncTaxEstimation {
      * transaction details, customer details, and addresses. Optionally simulates nexus being met for tax
      * calculation purposes. The `simulate_nexus_met` parameter is deprecated and will be removed in future
      * releases.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param transactionEstimatePublicRequest Public request model for tax estimation API documentation.
      *         This model excludes internal fields like enriched_fields and total_amount that should not be exposed in API docs.
@@ -80,6 +84,8 @@ public class AsyncTaxEstimation {
      * transaction details, customer details, and addresses. Optionally simulates nexus being met for tax
      * calculation purposes. The `simulate_nexus_met` parameter is deprecated and will be removed in future
      * releases.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param simulateNexusMet **Deprecated:** Use `simulate_active_registration` in the request body instead.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -103,6 +109,8 @@ public class AsyncTaxEstimation {
      * transaction details, customer details, and addresses. Optionally simulates nexus being met for tax
      * calculation purposes. The `simulate_nexus_met` parameter is deprecated and will be removed in future
      * releases.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param simulateNexusMet **Deprecated:** Use `simulate_active_registration` in the request body instead.
      * @param xOrganizationId The unique identifier for the organization making the request

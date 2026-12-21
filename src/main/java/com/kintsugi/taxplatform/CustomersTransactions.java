@@ -43,6 +43,8 @@ public class CustomersTransactions {
      * this endpoint returns a paginated response. When omitted, it returns the legacy list response format
      * (deprecated).
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public GetTransactionsByCustomerIdV1CustomersCustomerIdTransactionsGetRequestBuilder getByCustomerId() {
@@ -55,6 +57,8 @@ public class CustomersTransactions {
      * <p>Get a list of transactions for a customer by their unique ID. When pagination params are provided,
      * this endpoint returns a paginated response. When omitted, it returns the legacy list response format
      * (deprecated).
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @return The response from the API call
@@ -71,6 +75,8 @@ public class CustomersTransactions {
      * <p>Get a list of transactions for a customer by their unique ID. When pagination params are provided,
      * this endpoint returns a paginated response. When omitted, it returns the legacy list response format
      * (deprecated).
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param page 
@@ -92,6 +98,8 @@ public class CustomersTransactions {
      * <p>Get a list of transactions for a customer by their unique ID. When pagination params are provided,
      * this endpoint returns a paginated response. When omitted, it returns the legacy list response format
      * (deprecated).
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param page 

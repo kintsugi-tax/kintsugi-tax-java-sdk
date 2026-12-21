@@ -45,6 +45,8 @@ public class AsyncCustomersTransactions {
      * this endpoint returns a paginated response. When omitted, it returns the legacy list response format
      * (deprecated).
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetTransactionsByCustomerIdV1CustomersCustomerIdTransactionsGetRequestBuilder getByCustomerId() {
@@ -57,6 +59,8 @@ public class AsyncCustomersTransactions {
      * <p>Get a list of transactions for a customer by their unique ID. When pagination params are provided,
      * this endpoint returns a paginated response. When omitted, it returns the legacy list response format
      * (deprecated).
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @return {@code CompletableFuture<GetTransactionsByCustomerIdV1CustomersCustomerIdTransactionsGetResponse>} - The async response
@@ -73,6 +77,8 @@ public class AsyncCustomersTransactions {
      * <p>Get a list of transactions for a customer by their unique ID. When pagination params are provided,
      * this endpoint returns a paginated response. When omitted, it returns the legacy list response format
      * (deprecated).
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param page 
@@ -94,6 +100,8 @@ public class AsyncCustomersTransactions {
      * <p>Get a list of transactions for a customer by their unique ID. When pagination params are provided,
      * this endpoint returns a paginated response. When omitted, it returns the legacy list response format
      * (deprecated).
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param page 

@@ -5,7 +5,6 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperation;
 
-import com.kintsugi.taxplatform.models.components.ProductCreateManual;
 import com.kintsugi.taxplatform.models.operations.CreateProductV1ProductsPostRequest;
 import com.kintsugi.taxplatform.models.operations.GetProductByIdV1ProductsProductIdGetRequest;
 import com.kintsugi.taxplatform.models.operations.GetProductCategoriesV1ProductsCategoriesGetRequest;
@@ -22,6 +21,7 @@ import com.kintsugi.taxplatform.models.operations.async.GetProductsV1ProductsGet
 import com.kintsugi.taxplatform.models.operations.async.GetProductsV1ProductsGetResponse;
 import com.kintsugi.taxplatform.models.operations.async.UpdateProductV1ProductsProductIdPutRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.async.UpdateProductV1ProductsProductIdPutResponse;
+import com.kintsugi.taxplatform.models.v1.ProductCreateManual;
 import com.kintsugi.taxplatform.operations.CreateProductV1ProductsPost;
 import com.kintsugi.taxplatform.operations.GetProductByIdV1ProductsProductIdGet;
 import com.kintsugi.taxplatform.operations.GetProductCategoriesV1ProductsCategoriesGet;
@@ -59,6 +59,8 @@ public class AsyncProducts {
      * 
      * <p>Retrieve a paginated list of products based on filters and search query.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetProductsV1ProductsGetRequestBuilder getProductsV1ProductsGet() {
@@ -69,6 +71,8 @@ public class AsyncProducts {
      * Get products
      * 
      * <p>Retrieve a paginated list of products based on filters and search query.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<GetProductsV1ProductsGetResponse>} - The async response
@@ -81,6 +85,8 @@ public class AsyncProducts {
      * Get products
      * 
      * <p>Retrieve a paginated list of products based on filters and search query.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -110,6 +116,8 @@ public class AsyncProducts {
      * match is unchanged; a previously deleted match is revived (status returns to
      * ``PENDING``). Use PUT to update fields.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public CreateProductV1ProductsPostRequestBuilder createProductV1ProductsPost() {
@@ -131,6 +139,8 @@ public class AsyncProducts {
      * creates (CP-4726): a re-POST of an existing identity returns ``200``. A live
      * match is unchanged; a previously deleted match is revived (status returns to
      * ``PENDING``). Use PUT to update fields.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param productCreateManual 
      * @return {@code CompletableFuture<CreateProductV1ProductsPostResponse>} - The async response
@@ -155,6 +165,8 @@ public class AsyncProducts {
      * match is unchanged; a previously deleted match is revived (status returns to
      * ``PENDING``). Use PUT to update fields.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param productCreateManual 
      * @return {@code CompletableFuture<CreateProductV1ProductsPostResponse>} - The async response
@@ -178,6 +190,8 @@ public class AsyncProducts {
      * creates (CP-4726): a re-POST of an existing identity returns ``200``. A live
      * match is unchanged; a previously deleted match is revived (status returns to
      * ``PENDING``). Use PUT to update fields.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param productCreateManual 
@@ -207,6 +221,8 @@ public class AsyncProducts {
      * product categories. This endpoint helps users understand and select the
      * appropriate categories for their products.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetProductCategoriesV1ProductsCategoriesGetRequestBuilder getProductCategoriesV1ProductsCategoriesGet() {
@@ -219,6 +235,8 @@ public class AsyncProducts {
      * <p>The Get Product Categories API retrieves all
      * product categories. This endpoint helps users understand and select the
      * appropriate categories for their products.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @return {@code CompletableFuture<GetProductCategoriesV1ProductsCategoriesGetResponse>} - The async response
      */
@@ -233,6 +251,8 @@ public class AsyncProducts {
      * product categories. This endpoint helps users understand and select the
      * appropriate categories for their products.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return {@code CompletableFuture<GetProductCategoriesV1ProductsCategoriesGetResponse>} - The async response
      */
@@ -246,6 +266,8 @@ public class AsyncProducts {
      * <p>The Get Product Categories API retrieves all
      * product categories. This endpoint helps users understand and select the
      * appropriate categories for their products.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param options additional options
@@ -271,6 +293,8 @@ public class AsyncProducts {
      * a single product by its unique ID. This API helps in viewing the specific details
      * of a product, including its attributes, status, and categorization.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetProductByIdV1ProductsProductIdGetRequestBuilder getById() {
@@ -283,6 +307,8 @@ public class AsyncProducts {
      * <p>The Get Product By ID API retrieves detailed information about
      * a single product by its unique ID. This API helps in viewing the specific details
      * of a product, including its attributes, status, and categorization.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param productId The unique identifier for the product you want to retrieve.
      * @return {@code CompletableFuture<GetProductByIdV1ProductsProductIdGetResponse>} - The async response
@@ -298,6 +324,8 @@ public class AsyncProducts {
      * a single product by its unique ID. This API helps in viewing the specific details
      * of a product, including its attributes, status, and categorization.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param productId The unique identifier for the product you want to retrieve.
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return {@code CompletableFuture<GetProductByIdV1ProductsProductIdGetResponse>} - The async response
@@ -312,6 +340,8 @@ public class AsyncProducts {
      * <p>The Get Product By ID API retrieves detailed information about
      * a single product by its unique ID. This API helps in viewing the specific details
      * of a product, including its attributes, status, and categorization.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param productId The unique identifier for the product you want to retrieve.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -344,6 +374,8 @@ public class AsyncProducts {
      * or browse the full catalog with descriptions and examples in the
      * [Product Categories guide](/docs/guides/product-categories)
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public UpdateProductV1ProductsProductIdPutRequestBuilder update() {
@@ -359,6 +391,8 @@ public class AsyncProducts {
      * [GET /products/categories endpoint](/reference/api/products/get-product-categories),
      * or browse the full catalog with descriptions and examples in the
      * [Product Categories guide](/docs/guides/product-categories)
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param productId Unique identifier of the product to be updated.
      * @param requestBody 
@@ -379,6 +413,8 @@ public class AsyncProducts {
      * [GET /products/categories endpoint](/reference/api/products/get-product-categories),
      * or browse the full catalog with descriptions and examples in the
      * [Product Categories guide](/docs/guides/product-categories)
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param productId Unique identifier of the product to be updated.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -402,6 +438,8 @@ public class AsyncProducts {
      * [GET /products/categories endpoint](/reference/api/products/get-product-categories),
      * or browse the full catalog with descriptions and examples in the
      * [Product Categories guide](/docs/guides/product-categories)
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param productId Unique identifier of the product to be updated.
      * @param xOrganizationId The unique identifier for the organization making the request

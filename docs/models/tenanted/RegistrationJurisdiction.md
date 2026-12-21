@@ -1,0 +1,12 @@
+# RegistrationJurisdiction
+
+A distinct country/state jurisdiction an organization is registered in.
+
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `countryCode`                                                                                  | *String*                                                                                       | :heavy_check_mark:                                                                             | ISO 3166-1 alpha-2 country code the registration is held in, such as `US`, `CA` or `GB`.       | US                                                                                             |
+| `stateCode`                                                                                    | *Optional\<String>*                                                                            | :heavy_minus_sign:                                                                             | State or province code within `countryCode`. An empty string for a country-level jurisdiction. | CA                                                                                             |
+| `stateName`                                                                                    | *Optional\<String>*                                                                            | :heavy_minus_sign:                                                                             | Display name of the state or province. An empty string for a country-level jurisdiction.       | California                                                                                     |

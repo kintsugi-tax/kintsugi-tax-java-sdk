@@ -5,9 +5,6 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperation;
 
-import com.kintsugi.taxplatform.models.components.CustomerCreate;
-import com.kintsugi.taxplatform.models.components.CustomerUpdate;
-import com.kintsugi.taxplatform.models.components.TransactionCreate;
 import com.kintsugi.taxplatform.models.operations.CreateCustomerV1CustomersPostRequest;
 import com.kintsugi.taxplatform.models.operations.CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostRequest;
 import com.kintsugi.taxplatform.models.operations.GetCustomerByExternalIdV1CustomersExternalExternalIdGetRequest;
@@ -26,6 +23,9 @@ import com.kintsugi.taxplatform.models.operations.async.GetCustomersV1RequestBui
 import com.kintsugi.taxplatform.models.operations.async.GetCustomersV1Response;
 import com.kintsugi.taxplatform.models.operations.async.UpdateCustomerV1CustomersCustomerIdPutRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.async.UpdateCustomerV1CustomersCustomerIdPutResponse;
+import com.kintsugi.taxplatform.models.v1.CustomerCreate;
+import com.kintsugi.taxplatform.models.v1.CustomerUpdate;
+import com.kintsugi.taxplatform.models.v1.TransactionCreate;
 import com.kintsugi.taxplatform.operations.CreateCustomerV1CustomersPost;
 import com.kintsugi.taxplatform.operations.CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPost;
 import com.kintsugi.taxplatform.operations.GetCustomerByExternalIdV1CustomersExternalExternalIdGet;
@@ -72,6 +72,8 @@ public class AsyncCustomers {
      * a paginated list of customers based on specified filters.
      * This API allows searching, filtering by country and state, and sorting the results.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetCustomersV1RequestBuilder get() {
@@ -84,6 +86,8 @@ public class AsyncCustomers {
      * <p>The Get Customers API retrieves
      * a paginated list of customers based on specified filters.
      * This API allows searching, filtering by country and state, and sorting the results.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<GetCustomersV1Response>} - The async response
@@ -98,6 +102,8 @@ public class AsyncCustomers {
      * <p>The Get Customers API retrieves
      * a paginated list of customers based on specified filters.
      * This API allows searching, filtering by country and state, and sorting the results.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -117,6 +123,8 @@ public class AsyncCustomers {
      * <p>The Create Customer API enables the creation of a new customer record with essential
      * details like name, contact information, and address, along with optional metadata.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public CreateCustomerV1CustomersPostRequestBuilder create() {
@@ -128,6 +136,8 @@ public class AsyncCustomers {
      * 
      * <p>The Create Customer API enables the creation of a new customer record with essential
      * details like name, contact information, and address, along with optional metadata.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerCreate 
      * @return {@code CompletableFuture<CreateCustomerV1CustomersPostResponse>} - The async response
@@ -142,6 +152,8 @@ public class AsyncCustomers {
      * <p>The Create Customer API enables the creation of a new customer record with essential
      * details like name, contact information, and address, along with optional metadata.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param customerCreate 
      * @return {@code CompletableFuture<CreateCustomerV1CustomersPostResponse>} - The async response
@@ -155,6 +167,8 @@ public class AsyncCustomers {
      * 
      * <p>The Create Customer API enables the creation of a new customer record with essential
      * details like name, contact information, and address, along with optional metadata.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
      * @param customerCreate 
@@ -184,6 +198,8 @@ public class AsyncCustomers {
      * their external identifier. This endpoint is useful for accessing customer data when only
      * an external ID is available.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetCustomerByExternalIdV1CustomersExternalExternalIdGetRequestBuilder getByExternalId() {
@@ -196,6 +212,8 @@ public class AsyncCustomers {
      * <p>The Get Customer By External ID API retrieves the details of a single customer using
      * their external identifier. This endpoint is useful for accessing customer data when only
      * an external ID is available.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param externalId The external identifier of the customer to retrieve.
      * @return {@code CompletableFuture<GetCustomerByExternalIdV1CustomersExternalExternalIdGetResponse>} - The async response
@@ -211,6 +229,8 @@ public class AsyncCustomers {
      * their external identifier. This endpoint is useful for accessing customer data when only
      * an external ID is available.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param externalId The external identifier of the customer to retrieve.
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return {@code CompletableFuture<GetCustomerByExternalIdV1CustomersExternalExternalIdGetResponse>} - The async response
@@ -225,6 +245,8 @@ public class AsyncCustomers {
      * <p>The Get Customer By External ID API retrieves the details of a single customer using
      * their external identifier. This endpoint is useful for accessing customer data when only
      * an external ID is available.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param externalId The external identifier of the customer to retrieve.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -254,6 +276,8 @@ public class AsyncCustomers {
      * using their unique identifier. It returns customer-specific data,
      * including contact information, address, name and metadata, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public GetCustomerByIdV1CustomersCustomerIdGetRequestBuilder getById() {
@@ -266,6 +290,8 @@ public class AsyncCustomers {
      * <p>The Get Customer By ID API retrieves the details of a single customer
      * using their unique identifier. It returns customer-specific data,
      * including contact information, address, name and metadata, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId Unique identifier of the customer
      * @return {@code CompletableFuture<GetCustomerByIdV1CustomersCustomerIdGetResponse>} - The async response
@@ -281,6 +307,8 @@ public class AsyncCustomers {
      * using their unique identifier. It returns customer-specific data,
      * including contact information, address, name and metadata, etc.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @param customerId Unique identifier of the customer
      * @param xOrganizationId The unique identifier for the organization making the request
      * @return {@code CompletableFuture<GetCustomerByIdV1CustomersCustomerIdGetResponse>} - The async response
@@ -295,6 +323,8 @@ public class AsyncCustomers {
      * <p>The Get Customer By ID API retrieves the details of a single customer
      * using their unique identifier. It returns customer-specific data,
      * including contact information, address, name and metadata, etc.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId Unique identifier of the customer
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -324,6 +354,8 @@ public class AsyncCustomers {
      * information using their unique identifier,
      * enabling updates to their details as needed.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public UpdateCustomerV1CustomersCustomerIdPutRequestBuilder update() {
@@ -336,6 +368,8 @@ public class AsyncCustomers {
      * <p>The Update Customer API allows you to modify an existing customer's
      * information using their unique identifier,
      * enabling updates to their details as needed.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId Unique identifier of the customer to be retrieved.
      * @param customerUpdate 
@@ -353,6 +387,8 @@ public class AsyncCustomers {
      * <p>The Update Customer API allows you to modify an existing customer's
      * information using their unique identifier,
      * enabling updates to their details as needed.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId Unique identifier of the customer to be retrieved.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -373,6 +409,8 @@ public class AsyncCustomers {
      * <p>The Update Customer API allows you to modify an existing customer's
      * information using their unique identifier,
      * enabling updates to their details as needed.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId Unique identifier of the customer to be retrieved.
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -402,6 +440,8 @@ public class AsyncCustomers {
      * 
      * <p>Create a new transaction for a specific customer.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The async call builder
      */
     public CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostRequestBuilder createTransaction() {
@@ -412,6 +452,8 @@ public class AsyncCustomers {
      * Create transaction by customer id
      * 
      * <p>Create a new transaction for a specific customer.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param transactionCreate 
@@ -427,6 +469,8 @@ public class AsyncCustomers {
      * Create transaction by customer id
      * 
      * <p>Create a new transaction for a specific customer.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -445,6 +489,8 @@ public class AsyncCustomers {
      * Create transaction by customer id
      * 
      * <p>Create a new transaction for a specific customer.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param customerId 
      * @param xOrganizationId The unique identifier for the organization making the request

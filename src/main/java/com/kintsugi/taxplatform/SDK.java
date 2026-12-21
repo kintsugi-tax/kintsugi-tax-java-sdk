@@ -16,11 +16,11 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Kintsugi Customer API: Publicly documented Kintsugi Customer API endpoints. The source
- * (openapi/_source/openapi-master.json) is the platform spec filtered to the documented customer
- * surface (openapi/customer-endpoints.json); scripts/build-specs.mjs re-applies that filter here.
+ * Kintsugi Customer and Tenanted APIs: Publicly documented Kintsugi Customer API and Tenanted API
+ * operations. Customer operations follow developer-docs openapi/customer-endpoints.json.
  * 
- * <p>Do not edit by hand.
+ * <p>Tenanted operations follow openapi/tenanted-endpoints.json after excluding partner-only operations.
+ * Do not edit by hand.
  */
 public class SDK {
     private static final Headers _headers = Headers.EMPTY;
@@ -65,6 +65,9 @@ public class SDK {
 
 
     private final Transactions transactions;
+
+
+    private final Tenanted tenanted;
 
 
     public AddressValidation addressValidation() {
@@ -115,6 +118,11 @@ public class SDK {
     public Transactions transactions() {
         return transactions;
     }
+
+
+    public Tenanted tenanted() {
+        return tenanted;
+    }
     private final AsyncSDK asyncSDK;
 
     /**
@@ -143,12 +151,12 @@ public class SDK {
         /**
          * Configures the SDK security to use the provided secret.
          *
-         * @param apiKeyHeader The secret to use for all requests.
+         * @param v1APIKeyHeader The secret to use for all requests.
          * @return The builder instance.
          */
-        public Builder apiKeyHeader(String apiKeyHeader) {
-            this.sdkConfiguration.setSecuritySource(SecuritySource.of(com.kintsugi.taxplatform.models.components.Security.builder()
-              .apiKeyHeader(apiKeyHeader)
+        public Builder v1APIKeyHeader(String v1APIKeyHeader) {
+            this.sdkConfiguration.setSecuritySource(SecuritySource.of(com.kintsugi.taxplatform.models.v1.Security.builder()
+              .v1APIKeyHeader(v1APIKeyHeader)
               .build()));
             return this;
         }
@@ -281,6 +289,7 @@ public class SDK {
         this.registrations = new Registrations(sdkConfiguration);
         this.taxEstimation = new TaxEstimation(sdkConfiguration);
         this.transactions = new Transactions(sdkConfiguration);
+        this.tenanted = new Tenanted(sdkConfiguration);
         this.asyncSDK = new AsyncSDK(this, sdkConfiguration);
     }
 

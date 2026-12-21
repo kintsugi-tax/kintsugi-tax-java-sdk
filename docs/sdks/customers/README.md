@@ -24,9 +24,9 @@ The Get Customers API retrieves
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcCustomersResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.*;
+import com.kintsugi.taxplatform.models.v1.BackendSrcCustomersResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 import java.util.List;
 
@@ -35,7 +35,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcCustomersResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetCustomersV1Request req = GetCustomersV1Request.builder()
@@ -92,10 +92,8 @@ details like name, contact information, and address, along with optional metadat
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcCustomersResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreateCustomerV1CustomersPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 
 public class Application {
@@ -103,7 +101,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcCustomersResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateCustomerV1CustomersPostResponse res = sdk.customers().create()
@@ -119,7 +117,7 @@ public class Application {
                     .country(CountryCodeEnum.US)
                     .name("Jane Smith")
                     .externalId("cust_002")
-                    .status(StatusEnum.ARCHIVED)
+                    .statusEnum(StatusEnum.ARCHIVED)
                     .email("jane.smith@example.com")
                     .source(SourceEnum.SHOPIFY)
                     .addressStatus(AddressStatus.PARTIALLY_VERIFIED)
@@ -166,8 +164,8 @@ an external ID is available.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.GetCustomerByExternalIdV1CustomersExternalExternalIdGetResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -175,7 +173,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetCustomerByExternalIdV1CustomersExternalExternalIdGetResponse res = sdk.customers().getByExternalId()
@@ -221,8 +219,8 @@ The Get Customer By ID API retrieves the details of a single customer
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.GetCustomerByIdV1CustomersCustomerIdGetResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -230,7 +228,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetCustomerByIdV1CustomersCustomerIdGetResponse res = sdk.customers().getById()
@@ -276,10 +274,8 @@ The Update Customer API allows you to modify an existing customer's
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcCustomersResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.UpdateCustomerV1CustomersCustomerIdPutResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 
 public class Application {
@@ -287,7 +283,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcCustomersResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         UpdateCustomerV1CustomersCustomerIdPutResponse res = sdk.customers().update()
@@ -351,9 +347,8 @@ Create a new transaction for a specific customer.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -363,7 +358,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostResponse res = sdk.customers().createTransaction()

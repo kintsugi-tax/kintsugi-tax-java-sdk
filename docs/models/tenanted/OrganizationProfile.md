@@ -1,0 +1,13 @@
+# OrganizationProfile
+
+The published organization details singleton.
+
+
+## Fields
+
+| Field                                                                                               | Type                                                                                                | Required                                                                                            | Description                                                                                         |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `organizationDetailsBusinessDetails`                                                                | [OrganizationDetailsBusinessDetails](../../models/components/OrganizationDetailsBusinessDetails.md) | :heavy_check_mark:                                                                                  | Identity and non-address business information.                                                      |
+| `organizationDetailsAddresses`                                                                      | [OrganizationDetailsAddresses](../../models/components/OrganizationDetailsAddresses.md)             | :heavy_check_mark:                                                                                  | Company, business, and mailing addresses.                                                           |
+| `organizationDetailsContact`                                                                        | [OrganizationDetailsContact](../../models/components/OrganizationDetailsContact.md)                 | :heavy_check_mark:                                                                                  | Primary business contact. SSN and driver's license are not published here.                          |
+| `taxIds`                                                                                            | List\<[OrganizationDetailsTaxId](../../models/components/OrganizationDetailsTaxId.md)>              | :heavy_check_mark:                                                                                  | Tax identification numbers registered for the organization.                                         |

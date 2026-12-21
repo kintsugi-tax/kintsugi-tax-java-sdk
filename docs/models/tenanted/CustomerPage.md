@@ -1,0 +1,14 @@
+# CustomerPage
+
+A page of customers with opaque cursors to the adjacent pages.
+
+
+## Fields
+
+| Field                                                                                       | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `items`                                                                                     | List\<[Customer](../../models/components/Customer.md)>                                      | :heavy_check_mark:                                                                          | The customers on this page.                                                                 |
+| `nextCursor`                                                                                | *JsonNullable\<String>*                                                                     | :heavy_minus_sign:                                                                          | Opaque cursor for the next page, or `null` on the last page. Pass it back as `cursor`.      |
+| `previousCursor`                                                                            | *JsonNullable\<String>*                                                                     | :heavy_minus_sign:                                                                          | Opaque cursor for the previous page, or `null` on the first page. Pass it back as `cursor`. |
+| `hasMore`                                                                                   | *Optional\<Boolean>*                                                                        | :heavy_minus_sign:                                                                          | Whether a page exists after this one.                                                       |
+| `hasPrevious`                                                                               | *Optional\<Boolean>*                                                                        | :heavy_minus_sign:                                                                          | Whether a page exists before this one.                                                      |

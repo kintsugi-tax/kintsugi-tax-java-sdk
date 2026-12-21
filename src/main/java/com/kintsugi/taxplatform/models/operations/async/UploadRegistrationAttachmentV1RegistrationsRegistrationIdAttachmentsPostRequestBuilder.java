@@ -6,8 +6,8 @@ package com.kintsugi.taxplatform.models.operations.async;
 import static com.kintsugi.taxplatform.operations.Operations.AsyncRequestOperation;
 
 import com.kintsugi.taxplatform.SDKConfiguration;
-import com.kintsugi.taxplatform.models.components.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;
 import com.kintsugi.taxplatform.models.operations.UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRequest;
+import com.kintsugi.taxplatform.models.v1.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;
 import com.kintsugi.taxplatform.operations.UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;
 import com.kintsugi.taxplatform.utils.Headers;
 import com.kintsugi.taxplatform.utils.Options;

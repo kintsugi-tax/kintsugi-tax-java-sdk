@@ -17,9 +17,8 @@ Create a new credit note for a specific transaction. Idempotent on ``(organizati
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.POSTCreateCreditNoteByTransactionIdResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -29,7 +28,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         POSTCreateCreditNoteByTransactionIdResponse res = sdk.transactions().creditNotes().create()
@@ -40,7 +39,7 @@ public class Application {
                     .date(OffsetDateTime.parse("2024-10-27T14:30:00Z"))
                     .status(Status.PENDING)
                     .totalAmount(CreditNoteCreateTotalAmount.of(50d))
-                    .currency(CurrencyEnum.USD)
+                    .currencyEnum(CurrencyEnum.USD)
                     .transactionItems(List.of(
                         CreditNoteItemCreateUpdate.builder()
                             .externalId("ITEM-1")

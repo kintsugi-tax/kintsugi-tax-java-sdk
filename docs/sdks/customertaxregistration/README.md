@@ -18,9 +18,9 @@ Creates or updates a customer tax registration record. If a registration already
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.CustomerTaxRegistrationCreateUpdate;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostResponse;
+import com.kintsugi.taxplatform.models.v1.CustomerTaxRegistrationCreateUpdate;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -28,7 +28,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostResponse res = sdk.customerTaxRegistration().upsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPost()

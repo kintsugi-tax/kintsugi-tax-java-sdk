@@ -5,7 +5,7 @@ package com.kintsugi.taxplatform.models.operations;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.kintsugi.taxplatform.models.components.CustomerTaxRegistrationRead;
+import com.kintsugi.taxplatform.models.v1.CustomerTaxRegistrationRead;
 import com.kintsugi.taxplatform.utils.Response;
 import com.kintsugi.taxplatform.utils.Utils;
 import java.io.InputStream;

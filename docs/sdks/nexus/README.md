@@ -23,10 +23,8 @@ Get a list of all nexuses for the organization.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.NexusResponse;
-import com.kintsugi.taxplatform.models.components.PageNexusResponse;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.*;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.lang.Object;
 import java.util.List;
@@ -36,7 +34,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetNexusForOrgV1NexusGetRequest req = GetNexusForOrgV1NexusGetRequest.builder()
@@ -95,10 +93,10 @@ Retrieve a paginated list of
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcNexusResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.GetPhysicalNexusV1NexusPhysicalNexusGetRequest;
 import com.kintsugi.taxplatform.models.operations.GetPhysicalNexusV1NexusPhysicalNexusGetResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcNexusResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -106,7 +104,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcNexusResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetPhysicalNexusV1NexusPhysicalNexusGetRequest req = GetPhysicalNexusV1NexusPhysicalNexusGetRequest.builder()
@@ -157,10 +155,8 @@ The Create Physical Nexus API allows you to create a new physical
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.*;
-import com.kintsugi.taxplatform.models.errors.BackendSrcNexusResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.CreatePhysicalNexusV1NexusPhysicalNexusPostResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -169,19 +165,19 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcNexusResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         CreatePhysicalNexusV1NexusPhysicalNexusPostResponse res = sdk.nexus().createPhysical()
                 .xOrganizationId("org_12345")
                 .physicalNexusCreate(PhysicalNexusCreate.builder()
-                    .countryCode(CountryCodeEnum.US)
+                    .countryCodeEnum(CountryCodeEnum.US)
                     .stateCode("CA")
                     .startDate(LocalDate.parse("2024-01-01"))
-                    .category(PhysicalNexusCategory.PHYSICAL_BUSINESS_LOCATION)
+                    .physicalNexusCategory(PhysicalNexusCategory.PHYSICAL_BUSINESS_LOCATION)
                     .endDate(LocalDate.parse("2025-01-01"))
                     .externalId("ext_ABC123")
-                    .source(PhysicalNexusSource.USER)
+                    .physicalNexusSource(PhysicalNexusSource.USER)
                     .street1("123 Main Street")
                     .street2("Suite 100")
                     .city("San Francisco")
@@ -227,8 +223,8 @@ Get physical nexus categories
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -236,7 +232,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetResponse res = sdk.nexus().getPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet()
@@ -281,9 +277,9 @@ The Delete Physical Nexus API allows you to remove an existing
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.BackendSrcNexusResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.DeletePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdDeleteResponse;
+import com.kintsugi.taxplatform.models.v1.BackendSrcNexusResponsesValidationErrorResponse;
+import com.kintsugi.taxplatform.models.v1.ErrorResponse;
 import java.lang.Exception;
 
 public class Application {
@@ -291,7 +287,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcNexusResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         DeletePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdDeleteResponse res = sdk.nexus().deletePhysical()
@@ -338,11 +334,8 @@ The Update Physical Nexus API allows you to modify the details of
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.components.PhysicalNexusCategory;
-import com.kintsugi.taxplatform.models.components.PhysicalNexusUpdate;
-import com.kintsugi.taxplatform.models.errors.BackendSrcNexusResponsesValidationErrorResponse;
-import com.kintsugi.taxplatform.models.errors.ErrorResponse;
 import com.kintsugi.taxplatform.models.operations.UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse;
+import com.kintsugi.taxplatform.models.v1.*;
 import java.lang.Exception;
 import java.time.LocalDate;
 
@@ -351,7 +344,7 @@ public class Application {
     public static void main(String[] args) throws ErrorResponse, BackendSrcNexusResponsesValidationErrorResponse, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse res = sdk.nexus().updatePhysical()
@@ -359,7 +352,7 @@ public class Application {
                 .xOrganizationId("org_12345")
                 .physicalNexusUpdate(PhysicalNexusUpdate.builder()
                     .startDate(LocalDate.parse("2024-01-01"))
-                    .category(PhysicalNexusCategory.PHYSICAL_BUSINESS_LOCATION)
+                    .physicalNexusCategory(PhysicalNexusCategory.PHYSICAL_BUSINESS_LOCATION)
                     .endDate(LocalDate.parse("2025-01-01"))
                     .street1("123 Main Street")
                     .street2("Suite 100")
@@ -407,8 +400,8 @@ Get details for a specific nexus by its ID.
 package hello.world;
 
 import com.kintsugi.taxplatform.SDK;
-import com.kintsugi.taxplatform.models.errors.HTTPValidationError;
 import com.kintsugi.taxplatform.models.operations.GetNexusDetailsForIdV1NexusNexusIdGetResponse;
+import com.kintsugi.taxplatform.models.v1.HTTPValidationError;
 import java.lang.Exception;
 
 public class Application {
@@ -416,7 +409,7 @@ public class Application {
     public static void main(String[] args) throws HTTPValidationError, Exception {
 
         SDK sdk = SDK.builder()
-                .apiKeyHeader(System.getenv().getOrDefault("API_KEY_HEADER", ""))
+                .v1APIKeyHeader(System.getenv().getOrDefault("V1_API_KEY_HEADER", ""))
             .build();
 
         GetNexusDetailsForIdV1NexusNexusIdGetResponse res = sdk.nexus().getNexusDetailsForIdV1NexusNexusIdGet()

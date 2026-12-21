@@ -1,0 +1,12 @@
+# BackFilingRequestOptions
+
+Eligible registrations + periods for a customer back-filing request.
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `registrations`                                                                                              | List\<[BackFilingRequestRegistrationOption](../../models/components/BackFilingRequestRegistrationOption.md)> | :heavy_minus_sign:                                                                                           | Registrations with open back-filing periods across the scope.                                                |
+| `helpArticleUrl`                                                                                             | *JsonNullable\<String>*                                                                                      | :heavy_minus_sign:                                                                                           | Link to the back-filing help article, if any.                                                                |
+| `helpArticleLabel`                                                                                           | *String*                                                                                                     | :heavy_check_mark:                                                                                           | Label for the help-article link.                                                                             |

@@ -6,7 +6,7 @@ info:
   description: |-
     Publicly documented Kintsugi Customer API and Tenanted API operations. Customer operations follow developer-docs openapi/customer-endpoints.json. Tenanted operations follow openapi/tenanted-endpoints.json after excluding partner-only operations. Do not edit by hand.
   x-spec-source: committed openapi-tenanted-2026-12-12.json
-  x-spec-checked-at: "2026-12-20T00:02:25.455Z"
+  x-spec-checked-at: "2026-12-21T06:18:58.777Z"
 paths:
   /v1/address_validation/search:
     post:

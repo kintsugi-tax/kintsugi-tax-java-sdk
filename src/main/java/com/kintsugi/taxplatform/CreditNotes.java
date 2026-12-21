@@ -5,10 +5,10 @@ package com.kintsugi.taxplatform;
 
 import static com.kintsugi.taxplatform.operations.Operations.RequestOperation;
 
-import com.kintsugi.taxplatform.models.components.CreditNoteCreate;
 import com.kintsugi.taxplatform.models.operations.POSTCreateCreditNoteByTransactionIdRequest;
 import com.kintsugi.taxplatform.models.operations.POSTCreateCreditNoteByTransactionIdRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.POSTCreateCreditNoteByTransactionIdResponse;
+import com.kintsugi.taxplatform.models.v1.CreditNoteCreate;
 import com.kintsugi.taxplatform.operations.POSTCreateCreditNoteByTransactionId;
 import com.kintsugi.taxplatform.utils.Headers;
 import com.kintsugi.taxplatform.utils.Options;
@@ -44,6 +44,8 @@ public class CreditNotes {
      * 
      * <p>Use PUT to update fields.
      * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
+     * 
      * @return The call builder
      */
     public POSTCreateCreditNoteByTransactionIdRequestBuilder create() {
@@ -58,6 +60,8 @@ public class CreditNotes {
      * credit note unchanged. The same external id against a different parent still conflicts.
      * 
      * <p>Use PUT to update fields.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param originalTransactionId 
      * @param creditNoteCreate 
@@ -77,6 +81,8 @@ public class CreditNotes {
      * credit note unchanged. The same external id against a different parent still conflicts.
      * 
      * <p>Use PUT to update fields.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param originalTransactionId 
      * @param xOrganizationId The unique identifier for the organization making the request
@@ -99,6 +105,8 @@ public class CreditNotes {
      * credit note unchanged. The same external id against a different parent still conflicts.
      * 
      * <p>Use PUT to update fields.
+     * 
+     * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param originalTransactionId 
      * @param xOrganizationId The unique identifier for the organization making the request

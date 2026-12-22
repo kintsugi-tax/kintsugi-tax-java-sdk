@@ -13,11 +13,11 @@ import java.lang.String;
 /**
  * OssDestinationCountry
  * 
- * <p>VAT owed to one EU destination country.
+ * <p>VAT owed to one EU destination country, or to one rate line of it on an IOSS return.
  */
 public class OssDestinationCountry {
     /**
-     * ISO 3166-1 alpha-2 country code of the destination country, such as `US`, `CA` or `GB`.
+     * ISO 3166-1 alpha-2 country code of the EU destination country, such as `DE` or `FR`.
      */
     @JsonProperty("countryCode")
     private String countryCode;
@@ -66,7 +66,7 @@ public class OssDestinationCountry {
     }
 
     /**
-     * ISO 3166-1 alpha-2 country code of the destination country, such as `US`, `CA` or `GB`.
+     * ISO 3166-1 alpha-2 country code of the EU destination country, such as `DE` or `FR`.
      */
     @JsonIgnore
     public String countryCode() {
@@ -111,7 +111,7 @@ public class OssDestinationCountry {
 
 
     /**
-     * ISO 3166-1 alpha-2 country code of the destination country, such as `US`, `CA` or `GB`.
+     * ISO 3166-1 alpha-2 country code of the EU destination country, such as `DE` or `FR`.
      */
     public OssDestinationCountry withCountryCode(String countryCode) {
         Utils.checkNotNull(countryCode, "countryCode");
@@ -208,7 +208,7 @@ public class OssDestinationCountry {
 
 
         /**
-         * ISO 3166-1 alpha-2 country code of the destination country, such as `US`, `CA` or `GB`.
+         * ISO 3166-1 alpha-2 country code of the EU destination country, such as `DE` or `FR`.
          */
         public Builder countryCode(String countryCode) {
             Utils.checkNotNull(countryCode, "countryCode");

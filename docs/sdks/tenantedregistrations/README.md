@@ -218,7 +218,7 @@ Register in one jurisdiction or record a registration you already hold. Send an 
 
 `registrationImportType` chooses the kind of registration. REGULAR is the default and is a direct registration identified by `countryCode` and `stateCode`. OSS is an EU One Stop Shop scheme, identified by its member state instead. SST is the single Streamlined Sales Tax registration an organization may hold, covering the member states at once
 
-DIRECT_REQUEST asks Kintsugi to obtain a registration you do not yet hold, rather than recording one you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode` and `taxType`, opens the registration in PROCESSING for its team to complete, and requires a paid plan that includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED. A paid plan that does not include managed registrations is refused with 403 FORBIDDEN. A direct request for a use tax jurisdiction by an organization without Use Tax is refused with 403 PLAN_UPGRADE_REQUIRED
+DIRECT_REQUEST asks Kintsugi to obtain a registration you do not yet hold, rather than recording one you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode`, `taxType` and `locality`, opens the registration in PROCESSING for its team to complete, and requires a paid plan that includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED. A paid plan that does not include managed registrations is refused with 403 FORBIDDEN. A direct request for a use tax jurisdiction by an organization without Use Tax is refused with 403 PLAN_UPGRADE_REQUIRED
 
 Use `POST /registration-preflights` first to see whether an existing registration would cover it
 

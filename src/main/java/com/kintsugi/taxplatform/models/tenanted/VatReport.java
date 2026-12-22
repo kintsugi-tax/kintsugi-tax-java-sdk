@@ -36,7 +36,8 @@ public class VatReport {
     private String organizationId;
 
     /**
-     * ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`.
+     * ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`. `ZZ_EU` for an
+     * EU-wide filing, such as a Poland IOSS return.
      */
     @JsonProperty("countryCode")
     private String countryCode;
@@ -182,7 +183,8 @@ public class VatReport {
     }
 
     /**
-     * ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`.
+     * ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`. `ZZ_EU` for an
+     * EU-wide filing, such as a Poland IOSS return.
      */
     @JsonIgnore
     public String countryCode() {
@@ -294,7 +296,8 @@ public class VatReport {
     }
 
     /**
-     * ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`.
+     * ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`. `ZZ_EU` for an
+     * EU-wide filing, such as a Poland IOSS return.
      */
     public VatReport withCountryCode(String countryCode) {
         Utils.checkNotNull(countryCode, "countryCode");
@@ -519,7 +522,8 @@ public class VatReport {
 
 
         /**
-         * ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`.
+         * ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`. `ZZ_EU` for an
+         * EU-wide filing, such as a Poland IOSS return.
          */
         public Builder countryCode(String countryCode) {
             Utils.checkNotNull(countryCode, "countryCode");

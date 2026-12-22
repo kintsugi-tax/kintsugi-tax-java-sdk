@@ -53,6 +53,26 @@ public class RegistrationRegisterRequest {
     private Optional<? extends PublicTaxTypeEnum> publicTaxTypeEnum;
 
     /**
+     * Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With
+     * managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back
+     * to the statewide registration.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("locality")
+    private JsonNullable<String> locality;
+
+    /**
+     * The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`.
+     * It replaces the one for the same country and state.
+     * 
+     * <p>Blank is ignored. Not saved if the request joins an existing registration. A refused request may
+     * still have saved it.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("taxId")
+    private JsonNullable<String> taxId;
+
+    /**
      * How often returns should be filed. Omit it and Kintsugi records UNKNOWN until the jurisdiction
      * assigns one.
      */
@@ -133,6 +153,8 @@ public class RegistrationRegisterRequest {
             @JsonProperty("countryCode") String countryCode,
             @JsonProperty("stateCode") JsonNullable<String> stateCode,
             @JsonProperty("taxType") Optional<? extends PublicTaxTypeEnum> publicTaxTypeEnum,
+            @JsonProperty("locality") JsonNullable<String> locality,
+            @JsonProperty("taxId") JsonNullable<String> taxId,
             @JsonProperty("filingFrequency") JsonNullable<? extends PublicFilingFrequencyEnum> filingFrequency,
             @JsonProperty("isApproaching") Optional<Boolean> isApproaching,
             @JsonProperty("vda") Optional<Boolean> vda,
@@ -146,6 +168,8 @@ public class RegistrationRegisterRequest {
         Utils.checkNotNull(countryCode, "countryCode");
         Utils.checkNotNull(stateCode, "stateCode");
         Utils.checkNotNull(publicTaxTypeEnum, "publicTaxTypeEnum");
+        Utils.checkNotNull(locality, "locality");
+        Utils.checkNotNull(taxId, "taxId");
         Utils.checkNotNull(filingFrequency, "filingFrequency");
         Utils.checkNotNull(isApproaching, "isApproaching");
         Utils.checkNotNull(vda, "vda");
@@ -160,6 +184,8 @@ public class RegistrationRegisterRequest {
         this.countryCode = countryCode;
         this.stateCode = stateCode;
         this.publicTaxTypeEnum = publicTaxTypeEnum;
+        this.locality = locality;
+        this.taxId = taxId;
         this.filingFrequency = filingFrequency;
         this.isApproaching = isApproaching;
         this.vda = vda;
@@ -175,10 +201,10 @@ public class RegistrationRegisterRequest {
     public RegistrationRegisterRequest(
             String countryCode) {
         this(countryCode, JsonNullable.undefined(), Optional.empty(),
-            JsonNullable.undefined(), Optional.empty(), Optional.empty(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
-            Optional.empty(), JsonNullable.undefined(), Optional.empty(),
-            JsonNullable.undefined());
+            Optional.empty(), Optional.empty(), JsonNullable.undefined(),
+            JsonNullable.undefined(), JsonNullable.undefined(), Optional.empty(),
+            JsonNullable.undefined(), Optional.empty(), JsonNullable.undefined());
     }
 
     /**
@@ -213,6 +239,28 @@ public class RegistrationRegisterRequest {
     @JsonIgnore
     public Optional<PublicTaxTypeEnum> publicTaxTypeEnum() {
         return (Optional<PublicTaxTypeEnum>) publicTaxTypeEnum;
+    }
+
+    /**
+     * Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With
+     * managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back
+     * to the statewide registration.
+     */
+    @JsonIgnore
+    public JsonNullable<String> locality() {
+        return locality;
+    }
+
+    /**
+     * The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`.
+     * It replaces the one for the same country and state.
+     * 
+     * <p>Blank is ignored. Not saved if the request joins an existing registration. A refused request may
+     * still have saved it.
+     */
+    @JsonIgnore
+    public JsonNullable<String> taxId() {
+        return taxId;
     }
 
     /**
@@ -352,6 +400,54 @@ public class RegistrationRegisterRequest {
     public RegistrationRegisterRequest withPublicTaxTypeEnum(Optional<? extends PublicTaxTypeEnum> publicTaxTypeEnum) {
         Utils.checkNotNull(publicTaxTypeEnum, "publicTaxTypeEnum");
         this.publicTaxTypeEnum = publicTaxTypeEnum;
+        return this;
+    }
+
+    /**
+     * Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With
+     * managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back
+     * to the statewide registration.
+     */
+    public RegistrationRegisterRequest withLocality(String locality) {
+        Utils.checkNotNull(locality, "locality");
+        this.locality = JsonNullable.of(locality);
+        return this;
+    }
+
+    /**
+     * Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With
+     * managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back
+     * to the statewide registration.
+     */
+    public RegistrationRegisterRequest withLocality(JsonNullable<String> locality) {
+        Utils.checkNotNull(locality, "locality");
+        this.locality = locality;
+        return this;
+    }
+
+    /**
+     * The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`.
+     * It replaces the one for the same country and state.
+     * 
+     * <p>Blank is ignored. Not saved if the request joins an existing registration. A refused request may
+     * still have saved it.
+     */
+    public RegistrationRegisterRequest withTaxId(String taxId) {
+        Utils.checkNotNull(taxId, "taxId");
+        this.taxId = JsonNullable.of(taxId);
+        return this;
+    }
+
+    /**
+     * The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`.
+     * It replaces the one for the same country and state.
+     * 
+     * <p>Blank is ignored. Not saved if the request joins an existing registration. A refused request may
+     * still have saved it.
+     */
+    public RegistrationRegisterRequest withTaxId(JsonNullable<String> taxId) {
+        Utils.checkNotNull(taxId, "taxId");
+        this.taxId = taxId;
         return this;
     }
 
@@ -565,6 +661,8 @@ public class RegistrationRegisterRequest {
             Utils.enhancedDeepEquals(this.countryCode, other.countryCode) &&
             Utils.enhancedDeepEquals(this.stateCode, other.stateCode) &&
             Utils.enhancedDeepEquals(this.publicTaxTypeEnum, other.publicTaxTypeEnum) &&
+            Utils.enhancedDeepEquals(this.locality, other.locality) &&
+            Utils.enhancedDeepEquals(this.taxId, other.taxId) &&
             Utils.enhancedDeepEquals(this.filingFrequency, other.filingFrequency) &&
             Utils.enhancedDeepEquals(this.isApproaching, other.isApproaching) &&
             Utils.enhancedDeepEquals(this.vda, other.vda) &&
@@ -581,10 +679,11 @@ public class RegistrationRegisterRequest {
     public int hashCode() {
         return Utils.enhancedHash(
             registrationImportType, countryCode, stateCode,
-            publicTaxTypeEnum, filingFrequency, isApproaching,
-            vda, registrationDate, registrationEmail,
-            iorNumber, autoRegistered, comment,
-            isPreCollecting, requestId);
+            publicTaxTypeEnum, locality, taxId,
+            filingFrequency, isApproaching, vda,
+            registrationDate, registrationEmail, iorNumber,
+            autoRegistered, comment, isPreCollecting,
+            requestId);
     }
     
     @Override
@@ -594,6 +693,8 @@ public class RegistrationRegisterRequest {
                 "countryCode", countryCode,
                 "stateCode", stateCode,
                 "publicTaxTypeEnum", publicTaxTypeEnum,
+                "locality", locality,
+                "taxId", taxId,
                 "filingFrequency", filingFrequency,
                 "isApproaching", isApproaching,
                 "vda", vda,
@@ -614,6 +715,10 @@ public class RegistrationRegisterRequest {
         private JsonNullable<String> stateCode = JsonNullable.undefined();
 
         private Optional<? extends PublicTaxTypeEnum> publicTaxTypeEnum = Optional.empty();
+
+        private JsonNullable<String> locality = JsonNullable.undefined();
+
+        private JsonNullable<String> taxId = JsonNullable.undefined();
 
         private JsonNullable<? extends PublicFilingFrequencyEnum> filingFrequency = JsonNullable.undefined();
 
@@ -686,6 +791,56 @@ public class RegistrationRegisterRequest {
         public Builder publicTaxTypeEnum(Optional<? extends PublicTaxTypeEnum> publicTaxTypeEnum) {
             Utils.checkNotNull(publicTaxTypeEnum, "publicTaxTypeEnum");
             this.publicTaxTypeEnum = publicTaxTypeEnum;
+            return this;
+        }
+
+
+        /**
+         * Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With
+         * managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back
+         * to the statewide registration.
+         */
+        public Builder locality(String locality) {
+            Utils.checkNotNull(locality, "locality");
+            this.locality = JsonNullable.of(locality);
+            return this;
+        }
+
+        /**
+         * Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With
+         * managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back
+         * to the statewide registration.
+         */
+        public Builder locality(JsonNullable<String> locality) {
+            Utils.checkNotNull(locality, "locality");
+            this.locality = locality;
+            return this;
+        }
+
+
+        /**
+         * The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`.
+         * It replaces the one for the same country and state.
+         * 
+         * <p>Blank is ignored. Not saved if the request joins an existing registration. A refused request may
+         * still have saved it.
+         */
+        public Builder taxId(String taxId) {
+            Utils.checkNotNull(taxId, "taxId");
+            this.taxId = JsonNullable.of(taxId);
+            return this;
+        }
+
+        /**
+         * The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`.
+         * It replaces the one for the same country and state.
+         * 
+         * <p>Blank is ignored. Not saved if the request joins an existing registration. A refused request may
+         * still have saved it.
+         */
+        public Builder taxId(JsonNullable<String> taxId) {
+            Utils.checkNotNull(taxId, "taxId");
+            this.taxId = taxId;
             return this;
         }
 
@@ -907,10 +1062,10 @@ public class RegistrationRegisterRequest {
 
             return new RegistrationRegisterRequest(
                 countryCode, stateCode, publicTaxTypeEnum,
-                filingFrequency, isApproaching, vda,
-                registrationDate, registrationEmail, iorNumber,
-                autoRegistered, comment, isPreCollecting,
-                requestId);
+                locality, taxId, filingFrequency,
+                isApproaching, vda, registrationDate,
+                registrationEmail, iorNumber, autoRegistered,
+                comment, isPreCollecting, requestId);
         }
 
 

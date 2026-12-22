@@ -5,11 +5,15 @@ package com.kintsugi.taxplatform.models.tenanted;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.kintsugi.taxplatform.utils.Utils;
 import java.lang.Boolean;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
+import java.util.Optional;
 
 /**
  * CustomerTaxRegistration
@@ -49,23 +53,46 @@ public class CustomerTaxRegistration {
     @JsonProperty("isValid")
     private boolean isValid;
 
+    /**
+     * Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could
+     * not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started.
+     * 
+     * <p>It does not change tax.
+     */
+    @JsonInclude(Include.ALWAYS)
+    @JsonProperty("validationStatus")
+    private Optional<? extends PublicTaxIdValidationStatusEnum> validationStatus;
+
     @JsonCreator
     public CustomerTaxRegistration(
             @JsonProperty("id") String id,
             @JsonProperty("countryCode") String countryCode,
             @JsonProperty("taxType") PublicCustomerTaxTypeEnum publicCustomerTaxTypeEnum,
             @JsonProperty("taxId") String taxId,
-            @JsonProperty("isValid") boolean isValid) {
+            @JsonProperty("isValid") boolean isValid,
+            @JsonProperty("validationStatus") Optional<? extends PublicTaxIdValidationStatusEnum> validationStatus) {
         Utils.checkNotNull(id, "id");
         Utils.checkNotNull(countryCode, "countryCode");
         Utils.checkNotNull(publicCustomerTaxTypeEnum, "publicCustomerTaxTypeEnum");
         Utils.checkNotNull(taxId, "taxId");
         Utils.checkNotNull(isValid, "isValid");
+        Utils.checkNotNull(validationStatus, "validationStatus");
         this.id = id;
         this.countryCode = countryCode;
         this.publicCustomerTaxTypeEnum = publicCustomerTaxTypeEnum;
         this.taxId = taxId;
         this.isValid = isValid;
+        this.validationStatus = validationStatus;
+    }
+    
+    public CustomerTaxRegistration(
+            String id,
+            String countryCode,
+            PublicCustomerTaxTypeEnum publicCustomerTaxTypeEnum,
+            String taxId,
+            boolean isValid) {
+        this(id, countryCode, publicCustomerTaxTypeEnum,
+            taxId, isValid, Optional.empty());
     }
 
     /**
@@ -108,6 +135,18 @@ public class CustomerTaxRegistration {
     @JsonIgnore
     public boolean isValid() {
         return isValid;
+    }
+
+    /**
+     * Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could
+     * not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started.
+     * 
+     * <p>It does not change tax.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<PublicTaxIdValidationStatusEnum> validationStatus() {
+        return (Optional<PublicTaxIdValidationStatusEnum>) validationStatus;
     }
 
     public static Builder builder() {
@@ -162,6 +201,31 @@ public class CustomerTaxRegistration {
         return this;
     }
 
+    /**
+     * Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could
+     * not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started.
+     * 
+     * <p>It does not change tax.
+     */
+    public CustomerTaxRegistration withValidationStatus(PublicTaxIdValidationStatusEnum validationStatus) {
+        Utils.checkNotNull(validationStatus, "validationStatus");
+        this.validationStatus = Optional.ofNullable(validationStatus);
+        return this;
+    }
+
+
+    /**
+     * Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could
+     * not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started.
+     * 
+     * <p>It does not change tax.
+     */
+    public CustomerTaxRegistration withValidationStatus(Optional<? extends PublicTaxIdValidationStatusEnum> validationStatus) {
+        Utils.checkNotNull(validationStatus, "validationStatus");
+        this.validationStatus = validationStatus;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -176,14 +240,15 @@ public class CustomerTaxRegistration {
             Utils.enhancedDeepEquals(this.countryCode, other.countryCode) &&
             Utils.enhancedDeepEquals(this.publicCustomerTaxTypeEnum, other.publicCustomerTaxTypeEnum) &&
             Utils.enhancedDeepEquals(this.taxId, other.taxId) &&
-            Utils.enhancedDeepEquals(this.isValid, other.isValid);
+            Utils.enhancedDeepEquals(this.isValid, other.isValid) &&
+            Utils.enhancedDeepEquals(this.validationStatus, other.validationStatus);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             id, countryCode, publicCustomerTaxTypeEnum,
-            taxId, isValid);
+            taxId, isValid, validationStatus);
     }
     
     @Override
@@ -193,7 +258,8 @@ public class CustomerTaxRegistration {
                 "countryCode", countryCode,
                 "publicCustomerTaxTypeEnum", publicCustomerTaxTypeEnum,
                 "taxId", taxId,
-                "isValid", isValid);
+                "isValid", isValid,
+                "validationStatus", validationStatus);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -208,6 +274,8 @@ public class CustomerTaxRegistration {
         private String taxId;
 
         private Boolean isValid;
+
+        private Optional<? extends PublicTaxIdValidationStatusEnum> validationStatus = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -265,11 +333,36 @@ public class CustomerTaxRegistration {
             return this;
         }
 
+
+        /**
+         * Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could
+         * not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started.
+         * 
+         * <p>It does not change tax.
+         */
+        public Builder validationStatus(PublicTaxIdValidationStatusEnum validationStatus) {
+            Utils.checkNotNull(validationStatus, "validationStatus");
+            this.validationStatus = Optional.ofNullable(validationStatus);
+            return this;
+        }
+
+        /**
+         * Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could
+         * not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started.
+         * 
+         * <p>It does not change tax.
+         */
+        public Builder validationStatus(Optional<? extends PublicTaxIdValidationStatusEnum> validationStatus) {
+            Utils.checkNotNull(validationStatus, "validationStatus");
+            this.validationStatus = validationStatus;
+            return this;
+        }
+
         public CustomerTaxRegistration build() {
 
             return new CustomerTaxRegistration(
                 id, countryCode, publicCustomerTaxTypeEnum,
-                taxId, isValid);
+                taxId, isValid, validationStatus);
         }
 
     }

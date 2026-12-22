@@ -291,9 +291,9 @@ public class AsyncTenantedRegistrations {
      * states at once
      * 
      * <p>DIRECT_REQUEST asks Kintsugi to obtain a registration you do not yet hold, rather than recording one
-     * you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode` and `taxType`,
-     * opens the registration in PROCESSING for its team to complete, and requires a paid plan that
-     * includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED.
+     * you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode`, `taxType` and
+     * `locality`, opens the registration in PROCESSING for its team to complete, and requires a paid plan
+     * that includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED.
      * 
      * <p>A paid plan that does not include managed registrations is refused with 403 FORBIDDEN. A direct
      * request for a use tax jurisdiction by an organization without Use Tax is refused with 403
@@ -325,9 +325,9 @@ public class AsyncTenantedRegistrations {
      * states at once
      * 
      * <p>DIRECT_REQUEST asks Kintsugi to obtain a registration you do not yet hold, rather than recording one
-     * you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode` and `taxType`,
-     * opens the registration in PROCESSING for its team to complete, and requires a paid plan that
-     * includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED.
+     * you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode`, `taxType` and
+     * `locality`, opens the registration in PROCESSING for its team to complete, and requires a paid plan
+     * that includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED.
      * 
      * <p>A paid plan that does not include managed registrations is refused with 403 FORBIDDEN. A direct
      * request for a use tax jurisdiction by an organization without Use Tax is refused with 403
@@ -361,9 +361,9 @@ public class AsyncTenantedRegistrations {
      * states at once
      * 
      * <p>DIRECT_REQUEST asks Kintsugi to obtain a registration you do not yet hold, rather than recording one
-     * you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode` and `taxType`,
-     * opens the registration in PROCESSING for its team to complete, and requires a paid plan that
-     * includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED.
+     * you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode`, `taxType` and
+     * `locality`, opens the registration in PROCESSING for its team to complete, and requires a paid plan
+     * that includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED.
      * 
      * <p>A paid plan that does not include managed registrations is refused with 403 FORBIDDEN. A direct
      * request for a use tax jurisdiction by an organization without Use Tax is refused with 403

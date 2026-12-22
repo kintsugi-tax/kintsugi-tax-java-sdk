@@ -32,7 +32,7 @@ generation:
     generateNewTests: true
     skipResponseBodyAssertions: false
 java:
-  version: 0.18.0
+  version: 0.18.1
   additionalDependencies: []
   additionalPlugins: []
   artifactID: kintsugi-tax-java-sdk

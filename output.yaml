@@ -2,11 +2,11 @@ openapi: 3.1.0
 info:
   title: Kintsugi Customer and Tenanted APIs
   version: "1.0.0"
-  x-spec-synced-at: "2026-12-20T00:02:25.455Z"
+  x-spec-synced-at: "2026-12-22T00:02:30.134Z"
   description: |-
     Publicly documented Kintsugi Customer API and Tenanted API operations. Customer operations follow developer-docs openapi/customer-endpoints.json. Tenanted operations follow openapi/tenanted-endpoints.json after excluding partner-only operations. Do not edit by hand.
   x-spec-source: committed openapi-tenanted-2026-12-12.json
-  x-spec-checked-at: "2026-12-21T06:18:58.777Z"
+  x-spec-checked-at: "2026-12-22T00:02:30.134Z"
 paths:
   /v1/address_validation/search:
     post:
@@ -9102,6 +9102,7 @@ paths:
                     taxType: gst
                     taxId: 123456789RT0001
                     isValid: false
+                    validationStatus: valid
         "201":
           description: Successful Response
           content:
@@ -9136,6 +9137,7 @@ paths:
                     taxType: gst
                     taxId: 123456789RT0001
                     isValid: false
+                    validationStatus: valid
         "400":
           description: The request was invalid.
           content:
@@ -9284,6 +9286,18 @@ paths:
               - type: "null"
             title: Connectionid
             description: Comma-separated connection ids; matches any of them. This filters rows by connection. To restrict which organization is read, send the `Connection-Id` header instead.
+        - name: taxIdValidationStatus
+          in: query
+          description: Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`, `unable_to_check`). Returns customers with a tax registration in any of them.
+          required: false
+          schema:
+            anyOf:
+              - type: string
+              - type: "null"
+            examples:
+              - invalid,unable_to_check
+            title: Taxidvalidationstatus
+            description: Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`, `unable_to_check`). Returns customers with a tax registration in any of them.
         - name: limit
           in: query
           description: Maximum number of items to return.
@@ -9396,6 +9410,7 @@ paths:
                         taxType: gst
                         taxId: 12-3456789
                         isValid: false
+                        validationStatus: valid
                 nextCursor: eyJpZCI6InRyYW5fMm1OcFFyN0xzOGYzayJ9
                 previousCursor: eyJpZCI6InRyYW5fMm1OcFFyN0xzOGYzayJ9
                 hasMore: false
@@ -9578,6 +9593,7 @@ paths:
                     taxType: gst
                     taxId: 12-3456789
                     isValid: false
+                    validationStatus: valid
         "400":
           description: The request was invalid.
           content:
@@ -9775,6 +9791,7 @@ paths:
                     taxType: gst
                     taxId: 123456789RT0001
                     isValid: false
+                    validationStatus: valid
         "400":
           description: The request was invalid.
           content:
@@ -10080,6 +10097,7 @@ paths:
                 taxType: gst_hst
                 taxId: 123456789RT0001
                 isValid: false
+                validationStatus: valid
         "400":
           description: The request was invalid.
           content:
@@ -12588,6 +12606,8 @@ paths:
                                 sourceTransactionCount: 1
                                 tooltip: tooltip
                                 calculated: true
+                                lineNumber: "123456789"
+                                column: NET
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12596,7 +12616,7 @@ paths:
                           totalSalesExVat: "10.00"
                           totalPurchasesExVat: "10.00"
                         ossDestinations:
-                          - countryCode: US
+                          - countryCode: DE
                             countryName: Acme Corp
                             taxableAmount: "10.00"
                             vatRate: "0.082500000"
@@ -12623,6 +12643,8 @@ paths:
                                 sourceTransactionCount: 1
                                 tooltip: tooltip
                                 calculated: true
+                                lineNumber: "123456789"
+                                column: NET
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12631,7 +12653,7 @@ paths:
                           totalSalesExVat: "10.00"
                           totalPurchasesExVat: "10.00"
                         ossDestinations:
-                          - countryCode: US
+                          - countryCode: DE
                             countryName: Acme Corp
                             taxableAmount: "10.00"
                             vatRate: "0.082500000"
@@ -12906,6 +12928,8 @@ paths:
                                 sourceTransactionCount: 1
                                 tooltip: tooltip
                                 calculated: true
+                                lineNumber: "123456789"
+                                column: NET
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12914,7 +12938,7 @@ paths:
                           totalSalesExVat: "10.00"
                           totalPurchasesExVat: "10.00"
                         ossDestinations:
-                          - countryCode: US
+                          - countryCode: DE
                             countryName: Acme Corp
                             taxableAmount: "10.00"
                             vatRate: "0.082500000"
@@ -12941,6 +12965,8 @@ paths:
                                 sourceTransactionCount: 1
                                 tooltip: tooltip
                                 calculated: true
+                                lineNumber: "123456789"
+                                column: NET
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12949,7 +12975,7 @@ paths:
                           totalSalesExVat: "10.00"
                           totalPurchasesExVat: "10.00"
                         ossDestinations:
-                          - countryCode: US
+                          - countryCode: DE
                             countryName: Acme Corp
                             taxableAmount: "10.00"
                             vatRate: "0.082500000"
@@ -13687,6 +13713,8 @@ paths:
                             sourceTransactionCount: 1
                             tooltip: tooltip
                             calculated: true
+                            lineNumber: "123456789"
+                            column: NET
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -13695,7 +13723,7 @@ paths:
                       totalSalesExVat: "10.00"
                       totalPurchasesExVat: "10.00"
                     ossDestinations:
-                      - countryCode: US
+                      - countryCode: DE
                         countryName: Acme Corp
                         taxableAmount: "10.00"
                         vatRate: "0.082500000"
@@ -13722,6 +13750,8 @@ paths:
                             sourceTransactionCount: 1
                             tooltip: tooltip
                             calculated: true
+                            lineNumber: "123456789"
+                            column: NET
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -13730,7 +13760,7 @@ paths:
                       totalSalesExVat: "10.00"
                       totalPurchasesExVat: "10.00"
                     ossDestinations:
-                      - countryCode: US
+                      - countryCode: DE
                         countryName: Acme Corp
                         taxableAmount: "10.00"
                         vatRate: "0.082500000"
@@ -14012,6 +14042,8 @@ paths:
                             sourceTransactionCount: 1
                             tooltip: tooltip
                             calculated: true
+                            lineNumber: "123456789"
+                            column: NET
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -14020,7 +14052,7 @@ paths:
                       totalSalesExVat: "10.00"
                       totalPurchasesExVat: "10.00"
                     ossDestinations:
-                      - countryCode: US
+                      - countryCode: DE
                         countryName: Acme Corp
                         taxableAmount: "10.00"
                         vatRate: "0.082500000"
@@ -14047,6 +14079,8 @@ paths:
                             sourceTransactionCount: 1
                             tooltip: tooltip
                             calculated: true
+                            lineNumber: "123456789"
+                            column: NET
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -14055,7 +14089,7 @@ paths:
                       totalSalesExVat: "10.00"
                       totalPurchasesExVat: "10.00"
                     ossDestinations:
-                      - countryCode: US
+                      - countryCode: DE
                         countryName: Acme Corp
                         taxableAmount: "10.00"
                         vatRate: "0.082500000"
@@ -19297,7 +19331,7 @@ paths:
 
         `registrationImportType` chooses the kind of registration. REGULAR is the default and is a direct registration identified by `countryCode` and `stateCode`. OSS is an EU One Stop Shop scheme, identified by its member state instead. SST is the single Streamlined Sales Tax registration an organization may hold, covering the member states at once
 
-        DIRECT_REQUEST asks Kintsugi to obtain a registration you do not yet hold, rather than recording one you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode` and `taxType`, opens the registration in PROCESSING for its team to complete, and requires a paid plan that includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED. A paid plan that does not include managed registrations is refused with 403 FORBIDDEN. A direct request for a use tax jurisdiction by an organization without Use Tax is refused with 403 PLAN_UPGRADE_REQUIRED
+        DIRECT_REQUEST asks Kintsugi to obtain a registration you do not yet hold, rather than recording one you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode`, `taxType` and `locality`, opens the registration in PROCESSING for its team to complete, and requires a paid plan that includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED. A paid plan that does not include managed registrations is refused with 403 FORBIDDEN. A direct request for a use tax jurisdiction by an organization without Use Tax is refused with 403 PLAN_UPGRADE_REQUIRED
 
         Use `POST /registration-preflights` first to see whether an existing registration would cover it
 
@@ -46544,6 +46578,13 @@ components:
           type: boolean
           title: Isvalid
           description: Whether the tax id passed validation for its country and type. Derived by Kintsugi; not accepted on write.
+        validationStatus:
+          anyOf:
+            - $ref: '#/components/schemas/tenanted_PublicTaxIdValidationStatusEnum'
+            - type: "null"
+          examples:
+            - valid
+          description: Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started. It does not change tax.
       title: CustomerTaxRegistration
       required:
         - id
@@ -46551,6 +46592,7 @@ components:
         - taxType
         - taxId
         - isValid
+        - validationStatus
       description: A customer's tax registration.
       x-speakeasy-name-override: CustomerTaxRegistration
       x-speakeasy-model-namespace: tenanted
@@ -47816,7 +47858,7 @@ components:
           anyOf:
             - $ref: '#/components/schemas/tenanted_FilingPreparedReturnStatus'
             - type: "null"
-          description: '`READY`: `preparedReturn` is set. `PREPARING`: it is being built; read the filing again shortly. `UNAVAILABLE`: there is none to show. Null on the list read for EU and UK filings; read those by id. Absent unless the request passes `expand=preparedReturn`.'
+          description: '`READY`: `preparedReturn` is set. `PREPARING`: it is being built or waits to be built; read the filing again later. `UNAVAILABLE`: there is none to show. Null on the list read for EU and UK filings; read those by id. Absent unless the request passes `expand=preparedReturn`.'
       title: Filing
       required:
         - id
@@ -49943,6 +49985,22 @@ components:
           $ref: '#/components/schemas/tenanted_PublicTaxTypeEnum'
           description: Which taxes to register for. Selects which nexus in the jurisdiction is registered.
           default: SALES_TAX
+        locality:
+          anyOf:
+            - type: string
+              minLength: 1
+            - type: "null"
+          examples:
+            - DELTA
+          title: Locality
+          description: Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back to the statewide registration.
+        taxId:
+          anyOf:
+            - type: string
+              maxLength: 100
+            - type: "null"
+          title: Taxid
+          description: The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. Blank is ignored. Not saved if the request joins an existing registration. A refused request may still have saved it.
         filingFrequency:
           anyOf:
             - $ref: '#/components/schemas/tenanted_PublicFilingFrequencyEnum'
@@ -52459,6 +52517,18 @@ components:
         - unknown
       description: Type of tax registration. UNKNOWN means the tax id could not be classified.
       x-speakeasy-name-override: PublicCustomerTaxTypeEnum
+      x-speakeasy-model-namespace: tenanted
+    tenanted_PublicTaxIdValidationStatusEnum:
+      type: string
+      title: PublicTaxIdValidationStatusEnum
+      enum:
+        - processing
+        - valid
+        - invalid
+        - unverified
+        - unable_to_check
+      description: Where a tax registration is in its check with the tax authority.
+      x-speakeasy-name-override: PublicTaxIdValidationStatusEnum
       x-speakeasy-model-namespace: tenanted
     tenanted_ExemptionRequestJurisdiction:
       type: object
@@ -56139,7 +56209,7 @@ components:
           examples:
             - US
           title: Countrycode
-          description: ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`.
+          description: ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`. `ZZ_EU` for an EU-wide filing, such as a Poland IOSS return.
         returnForm:
           type: string
           title: Returnform
@@ -56919,9 +56989,9 @@ components:
         countryCode:
           type: string
           examples:
-            - US
+            - DE
           title: Countrycode
-          description: ISO 3166-1 alpha-2 country code of the destination country, such as `US`, `CA` or `GB`.
+          description: ISO 3166-1 alpha-2 country code of the EU destination country, such as `DE` or `FR`.
         countryName:
           type: string
           title: Countryname
@@ -56951,7 +57021,7 @@ components:
         - taxableAmount
         - vatRate
         - vatAmount
-      description: VAT owed to one EU destination country.
+      description: VAT owed to one EU destination country, or to one rate line of it on an IOSS return.
       x-speakeasy-name-override: OssDestinationCountry
       x-speakeasy-model-namespace: tenanted
     tenanted_OrganizationFilingLiability:
@@ -57029,6 +57099,17 @@ components:
           title: Calculated
           description: False when Kintsugi does not calculate this box. The box then shows 0.00; enter its value in the tax authority's portal.
           default: true
+        lineNumber:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Linenumber
+          description: Line of the return form this box sits on, so the amounts of one line can be shown together. Set only for the German return. Null for every other return.
+        column:
+          anyOf:
+            - $ref: '#/components/schemas/tenanted_VatReturnBoxColumn'
+            - type: "null"
+          description: 'Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column. That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line the filer fills in. Set only for the German return, null for every other one.'
       title: VatReturnBox
       required:
         - boxCode
@@ -57038,6 +57119,15 @@ components:
         - sourceTransactionCount
       description: One box on the VAT return form.
       x-speakeasy-name-override: VatReturnBox
+      x-speakeasy-model-namespace: tenanted
+    tenanted_VatReturnBoxColumn:
+      type: string
+      title: VatReturnBoxColumn
+      enum:
+        - NET
+        - VAT
+      description: The column of a return line a box fills. New values may be added.
+      x-speakeasy-name-override: VatReturnBoxColumn
       x-speakeasy-model-namespace: tenanted
   securitySchemes:
     v1_APIKeyHeader:

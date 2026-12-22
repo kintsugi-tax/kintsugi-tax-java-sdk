@@ -15,6 +15,7 @@ import java.lang.Boolean;
 import java.lang.Long;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -73,6 +74,23 @@ public class VatReturnBox {
     @JsonProperty("calculated")
     private Optional<Boolean> calculated;
 
+    /**
+     * Line of the return form this box sits on, so the amounts of one line can be shown together. Set only
+     * for the German return. Null for every other return.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("lineNumber")
+    private JsonNullable<String> lineNumber;
+
+    /**
+     * Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column.
+     * That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line
+     * the filer fills in. Set only for the German return, null for every other one.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("column")
+    private JsonNullable<? extends VatReturnBoxColumn> column;
+
     @JsonCreator
     public VatReturnBox(
             @JsonProperty("boxCode") String boxCode,
@@ -81,7 +99,9 @@ public class VatReturnBox {
             @JsonProperty("category") String category,
             @JsonProperty("sourceTransactionCount") long sourceTransactionCount,
             @JsonProperty("tooltip") JsonNullable<String> tooltip,
-            @JsonProperty("calculated") Optional<Boolean> calculated) {
+            @JsonProperty("calculated") Optional<Boolean> calculated,
+            @JsonProperty("lineNumber") JsonNullable<String> lineNumber,
+            @JsonProperty("column") JsonNullable<? extends VatReturnBoxColumn> column) {
         Utils.checkNotNull(boxCode, "boxCode");
         Utils.checkNotNull(boxLabel, "boxLabel");
         Utils.checkNotNull(amount, "amount");
@@ -89,6 +109,8 @@ public class VatReturnBox {
         Utils.checkNotNull(sourceTransactionCount, "sourceTransactionCount");
         Utils.checkNotNull(tooltip, "tooltip");
         Utils.checkNotNull(calculated, "calculated");
+        Utils.checkNotNull(lineNumber, "lineNumber");
+        Utils.checkNotNull(column, "column");
         this.boxCode = boxCode;
         this.boxLabel = boxLabel;
         this.amount = amount;
@@ -96,6 +118,8 @@ public class VatReturnBox {
         this.sourceTransactionCount = sourceTransactionCount;
         this.tooltip = tooltip;
         this.calculated = calculated;
+        this.lineNumber = lineNumber;
+        this.column = column;
     }
     
     public VatReturnBox(
@@ -106,7 +130,7 @@ public class VatReturnBox {
             long sourceTransactionCount) {
         this(boxCode, boxLabel, amount,
             category, sourceTransactionCount, JsonNullable.undefined(),
-            Optional.empty());
+            Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined());
     }
 
     /**
@@ -168,6 +192,26 @@ public class VatReturnBox {
     @JsonIgnore
     public Optional<Boolean> calculated() {
         return calculated;
+    }
+
+    /**
+     * Line of the return form this box sits on, so the amounts of one line can be shown together. Set only
+     * for the German return. Null for every other return.
+     */
+    @JsonIgnore
+    public JsonNullable<String> lineNumber() {
+        return lineNumber;
+    }
+
+    /**
+     * Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column.
+     * That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line
+     * the filer fills in. Set only for the German return, null for every other one.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public JsonNullable<VatReturnBoxColumn> column() {
+        return (JsonNullable<VatReturnBoxColumn>) column;
     }
 
     public static Builder builder() {
@@ -264,6 +308,48 @@ public class VatReturnBox {
         return this;
     }
 
+    /**
+     * Line of the return form this box sits on, so the amounts of one line can be shown together. Set only
+     * for the German return. Null for every other return.
+     */
+    public VatReturnBox withLineNumber(String lineNumber) {
+        Utils.checkNotNull(lineNumber, "lineNumber");
+        this.lineNumber = JsonNullable.of(lineNumber);
+        return this;
+    }
+
+    /**
+     * Line of the return form this box sits on, so the amounts of one line can be shown together. Set only
+     * for the German return. Null for every other return.
+     */
+    public VatReturnBox withLineNumber(JsonNullable<String> lineNumber) {
+        Utils.checkNotNull(lineNumber, "lineNumber");
+        this.lineNumber = lineNumber;
+        return this;
+    }
+
+    /**
+     * Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column.
+     * That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line
+     * the filer fills in. Set only for the German return, null for every other one.
+     */
+    public VatReturnBox withColumn(VatReturnBoxColumn column) {
+        Utils.checkNotNull(column, "column");
+        this.column = JsonNullable.of(column);
+        return this;
+    }
+
+    /**
+     * Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column.
+     * That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line
+     * the filer fills in. Set only for the German return, null for every other one.
+     */
+    public VatReturnBox withColumn(JsonNullable<? extends VatReturnBoxColumn> column) {
+        Utils.checkNotNull(column, "column");
+        this.column = column;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -280,7 +366,9 @@ public class VatReturnBox {
             Utils.enhancedDeepEquals(this.category, other.category) &&
             Utils.enhancedDeepEquals(this.sourceTransactionCount, other.sourceTransactionCount) &&
             Utils.enhancedDeepEquals(this.tooltip, other.tooltip) &&
-            Utils.enhancedDeepEquals(this.calculated, other.calculated);
+            Utils.enhancedDeepEquals(this.calculated, other.calculated) &&
+            Utils.enhancedDeepEquals(this.lineNumber, other.lineNumber) &&
+            Utils.enhancedDeepEquals(this.column, other.column);
     }
     
     @Override
@@ -288,7 +376,7 @@ public class VatReturnBox {
         return Utils.enhancedHash(
             boxCode, boxLabel, amount,
             category, sourceTransactionCount, tooltip,
-            calculated);
+            calculated, lineNumber, column);
     }
     
     @Override
@@ -300,7 +388,9 @@ public class VatReturnBox {
                 "category", category,
                 "sourceTransactionCount", sourceTransactionCount,
                 "tooltip", tooltip,
-                "calculated", calculated);
+                "calculated", calculated,
+                "lineNumber", lineNumber,
+                "column", column);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -319,6 +409,10 @@ public class VatReturnBox {
         private JsonNullable<String> tooltip = JsonNullable.undefined();
 
         private Optional<Boolean> calculated;
+
+        private JsonNullable<String> lineNumber = JsonNullable.undefined();
+
+        private JsonNullable<? extends VatReturnBoxColumn> column = JsonNullable.undefined();
 
         private Builder() {
           // force use of static builder() method
@@ -419,6 +513,50 @@ public class VatReturnBox {
             return this;
         }
 
+
+        /**
+         * Line of the return form this box sits on, so the amounts of one line can be shown together. Set only
+         * for the German return. Null for every other return.
+         */
+        public Builder lineNumber(String lineNumber) {
+            Utils.checkNotNull(lineNumber, "lineNumber");
+            this.lineNumber = JsonNullable.of(lineNumber);
+            return this;
+        }
+
+        /**
+         * Line of the return form this box sits on, so the amounts of one line can be shown together. Set only
+         * for the German return. Null for every other return.
+         */
+        public Builder lineNumber(JsonNullable<String> lineNumber) {
+            Utils.checkNotNull(lineNumber, "lineNumber");
+            this.lineNumber = lineNumber;
+            return this;
+        }
+
+
+        /**
+         * Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column.
+         * That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line
+         * the filer fills in. Set only for the German return, null for every other one.
+         */
+        public Builder column(VatReturnBoxColumn column) {
+            Utils.checkNotNull(column, "column");
+            this.column = JsonNullable.of(column);
+            return this;
+        }
+
+        /**
+         * Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column.
+         * That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line
+         * the filer fills in. Set only for the German return, null for every other one.
+         */
+        public Builder column(JsonNullable<? extends VatReturnBoxColumn> column) {
+            Utils.checkNotNull(column, "column");
+            this.column = column;
+            return this;
+        }
+
         public VatReturnBox build() {
             if (calculated == null) {
                 calculated = _SINGLETON_VALUE_Calculated.value();
@@ -427,7 +565,7 @@ public class VatReturnBox {
             return new VatReturnBox(
                 boxCode, boxLabel, amount,
                 category, sourceTransactionCount, tooltip,
-                calculated);
+                calculated, lineNumber, column);
         }
 
 

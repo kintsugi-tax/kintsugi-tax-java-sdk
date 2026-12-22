@@ -465,8 +465,8 @@ public class Filing {
     private JsonNullable<? extends FilingPreparedReturn> preparedReturn;
 
     /**
-     * `READY`: `preparedReturn` is set. `PREPARING`: it is being built; read the filing again shortly.
-     * `UNAVAILABLE`: there is none to show.
+     * `READY`: `preparedReturn` is set. `PREPARING`: it is being built or waits to be built; read the
+     * filing again later. `UNAVAILABLE`: there is none to show.
      * 
      * <p>Null on the list read for EU and UK filings; read those by id. Absent unless the request passes
      * `expand=preparedReturn`.
@@ -1262,8 +1262,8 @@ public class Filing {
     }
 
     /**
-     * `READY`: `preparedReturn` is set. `PREPARING`: it is being built; read the filing again shortly.
-     * `UNAVAILABLE`: there is none to show.
+     * `READY`: `preparedReturn` is set. `PREPARING`: it is being built or waits to be built; read the
+     * filing again later. `UNAVAILABLE`: there is none to show.
      * 
      * <p>Null on the list read for EU and UK filings; read those by id. Absent unless the request passes
      * `expand=preparedReturn`.
@@ -2158,8 +2158,8 @@ public class Filing {
     }
 
     /**
-     * `READY`: `preparedReturn` is set. `PREPARING`: it is being built; read the filing again shortly.
-     * `UNAVAILABLE`: there is none to show.
+     * `READY`: `preparedReturn` is set. `PREPARING`: it is being built or waits to be built; read the
+     * filing again later. `UNAVAILABLE`: there is none to show.
      * 
      * <p>Null on the list read for EU and UK filings; read those by id. Absent unless the request passes
      * `expand=preparedReturn`.
@@ -2171,8 +2171,8 @@ public class Filing {
     }
 
     /**
-     * `READY`: `preparedReturn` is set. `PREPARING`: it is being built; read the filing again shortly.
-     * `UNAVAILABLE`: there is none to show.
+     * `READY`: `preparedReturn` is set. `PREPARING`: it is being built or waits to be built; read the
+     * filing again later. `UNAVAILABLE`: there is none to show.
      * 
      * <p>Null on the list read for EU and UK filings; read those by id. Absent unless the request passes
      * `expand=preparedReturn`.
@@ -3418,8 +3418,8 @@ public class Filing {
 
 
         /**
-         * `READY`: `preparedReturn` is set. `PREPARING`: it is being built; read the filing again shortly.
-         * `UNAVAILABLE`: there is none to show.
+         * `READY`: `preparedReturn` is set. `PREPARING`: it is being built or waits to be built; read the
+         * filing again later. `UNAVAILABLE`: there is none to show.
          * 
          * <p>Null on the list read for EU and UK filings; read those by id. Absent unless the request passes
          * `expand=preparedReturn`.
@@ -3431,8 +3431,8 @@ public class Filing {
         }
 
         /**
-         * `READY`: `preparedReturn` is set. `PREPARING`: it is being built; read the filing again shortly.
-         * `UNAVAILABLE`: there is none to show.
+         * `READY`: `preparedReturn` is set. `PREPARING`: it is being built or waits to be built; read the
+         * filing again later. `UNAVAILABLE`: there is none to show.
          * 
          * <p>Null on the list read for EU and UK filings; read those by id. Absent unless the request passes
          * `expand=preparedReturn`.

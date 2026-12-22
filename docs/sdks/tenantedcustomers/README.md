@@ -116,6 +116,7 @@ public class Application {
                 .country("US,CA")
                 .state("CA,NY")
                 .source("SHOPIFY,API")
+                .taxIdValidationStatus("invalid,unable_to_check")
                 .organizationId("orgn_12345")
                 .connectionId("conn_12345")
                 .entityId("realm_12345")

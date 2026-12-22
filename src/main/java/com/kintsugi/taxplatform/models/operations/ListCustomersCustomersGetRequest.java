@@ -67,6 +67,13 @@ public class ListCustomersCustomersGetRequest {
     private JsonNullable<String> connectionIdQueryParameter;
 
     /**
+     * Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`,
+     * `unable_to_check`). Returns customers with a tax registration in any of them.
+     */
+    @SpeakeasyMetadata("queryParam:style=form,explode=true,name=taxIdValidationStatus")
+    private JsonNullable<String> taxIdValidationStatus;
+
+    /**
      * Maximum number of items to return.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=limit")
@@ -115,6 +122,7 @@ public class ListCustomersCustomersGetRequest {
             JsonNullable<String> state,
             JsonNullable<String> source,
             JsonNullable<String> connectionIdQueryParameter,
+            JsonNullable<String> taxIdValidationStatus,
             Optional<Long> limit,
             JsonNullable<String> cursor,
             Optional<LocalDate> apiVersion,
@@ -129,6 +137,7 @@ public class ListCustomersCustomersGetRequest {
         Utils.checkNotNull(state, "state");
         Utils.checkNotNull(source, "source");
         Utils.checkNotNull(connectionIdQueryParameter, "connectionIdQueryParameter");
+        Utils.checkNotNull(taxIdValidationStatus, "taxIdValidationStatus");
         Utils.checkNotNull(limit, "limit");
         Utils.checkNotNull(cursor, "cursor");
         Utils.checkNotNull(apiVersion, "apiVersion");
@@ -143,6 +152,7 @@ public class ListCustomersCustomersGetRequest {
         this.state = state;
         this.source = source;
         this.connectionIdQueryParameter = connectionIdQueryParameter;
+        this.taxIdValidationStatus = taxIdValidationStatus;
         this.limit = limit;
         this.cursor = cursor;
         this.apiVersion = apiVersion;
@@ -155,9 +165,9 @@ public class ListCustomersCustomersGetRequest {
     public ListCustomersCustomersGetRequest() {
         this(Optional.empty(), Optional.empty(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
+            JsonNullable.undefined(), JsonNullable.undefined(), Optional.empty(),
             JsonNullable.undefined(), Optional.empty(), JsonNullable.undefined(),
-            Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
-            JsonNullable.undefined(), JsonNullable.undefined());
+            JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined());
     }
 
     /**
@@ -219,6 +229,15 @@ public class ListCustomersCustomersGetRequest {
     @JsonIgnore
     public JsonNullable<String> connectionIdQueryParameter() {
         return connectionIdQueryParameter;
+    }
+
+    /**
+     * Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`,
+     * `unable_to_check`). Returns customers with a tax registration in any of them.
+     */
+    @JsonIgnore
+    public JsonNullable<String> taxIdValidationStatus() {
+        return taxIdValidationStatus;
     }
 
     /**
@@ -414,6 +433,26 @@ public class ListCustomersCustomersGetRequest {
     }
 
     /**
+     * Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`,
+     * `unable_to_check`). Returns customers with a tax registration in any of them.
+     */
+    public ListCustomersCustomersGetRequest withTaxIdValidationStatus(String taxIdValidationStatus) {
+        Utils.checkNotNull(taxIdValidationStatus, "taxIdValidationStatus");
+        this.taxIdValidationStatus = JsonNullable.of(taxIdValidationStatus);
+        return this;
+    }
+
+    /**
+     * Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`,
+     * `unable_to_check`). Returns customers with a tax registration in any of them.
+     */
+    public ListCustomersCustomersGetRequest withTaxIdValidationStatus(JsonNullable<String> taxIdValidationStatus) {
+        Utils.checkNotNull(taxIdValidationStatus, "taxIdValidationStatus");
+        this.taxIdValidationStatus = taxIdValidationStatus;
+        return this;
+    }
+
+    /**
      * Maximum number of items to return.
      */
     public ListCustomersCustomersGetRequest withLimit(long limit) {
@@ -552,6 +591,7 @@ public class ListCustomersCustomersGetRequest {
             Utils.enhancedDeepEquals(this.state, other.state) &&
             Utils.enhancedDeepEquals(this.source, other.source) &&
             Utils.enhancedDeepEquals(this.connectionIdQueryParameter, other.connectionIdQueryParameter) &&
+            Utils.enhancedDeepEquals(this.taxIdValidationStatus, other.taxIdValidationStatus) &&
             Utils.enhancedDeepEquals(this.limit, other.limit) &&
             Utils.enhancedDeepEquals(this.cursor, other.cursor) &&
             Utils.enhancedDeepEquals(this.apiVersion, other.apiVersion) &&
@@ -566,9 +606,9 @@ public class ListCustomersCustomersGetRequest {
         return Utils.enhancedHash(
             sort, order, search,
             country, state, source,
-            connectionIdQueryParameter, limit, cursor,
-            apiVersion, organizationId, connectionId,
-            entityId, entitySource);
+            connectionIdQueryParameter, taxIdValidationStatus, limit,
+            cursor, apiVersion, organizationId,
+            connectionId, entityId, entitySource);
     }
     
     @Override
@@ -581,6 +621,7 @@ public class ListCustomersCustomersGetRequest {
                 "state", state,
                 "source", source,
                 "connectionIdQueryParameter", connectionIdQueryParameter,
+                "taxIdValidationStatus", taxIdValidationStatus,
                 "limit", limit,
                 "cursor", cursor,
                 "apiVersion", apiVersion,
@@ -606,6 +647,8 @@ public class ListCustomersCustomersGetRequest {
         private JsonNullable<String> source = JsonNullable.undefined();
 
         private JsonNullable<String> connectionIdQueryParameter = JsonNullable.undefined();
+
+        private JsonNullable<String> taxIdValidationStatus = JsonNullable.undefined();
 
         private Optional<Long> limit;
 
@@ -766,6 +809,27 @@ public class ListCustomersCustomersGetRequest {
 
 
         /**
+         * Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`,
+         * `unable_to_check`). Returns customers with a tax registration in any of them.
+         */
+        public Builder taxIdValidationStatus(String taxIdValidationStatus) {
+            Utils.checkNotNull(taxIdValidationStatus, "taxIdValidationStatus");
+            this.taxIdValidationStatus = JsonNullable.of(taxIdValidationStatus);
+            return this;
+        }
+
+        /**
+         * Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`,
+         * `unable_to_check`). Returns customers with a tax registration in any of them.
+         */
+        public Builder taxIdValidationStatus(JsonNullable<String> taxIdValidationStatus) {
+            Utils.checkNotNull(taxIdValidationStatus, "taxIdValidationStatus");
+            this.taxIdValidationStatus = taxIdValidationStatus;
+            return this;
+        }
+
+
+        /**
          * Maximum number of items to return.
          */
         public Builder limit(long limit) {
@@ -902,9 +966,9 @@ public class ListCustomersCustomersGetRequest {
             return new ListCustomersCustomersGetRequest(
                 sort, order, search,
                 country, state, source,
-                connectionIdQueryParameter, limit, cursor,
-                apiVersion, organizationId, connectionId,
-                entityId, entitySource);
+                connectionIdQueryParameter, taxIdValidationStatus, limit,
+                cursor, apiVersion, organizationId,
+                connectionId, entityId, entitySource);
         }
 
 

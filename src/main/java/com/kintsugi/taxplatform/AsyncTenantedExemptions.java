@@ -287,8 +287,10 @@ public class AsyncTenantedExemptions {
      * `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is:
      * create a new exemption instead.
      * 
-     * <p>An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax
-     * recalculation, which happens after this call returns.
+     * <p>Sending `reseller` as `true` on an ACTIVE exemption marks its customer a reseller, which can change
+     * the `exemptionType` of this and the customer's other active exemptions to `wholesale`. An exemption
+     * that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which
+     * happens after this call returns.
      * 
      * @return The async call builder
      */
@@ -304,8 +306,10 @@ public class AsyncTenantedExemptions {
      * `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is:
      * create a new exemption instead.
      * 
-     * <p>An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax
-     * recalculation, which happens after this call returns.
+     * <p>Sending `reseller` as `true` on an ACTIVE exemption marks its customer a reseller, which can change
+     * the `exemptionType` of this and the customer's other active exemptions to `wholesale`. An exemption
+     * that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which
+     * happens after this call returns.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param security The security details to use for authentication.
@@ -323,8 +327,10 @@ public class AsyncTenantedExemptions {
      * `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is:
      * create a new exemption instead.
      * 
-     * <p>An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax
-     * recalculation, which happens after this call returns.
+     * <p>Sending `reseller` as `true` on an ACTIVE exemption marks its customer a reseller, which can change
+     * the `exemptionType` of this and the customer's other active exemptions to `wholesale`. An exemption
+     * that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which
+     * happens after this call returns.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param security The security details to use for authentication.

@@ -47,7 +47,8 @@ public class ExemptionUpdate {
 
     /**
      * Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or
-     * `false` to replace.
+     * `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and
+     * makes their other active exemptions `wholesale`.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("reseller")
@@ -137,7 +138,8 @@ public class ExemptionUpdate {
 
     /**
      * Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or
-     * `false` to replace.
+     * `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and
+     * makes their other active exemptions `wholesale`.
      */
     @JsonIgnore
     public Optional<Boolean> reseller() {
@@ -232,7 +234,8 @@ public class ExemptionUpdate {
 
     /**
      * Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or
-     * `false` to replace.
+     * `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and
+     * makes their other active exemptions `wholesale`.
      */
     public ExemptionUpdate withReseller(boolean reseller) {
         Utils.checkNotNull(reseller, "reseller");
@@ -243,7 +246,8 @@ public class ExemptionUpdate {
 
     /**
      * Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or
-     * `false` to replace.
+     * `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and
+     * makes their other active exemptions `wholesale`.
      */
     public ExemptionUpdate withReseller(Optional<Boolean> reseller) {
         Utils.checkNotNull(reseller, "reseller");
@@ -439,7 +443,8 @@ public class ExemptionUpdate {
 
         /**
          * Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or
-         * `false` to replace.
+         * `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and
+         * makes their other active exemptions `wholesale`.
          */
         public Builder reseller(boolean reseller) {
             Utils.checkNotNull(reseller, "reseller");
@@ -449,7 +454,8 @@ public class ExemptionUpdate {
 
         /**
          * Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or
-         * `false` to replace.
+         * `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and
+         * makes their other active exemptions `wholesale`.
          */
         public Builder reseller(Optional<Boolean> reseller) {
             Utils.checkNotNull(reseller, "reseller");

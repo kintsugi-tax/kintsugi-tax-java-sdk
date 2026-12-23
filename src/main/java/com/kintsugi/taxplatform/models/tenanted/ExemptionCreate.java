@@ -28,10 +28,9 @@ public class ExemptionCreate {
     /**
      * Scope of the exemption certificate.
      * 
-     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-     * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-     * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-     * that reduces tax rather than removing it.
+     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+     * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+     * tax from a named form. California MPU types are Regular or Blanket.
      */
     @JsonProperty("exemptionType")
     private PublicExemptionTypeEnum publicExemptionTypeEnum;
@@ -75,7 +74,8 @@ public class ExemptionCreate {
     private JsonNullable<String> jurisdiction;
 
     /**
-     * Whether the exemption is claimed on the basis of resale.
+     * Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the
+     * customer is also marked a reseller and their other active exemptions become `wholesale`.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("reseller")
@@ -170,10 +170,9 @@ public class ExemptionCreate {
     /**
      * Scope of the exemption certificate.
      * 
-     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-     * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-     * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-     * that reduces tax rather than removing it.
+     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+     * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+     * tax from a named form. California MPU types are Regular or Blanket.
      */
     @JsonIgnore
     public PublicExemptionTypeEnum publicExemptionTypeEnum() {
@@ -225,7 +224,8 @@ public class ExemptionCreate {
     }
 
     /**
-     * Whether the exemption is claimed on the basis of resale.
+     * Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the
+     * customer is also marked a reseller and their other active exemptions become `wholesale`.
      */
     @JsonIgnore
     public Optional<Boolean> reseller() {
@@ -283,10 +283,9 @@ public class ExemptionCreate {
     /**
      * Scope of the exemption certificate.
      * 
-     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-     * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-     * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-     * that reduces tax rather than removing it.
+     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+     * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+     * tax from a named form. California MPU types are Regular or Blanket.
      */
     public ExemptionCreate withPublicExemptionTypeEnum(PublicExemptionTypeEnum publicExemptionTypeEnum) {
         Utils.checkNotNull(publicExemptionTypeEnum, "publicExemptionTypeEnum");
@@ -384,7 +383,8 @@ public class ExemptionCreate {
     }
 
     /**
-     * Whether the exemption is claimed on the basis of resale.
+     * Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the
+     * customer is also marked a reseller and their other active exemptions become `wholesale`.
      */
     public ExemptionCreate withReseller(boolean reseller) {
         Utils.checkNotNull(reseller, "reseller");
@@ -394,7 +394,8 @@ public class ExemptionCreate {
 
 
     /**
-     * Whether the exemption is claimed on the basis of resale.
+     * Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the
+     * customer is also marked a reseller and their other active exemptions become `wholesale`.
      */
     public ExemptionCreate withReseller(Optional<Boolean> reseller) {
         Utils.checkNotNull(reseller, "reseller");
@@ -572,10 +573,9 @@ public class ExemptionCreate {
         /**
          * Scope of the exemption certificate.
          * 
-         * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-         * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-         * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-         * that reduces tax rather than removing it.
+         * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+         * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+         * tax from a named form. California MPU types are Regular or Blanket.
          */
         public Builder publicExemptionTypeEnum(PublicExemptionTypeEnum publicExemptionTypeEnum) {
             Utils.checkNotNull(publicExemptionTypeEnum, "publicExemptionTypeEnum");
@@ -679,7 +679,8 @@ public class ExemptionCreate {
 
 
         /**
-         * Whether the exemption is claimed on the basis of resale.
+         * Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the
+         * customer is also marked a reseller and their other active exemptions become `wholesale`.
          */
         public Builder reseller(boolean reseller) {
             Utils.checkNotNull(reseller, "reseller");
@@ -688,7 +689,8 @@ public class ExemptionCreate {
         }
 
         /**
-         * Whether the exemption is claimed on the basis of resale.
+         * Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the
+         * customer is also marked a reseller and their other active exemptions become `wholesale`.
          */
         public Builder reseller(Optional<Boolean> reseller) {
             Utils.checkNotNull(reseller, "reseller");

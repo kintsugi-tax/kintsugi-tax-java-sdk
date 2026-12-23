@@ -16,19 +16,22 @@ PublicEstimateExemptionReasonEnum value = PublicEstimateExemptionReasonEnum.PROD
 
 ## Values
 
-| Name                        | Value                       |
-| --------------------------- | --------------------------- |
-| `PRODUCT`                   | PRODUCT                     |
-| `TRANSACTION`               | TRANSACTION                 |
-| `CUSTOMER`                  | CUSTOMER                    |
-| `WHOLESALE`                 | WHOLESALE                   |
-| `PARTIAL_CERTIFICATE`       | PARTIAL_CERTIFICATE         |
-| `REGION`                    | REGION                      |
-| `REVERSE_CHARGE`            | REVERSE_CHARGE              |
-| `ZERO_RATE_TAX`             | ZERO_RATE_TAX               |
-| `HIGH_VALUE_PHYSICAL_GOODS` | HIGH_VALUE_PHYSICAL_GOODS   |
-| `EXPORT`                    | EXPORT                      |
-| `ZERO_VALUE_ITEM`           | ZERO_VALUE_ITEM             |
-| `NO_RULE_FOUND`             | NO_RULE_FOUND               |
-| `IMPORTED`                  | IMPORTED                    |
-| `ZERO_RATE_NOT_EXEMPT`      | ZERO_RATE_NOT_EXEMPT        |
+| Name                         | Value                        |
+| ---------------------------- | ---------------------------- |
+| `PRODUCT`                    | PRODUCT                      |
+| `TRANSACTION`                | TRANSACTION                  |
+| `CUSTOMER`                   | CUSTOMER                     |
+| `WHOLESALE`                  | WHOLESALE                    |
+| `PARTIAL_CERTIFICATE`        | PARTIAL_CERTIFICATE          |
+| `REGULAR_LONG_TERM_PURCHASE` | REGULAR_LONG_TERM_PURCHASE   |
+| `REGULAR_ONE_TIME_PURCHASE`  | REGULAR_ONE_TIME_PURCHASE    |
+| `BLANKET`                    | BLANKET                      |
+| `REGION`                     | REGION                       |
+| `REVERSE_CHARGE`             | REVERSE_CHARGE               |
+| `ZERO_RATE_TAX`              | ZERO_RATE_TAX                |
+| `HIGH_VALUE_PHYSICAL_GOODS`  | HIGH_VALUE_PHYSICAL_GOODS    |
+| `EXPORT`                     | EXPORT                       |
+| `ZERO_VALUE_ITEM`            | ZERO_VALUE_ITEM              |
+| `NO_RULE_FOUND`              | NO_RULE_FOUND                |
+| `IMPORTED`                   | IMPORTED                     |
+| `ZERO_RATE_NOT_EXEMPT`       | ZERO_RATE_NOT_EXEMPT         |

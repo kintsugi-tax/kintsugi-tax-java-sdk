@@ -2,11 +2,11 @@ openapi: 3.1.0
 info:
   title: Kintsugi Customer and Tenanted APIs
   version: "1.0.0"
-  x-spec-synced-at: "2026-12-22T00:02:30.134Z"
+  x-spec-synced-at: "2026-12-23T00:01:44.938Z"
   description: |-
     Publicly documented Kintsugi Customer API and Tenanted API operations. Customer operations follow developer-docs openapi/customer-endpoints.json. Tenanted operations follow openapi/tenanted-endpoints.json after excluding partner-only operations. Do not edit by hand.
   x-spec-source: committed openapi-tenanted-2026-12-12.json
-  x-spec-checked-at: "2026-12-22T00:02:30.134Z"
+  x-spec-checked-at: "2026-12-23T00:01:44.938Z"
 paths:
   /v1/address_validation/search:
     post:
@@ -11577,7 +11577,7 @@ paths:
     patch:
       operationId: update_exemption_exemptions__exemption_id__patch
       summary: Update an exemption
-      description: 'Update an exemption in the resolved organization. Only the fields you send are applied; send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.'
+      description: 'Update an exemption in the resolved organization. Only the fields you send are applied; send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. Sending `reseller` as `true` on an ACTIVE exemption marks its customer a reseller, which can change the `exemptionType` of this and the customer''s other active exemptions to `wholesale`. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.'
       tags:
         - Exemptions
       security:
@@ -12608,6 +12608,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12645,6 +12646,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12930,6 +12932,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12967,6 +12970,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -13715,6 +13719,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -13752,6 +13757,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -14044,6 +14050,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -14081,6 +14088,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -40815,6 +40823,9 @@ components:
         - transaction
         - reverse_charge
         - partial
+        - mpu_regular_long_term_purchase
+        - mpu_regular_one_time_purchase
+        - mpu_blanket
       x-speakeasy-name-override: ExemptionType
       x-speakeasy-model-namespace: v1
     v1_ExemptionStatus:
@@ -44673,6 +44684,9 @@ components:
         - CUSTOMER
         - WHOLESALE
         - PARTIAL_CERTIFICATE
+        - REGULAR_LONG_TERM_PURCHASE
+        - REGULAR_ONE_TIME_PURCHASE
+        - BLANKET
         - REGION
         - REVERSE_CHARGE
         - ZERO_RATE_TAX
@@ -46858,7 +46872,7 @@ components:
         reseller:
           type: boolean
           title: Reseller
-          description: Whether the exemption is claimed on the basis of resale.
+          description: Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
           default: false
         fein:
           anyOf:
@@ -47119,7 +47133,7 @@ components:
         reseller:
           type: boolean
           title: Reseller
-          description: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace.
+          description: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`.
         fein:
           anyOf:
             - type: string
@@ -52603,13 +52617,15 @@ components:
         - transaction
         - reverse_charge
         - partial
+        - mpu_regular_long_term_purchase
+        - mpu_regular_one_time_purchase
+        - mpu_blanket
       description: |-
         Scope of the exemption certificate.
 
-        ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-        specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-        rules. ``PARTIAL`` is a customer exemption for a named certificate form
-        that reduces tax rather than removing it.
+        ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+        sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+        tax from a named form. California MPU types are Regular or Blanket.
       x-speakeasy-name-override: PublicExemptionTypeEnum
       x-speakeasy-model-namespace: tenanted
     tenanted_PublicExemptionWriteStatusEnum:
@@ -54841,7 +54857,7 @@ components:
           items:
             type: string
           title: Filingfrequencies
-          description: Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies.
+          description: Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow fewer.
         securityQuestionsEnabled:
           type: boolean
           title: Securityquestionsenabled
@@ -55876,7 +55892,7 @@ components:
         reseller:
           type: boolean
           title: Reseller
-          description: Whether the exemption is claimed on the basis of resale.
+          description: Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
           default: false
         fein:
           anyOf:
@@ -56766,6 +56782,9 @@ components:
         - CUSTOMER
         - WHOLESALE
         - PARTIAL_CERTIFICATE
+        - REGULAR_LONG_TERM_PURCHASE
+        - REGULAR_ONE_TIME_PURCHASE
+        - BLANKET
         - REGION
         - REVERSE_CHARGE
         - ZERO_RATE_TAX
@@ -57110,6 +57129,12 @@ components:
             - $ref: '#/components/schemas/tenanted_VatReturnBoxColumn'
             - type: "null"
           description: 'Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column. That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line the filer fills in. Set only for the German return, null for every other one.'
+        valueText:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Valuetext
+          description: Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS return. The amount is then 0.00. Null for every other box.
       title: VatReturnBox
       required:
         - boxCode

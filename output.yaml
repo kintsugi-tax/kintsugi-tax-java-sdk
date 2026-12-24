@@ -2,11 +2,11 @@ openapi: 3.1.0
 info:
   title: Kintsugi Customer and Tenanted APIs
   version: "1.0.0"
-  x-spec-synced-at: "2026-12-22T00:02:30.134Z"
+  x-spec-synced-at: "2026-12-24T00:01:56.349Z"
   description: |-
     Publicly documented Kintsugi Customer API and Tenanted API operations. Customer operations follow developer-docs openapi/customer-endpoints.json. Tenanted operations follow openapi/tenanted-endpoints.json after excluding partner-only operations. Do not edit by hand.
   x-spec-source: committed openapi-tenanted-2026-12-12.json
-  x-spec-checked-at: "2026-12-22T00:02:30.134Z"
+  x-spec-checked-at: "2026-12-24T00:01:56.349Z"
 paths:
   /v1/address_validation/search:
     post:
@@ -1725,6 +1725,7 @@ paths:
                     payment_confirmation_id: PC987654321
                     id: file_ABC123XYZ789
                     registration_id: regs_12345ABCDE
+                    filing_website_url: https://onlineservices.cdtfa.ca.gov/_/
                   - status: FILING
                     start_date: "2024-07-01"
                     end_date: "2024-09-30"
@@ -1747,6 +1748,7 @@ paths:
                     tax_remitted: "0.00"
                     id: file_DEF456UVW321
                     registration_id: regs_67890VWXYZ
+                    filing_website_url: https://www.tax.ny.gov/
                 total: 2
                 page: 1
                 size: 50
@@ -1987,6 +1989,7 @@ paths:
                     tax_remitted: "100.00"
                     id: file_12345
                     registration_id: regs_12345
+                    filing_website_url: https://floridarevenue.com/taxes/eservices/
                 total: 1
                 page: 1
                 size: 50
@@ -2076,9 +2079,9 @@ paths:
                 end_date: "2023-12-31"
                 due_date: "2024-01-20"
                 is_manual: true
-                state_code: XX
-                state_name: Dummy State
-                country_code: XY
+                state_code: TX
+                state_name: Texas
+                country_code: US
                 auto_approved: false
                 amount_calculated: "1000.00"
                 amount_adjusted: "50.00"
@@ -2096,8 +2099,9 @@ paths:
                 payment_confirmation_id: dummy_payment_id_456
                 id: file_dummy_id_789
                 registration_id: regs_dummy_id_101
-                can_file: true
                 credits_utilized: "10.00"
+                organization_id: orgn_dummy_id_112
+                filing_website_url: https://security.app.cpa.state.tx.us/public/login
         "401":
           description: Unauthenticated request.
           content:
@@ -2144,7 +2148,7 @@ paths:
       tags:
         - Filings
       summary: Approve filing
-      description: Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the request.
+      description: Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated; retry the request.
       operationId: approve_filing_v1_filings__filing_id__approve_put
       security:
         - v1_APIKeyHeader: []
@@ -2182,7 +2186,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/v1_FilingRead'
         "409":
-          description: The filing is being recalculated. Retry the request.
+          description: The filing is being recalculated or updated. Retry the request.
           content:
             application/json:
               example:
@@ -2536,6 +2540,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/v1_PhysicalNexusRead'
               example:
+                id: phys_ABC123DEF456
                 country_code: US
                 state_code: CA
                 start_date: "2024-01-01"
@@ -2757,12 +2762,13 @@ paths:
               postal_code: "94102"
       responses:
         "200":
-          description: Successfully created physical nexus
+          description: Successfully updated physical nexus
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/v1_PhysicalNexusRead'
               example:
+                id: phys_ABC123DEF456
                 country_code: US
                 state_code: CA
                 start_date: "2024-01-01"
@@ -3610,6 +3616,9 @@ paths:
                     imported: true
                     sales_tax_id: ST-12345
                     id: regs_XYZ123
+                    filing_days: 15
+                    registration_type: OTHER
+                    filing_website_url: https://onlineservices.cdtfa.ca.gov/_/
                     password_encrypted: '************'
                     has_all_credentials: true
                   - registration_email: support@company.com
@@ -3626,6 +3635,9 @@ paths:
                     vda: true
                     imported: false
                     id: regs_ABC789
+                    filing_days: 15
+                    registration_type: OTHER
+                    filing_website_url: https://www.tax.ny.gov/
                     has_all_credentials: false
                 total: 2
                 page: 1
@@ -4731,6 +4743,9 @@ paths:
                 amount_fees: "100.00"
                 vda: false
                 id: regs_shaGJSHHr4YXg
+                filing_days: 15
+                registration_type: OTHER
+                filing_website_url: https://atap.arkansas.gov/_/
         "401":
           description: Unauthenticated request.
           content:
@@ -4932,6 +4947,9 @@ paths:
                 amount_fees: "100.00"
                 vda: false
                 id: regs_shaGJSHHr4YXg
+                filing_days: 15
+                registration_type: OTHER
+                filing_website_url: https://atap.arkansas.gov/_/
         "401":
           description: Unauthenticated request.
           content:
@@ -5057,6 +5075,9 @@ paths:
                 amount_fees: "100.00"
                 vda: false
                 id: regs_shaGJSHHr4YXg
+                filing_days: 15
+                registration_type: OTHER
+                filing_website_url: https://atap.arkansas.gov/_/
         "401":
           description: Unauthenticated request.
           content:
@@ -5207,6 +5228,9 @@ paths:
                 amount_fees: "100.00"
                 vda: false
                 id: regs_shaGJSHHr4YXg
+                filing_days: 15
+                registration_type: OTHER
+                filing_website_url: https://atap.arkansas.gov/_/
         "401":
           description: Unauthenticated request.
           content:
@@ -11577,7 +11601,7 @@ paths:
     patch:
       operationId: update_exemption_exemptions__exemption_id__patch
       summary: Update an exemption
-      description: 'Update an exemption in the resolved organization. Only the fields you send are applied; send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.'
+      description: 'Update an exemption in the resolved organization. Only the fields you send are applied, except `status` and `endDate`, which can also follow from other changes (see each field); send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. Sending `reseller` as `true` on an ACTIVE exemption marks its customer a reseller, which can change the `exemptionType` of this and the customer''s other active exemptions to `wholesale`. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.'
       tags:
         - Exemptions
       security:
@@ -12608,6 +12632,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12645,6 +12670,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12930,6 +12956,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12967,6 +12994,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -13715,6 +13743,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -13752,6 +13781,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -13845,7 +13875,7 @@ paths:
       description: |-
         Approve a filing, moving it into the FILING lifecycle and locking its transactions. Requires an ADMIN or OWNER credential; send an `Organization-Id`, `Connection-Id` or `Entity-Id` selector to say which organization it belongs to. Approving a BACK_FILING with published terms requires `backFilingTermsId`. Pass `autoFile: true` to also turn on the organization's auto-file setting as part of the approval (applied only after it succeeds); omit it to leave the setting unchanged.
 
-        Approving a filing that is not UNFILED or PAUSED is a no-op and returns the filing unchanged. Returns 404 if the filing does not exist or belongs to an organization your credential cannot access, 403 if its jurisdiction is not enabled, 403 PLAN_UPGRADE_REQUIRED when the organization is on a free plan, 403 FORBIDDEN when the organization's plan does not include managed filings, 409 `conflict` if a filing already exists for the period, and 409 `recalculation_in_progress` while the filing is being recalculated; retry that one after a moment.
+        Approving a filing that is not UNFILED or PAUSED is a no-op and returns the filing unchanged. Returns 404 if the filing does not exist or belongs to an organization your credential cannot access, 403 if its jurisdiction is not enabled, 403 PLAN_UPGRADE_REQUIRED when the organization is on a free plan, 403 FORBIDDEN when the organization's plan does not include managed filings, 409 `conflict` if a filing already exists for the period, and 409 `recalculation_in_progress` while the filing is being recalculated or updated; retry that one after a moment.
       tags:
         - Filings
       security:
@@ -14044,6 +14074,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -14081,6 +14112,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -40815,6 +40847,9 @@ components:
         - transaction
         - reverse_charge
         - partial
+        - mpu_regular_long_term_purchase
+        - mpu_regular_one_time_purchase
+        - mpu_blanket
       x-speakeasy-name-override: ExemptionType
       x-speakeasy-model-namespace: v1
     v1_ExemptionStatus:
@@ -44673,6 +44708,9 @@ components:
         - CUSTOMER
         - WHOLESALE
         - PARTIAL_CERTIFICATE
+        - MPU_REGULAR_LONG_TERM_PURCHASE
+        - MPU_REGULAR_ONE_TIME_PURCHASE
+        - MPU_BLANKET
         - REGION
         - REVERSE_CHARGE
         - ZERO_RATE_TAX
@@ -46858,7 +46896,7 @@ components:
         reseller:
           type: boolean
           title: Reseller
-          description: Whether the exemption is claimed on the basis of resale.
+          description: Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
           default: false
         fein:
           anyOf:
@@ -47119,7 +47157,7 @@ components:
         reseller:
           type: boolean
           title: Reseller
-          description: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace.
+          description: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`.
         fein:
           anyOf:
             - type: string
@@ -47139,7 +47177,7 @@ components:
         status:
           $ref: '#/components/schemas/tenanted_PublicExemptionWriteStatusEnum'
           title: Status
-          description: Lifecycle status to move the exemption to. Only ACTIVE exemptions are applied by tax calculation. Omit to leave unchanged. Deactivating closes the exemption's date window (see `endDate`), so later sales are no longer exempt, while sales dated up to the end date keep their treatment.
+          description: Lifecycle status to set. Only ACTIVE exemptions apply in tax calculation. Omit to keep it, but a date edit that puts an EXPIRED or not-yet-started INACTIVE exemption in force today (UTC) makes it ACTIVE. Deactivating closes the date window (see `endDate`), so later sales are not exempt.
         requestId:
           anyOf:
             - type: string
@@ -47148,11 +47186,11 @@ components:
           description: Optional client-minted id for this confirm attempt. When present, duplicate submits of the same gesture can be grouped.
       title: ExemptionUpdate
       description: |-
-        Fields accepted when updating an exemption. Send only what you change.
+        Fields accepted when updating an exemption.
 
-        Omitted fields are unchanged. `null` clears only `endDate`, `fein` and
-        `salesTaxId`; `null` on any other field is a 422. A partial exemption's
-        `certificateType` cannot change; create a new exemption instead.
+        Omitted fields are unchanged, except `status` and `endDate` (see each). `null`
+        clears only `endDate`, `fein` and `salesTaxId`; on any other field it is a 422.
+        A partial exemption's `certificateType` cannot change; create a new one instead.
       x-speakeasy-name-override: ExemptionUpdate
       x-speakeasy-model-namespace: tenanted
     tenanted_Body_upload_exemption_certificate_exemptions__exemption_id__certificates_post:
@@ -52603,13 +52641,15 @@ components:
         - transaction
         - reverse_charge
         - partial
+        - mpu_regular_long_term_purchase
+        - mpu_regular_one_time_purchase
+        - mpu_blanket
       description: |-
         Scope of the exemption certificate.
 
-        ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-        specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-        rules. ``PARTIAL`` is a customer exemption for a named certificate form
-        that reduces tax rather than removing it.
+        ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+        sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+        tax from a named form. California MPU types are Regular or Blanket.
       x-speakeasy-name-override: PublicExemptionTypeEnum
       x-speakeasy-model-namespace: tenanted
     tenanted_PublicExemptionWriteStatusEnum:
@@ -54841,7 +54881,7 @@ components:
           items:
             type: string
           title: Filingfrequencies
-          description: Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies.
+          description: Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow fewer.
         securityQuestionsEnabled:
           type: boolean
           title: Securityquestionsenabled
@@ -55876,7 +55916,7 @@ components:
         reseller:
           type: boolean
           title: Reseller
-          description: Whether the exemption is claimed on the basis of resale.
+          description: Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
           default: false
         fein:
           anyOf:
@@ -56766,6 +56806,9 @@ components:
         - CUSTOMER
         - WHOLESALE
         - PARTIAL_CERTIFICATE
+        - MPU_REGULAR_LONG_TERM_PURCHASE
+        - MPU_REGULAR_ONE_TIME_PURCHASE
+        - MPU_BLANKET
         - REGION
         - REVERSE_CHARGE
         - ZERO_RATE_TAX
@@ -57110,6 +57153,12 @@ components:
             - $ref: '#/components/schemas/tenanted_VatReturnBoxColumn'
             - type: "null"
           description: 'Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column. That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line the filer fills in. Set only for the German return, null for every other one.'
+        valueText:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Valuetext
+          description: Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS return. The amount is then 0.00. Null for every other box.
       title: VatReturnBox
       required:
         - boxCode

@@ -15,6 +15,7 @@ import java.lang.Boolean;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
+import java.util.List;
 import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -52,6 +53,33 @@ public class OssRegistrationCreate {
     private Optional<Boolean> imported;
 
     /**
+     * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+     * encrypted and write-only: reveal it through the credentials reveal endpoint.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("username")
+    private JsonNullable<String> username;
+
+    /**
+     * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+     * write-only: reveal it through the credentials reveal endpoint.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("password")
+    private JsonNullable<String> password;
+
+    /**
+     * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+     * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+     * endpoint.
+     * 
+     * <p>An empty list stores none.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("securityQuestions")
+    private JsonNullable<? extends List<PublicSecurityQuestion>> securityQuestions;
+
+    /**
      * Optional client-minted id for this confirm attempt. When present, duplicate submits of the same
      * gesture can be grouped.
      */
@@ -64,21 +92,31 @@ public class OssRegistrationCreate {
             @JsonProperty("ossMemberStateOfIdentificationCode") String ossMemberStateOfIdentificationCode,
             @JsonProperty("ossType") Optional<? extends PublicOssTypeEnum> publicOssTypeEnum,
             @JsonProperty("imported") Optional<Boolean> imported,
+            @JsonProperty("username") JsonNullable<String> username,
+            @JsonProperty("password") JsonNullable<String> password,
+            @JsonProperty("securityQuestions") JsonNullable<? extends List<PublicSecurityQuestion>> securityQuestions,
             @JsonProperty("requestId") JsonNullable<String> requestId) {
         Utils.checkNotNull(ossMemberStateOfIdentificationCode, "ossMemberStateOfIdentificationCode");
         Utils.checkNotNull(publicOssTypeEnum, "publicOssTypeEnum");
         Utils.checkNotNull(imported, "imported");
+        Utils.checkNotNull(username, "username");
+        Utils.checkNotNull(password, "password");
+        Utils.checkNotNull(securityQuestions, "securityQuestions");
         Utils.checkNotNull(requestId, "requestId");
         this.registrationImportType = Builder._SINGLETON_VALUE_RegistrationImportType.value();
         this.ossMemberStateOfIdentificationCode = ossMemberStateOfIdentificationCode;
         this.publicOssTypeEnum = publicOssTypeEnum;
         this.imported = imported;
+        this.username = username;
+        this.password = password;
+        this.securityQuestions = securityQuestions;
         this.requestId = requestId;
     }
     
     public OssRegistrationCreate(
             String ossMemberStateOfIdentificationCode) {
         this(ossMemberStateOfIdentificationCode, Optional.empty(), Optional.empty(),
+            JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined());
     }
 
@@ -114,6 +152,37 @@ public class OssRegistrationCreate {
     @JsonIgnore
     public Optional<Boolean> imported() {
         return imported;
+    }
+
+    /**
+     * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+     * encrypted and write-only: reveal it through the credentials reveal endpoint.
+     */
+    @JsonIgnore
+    public JsonNullable<String> username() {
+        return username;
+    }
+
+    /**
+     * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+     * write-only: reveal it through the credentials reveal endpoint.
+     */
+    @JsonIgnore
+    public JsonNullable<String> password() {
+        return password;
+    }
+
+    /**
+     * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+     * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+     * endpoint.
+     * 
+     * <p>An empty list stores none.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public JsonNullable<List<PublicSecurityQuestion>> securityQuestions() {
+        return (JsonNullable<List<PublicSecurityQuestion>>) securityQuestions;
     }
 
     /**
@@ -180,6 +249,72 @@ public class OssRegistrationCreate {
     }
 
     /**
+     * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+     * encrypted and write-only: reveal it through the credentials reveal endpoint.
+     */
+    public OssRegistrationCreate withUsername(String username) {
+        Utils.checkNotNull(username, "username");
+        this.username = JsonNullable.of(username);
+        return this;
+    }
+
+    /**
+     * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+     * encrypted and write-only: reveal it through the credentials reveal endpoint.
+     */
+    public OssRegistrationCreate withUsername(JsonNullable<String> username) {
+        Utils.checkNotNull(username, "username");
+        this.username = username;
+        return this;
+    }
+
+    /**
+     * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+     * write-only: reveal it through the credentials reveal endpoint.
+     */
+    public OssRegistrationCreate withPassword(String password) {
+        Utils.checkNotNull(password, "password");
+        this.password = JsonNullable.of(password);
+        return this;
+    }
+
+    /**
+     * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+     * write-only: reveal it through the credentials reveal endpoint.
+     */
+    public OssRegistrationCreate withPassword(JsonNullable<String> password) {
+        Utils.checkNotNull(password, "password");
+        this.password = password;
+        return this;
+    }
+
+    /**
+     * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+     * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+     * endpoint.
+     * 
+     * <p>An empty list stores none.
+     */
+    public OssRegistrationCreate withSecurityQuestions(List<PublicSecurityQuestion> securityQuestions) {
+        Utils.checkNotNull(securityQuestions, "securityQuestions");
+        this.securityQuestions = JsonNullable.of(securityQuestions);
+        return this;
+    }
+
+    /**
+     * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+     * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+     * endpoint.
+     * 
+     * <p>An empty list stores none.
+     */
+    public OssRegistrationCreate withSecurityQuestions(JsonNullable<? extends List<PublicSecurityQuestion>> securityQuestions) {
+        Utils.checkNotNull(securityQuestions, "securityQuestions");
+        this.securityQuestions = securityQuestions;
+        return this;
+    }
+
+    /**
      * Optional client-minted id for this confirm attempt. When present, duplicate submits of the same
      * gesture can be grouped.
      */
@@ -213,6 +348,9 @@ public class OssRegistrationCreate {
             Utils.enhancedDeepEquals(this.ossMemberStateOfIdentificationCode, other.ossMemberStateOfIdentificationCode) &&
             Utils.enhancedDeepEquals(this.publicOssTypeEnum, other.publicOssTypeEnum) &&
             Utils.enhancedDeepEquals(this.imported, other.imported) &&
+            Utils.enhancedDeepEquals(this.username, other.username) &&
+            Utils.enhancedDeepEquals(this.password, other.password) &&
+            Utils.enhancedDeepEquals(this.securityQuestions, other.securityQuestions) &&
             Utils.enhancedDeepEquals(this.requestId, other.requestId);
     }
     
@@ -220,7 +358,8 @@ public class OssRegistrationCreate {
     public int hashCode() {
         return Utils.enhancedHash(
             registrationImportType, ossMemberStateOfIdentificationCode, publicOssTypeEnum,
-            imported, requestId);
+            imported, username, password,
+            securityQuestions, requestId);
     }
     
     @Override
@@ -230,6 +369,9 @@ public class OssRegistrationCreate {
                 "ossMemberStateOfIdentificationCode", ossMemberStateOfIdentificationCode,
                 "publicOssTypeEnum", publicOssTypeEnum,
                 "imported", imported,
+                "username", username,
+                "password", password,
+                "securityQuestions", securityQuestions,
                 "requestId", requestId);
     }
 
@@ -241,6 +383,12 @@ public class OssRegistrationCreate {
         private Optional<? extends PublicOssTypeEnum> publicOssTypeEnum = Optional.empty();
 
         private Optional<Boolean> imported;
+
+        private JsonNullable<String> username = JsonNullable.undefined();
+
+        private JsonNullable<String> password = JsonNullable.undefined();
+
+        private JsonNullable<? extends List<PublicSecurityQuestion>> securityQuestions = JsonNullable.undefined();
 
         private JsonNullable<String> requestId = JsonNullable.undefined();
 
@@ -300,6 +448,75 @@ public class OssRegistrationCreate {
 
 
         /**
+         * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+         * encrypted and write-only: reveal it through the credentials reveal endpoint.
+         */
+        public Builder username(String username) {
+            Utils.checkNotNull(username, "username");
+            this.username = JsonNullable.of(username);
+            return this;
+        }
+
+        /**
+         * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+         * encrypted and write-only: reveal it through the credentials reveal endpoint.
+         */
+        public Builder username(JsonNullable<String> username) {
+            Utils.checkNotNull(username, "username");
+            this.username = username;
+            return this;
+        }
+
+
+        /**
+         * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+         * write-only: reveal it through the credentials reveal endpoint.
+         */
+        public Builder password(String password) {
+            Utils.checkNotNull(password, "password");
+            this.password = JsonNullable.of(password);
+            return this;
+        }
+
+        /**
+         * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+         * write-only: reveal it through the credentials reveal endpoint.
+         */
+        public Builder password(JsonNullable<String> password) {
+            Utils.checkNotNull(password, "password");
+            this.password = password;
+            return this;
+        }
+
+
+        /**
+         * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+         * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+         * endpoint.
+         * 
+         * <p>An empty list stores none.
+         */
+        public Builder securityQuestions(List<PublicSecurityQuestion> securityQuestions) {
+            Utils.checkNotNull(securityQuestions, "securityQuestions");
+            this.securityQuestions = JsonNullable.of(securityQuestions);
+            return this;
+        }
+
+        /**
+         * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+         * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+         * endpoint.
+         * 
+         * <p>An empty list stores none.
+         */
+        public Builder securityQuestions(JsonNullable<? extends List<PublicSecurityQuestion>> securityQuestions) {
+            Utils.checkNotNull(securityQuestions, "securityQuestions");
+            this.securityQuestions = securityQuestions;
+            return this;
+        }
+
+
+        /**
          * Optional client-minted id for this confirm attempt. When present, duplicate submits of the same
          * gesture can be grouped.
          */
@@ -326,6 +543,7 @@ public class OssRegistrationCreate {
 
             return new OssRegistrationCreate(
                 ossMemberStateOfIdentificationCode, publicOssTypeEnum, imported,
+                username, password, securityQuestions,
                 requestId);
         }
 

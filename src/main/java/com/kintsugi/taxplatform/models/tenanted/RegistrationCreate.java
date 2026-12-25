@@ -12,11 +12,13 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.kintsugi.taxplatform.utils.LazySingletonValue;
 import com.kintsugi.taxplatform.utils.Utils;
 import java.lang.Boolean;
+import java.lang.Long;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -174,6 +176,87 @@ public class RegistrationCreate {
     private JsonNullable<String> requestId;
 
     /**
+     * Which taxes a registration account covers.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("taxType")
+    private Optional<? extends PublicTaxTypeEnum> publicTaxTypeEnum;
+
+    /**
+     * Set true to also file the one period before the first filing period of a US registration. Needs
+     * `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice`
+     * says why.
+     * 
+     * <p>The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("createBackFiling")
+    private Optional<Boolean> createBackFiling;
+
+    /**
+     * Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the
+     * calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("periodEndMonth")
+    private JsonNullable<Long> periodEndMonth;
+
+    /**
+     * The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the
+     * organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the
+     * same country and state.
+     * 
+     * <p>An empty value is ignored. An organization with no business details is a 400.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("taxId")
+    private JsonNullable<String> taxId;
+
+    /**
+     * Set true to collect tax now and send the details later. The registration opens in PROCESSING, and
+     * `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with
+     * `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("isPreCollecting")
+    private Optional<Boolean> isPreCollecting;
+
+    /**
+     * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+     * encrypted and write-only: reveal it through the credentials reveal endpoint.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("username")
+    private JsonNullable<String> username;
+
+    /**
+     * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+     * write-only: reveal it through the credentials reveal endpoint.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("password")
+    private JsonNullable<String> password;
+
+    /**
+     * PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept
+     * only where the portal uses a PIN, and ignored elsewhere.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("pin")
+    private JsonNullable<String> pin;
+
+    /**
+     * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+     * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+     * endpoint.
+     * 
+     * <p>An empty list stores none.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("securityQuestions")
+    private JsonNullable<? extends List<PublicSecurityQuestion>> securityQuestions;
+
+    /**
      * Values this jurisdiction requires, such as a portal id or a state account code. Names are camelCase
      * and differ by jurisdiction. A jurisdiction that needs none rejects this field.
      * 
@@ -205,6 +288,15 @@ public class RegistrationCreate {
             @JsonProperty("salesTaxId") JsonNullable<String> salesTaxId,
             @JsonProperty("iorNumber") JsonNullable<String> iorNumber,
             @JsonProperty("requestId") JsonNullable<String> requestId,
+            @JsonProperty("taxType") Optional<? extends PublicTaxTypeEnum> publicTaxTypeEnum,
+            @JsonProperty("createBackFiling") Optional<Boolean> createBackFiling,
+            @JsonProperty("periodEndMonth") JsonNullable<Long> periodEndMonth,
+            @JsonProperty("taxId") JsonNullable<String> taxId,
+            @JsonProperty("isPreCollecting") Optional<Boolean> isPreCollecting,
+            @JsonProperty("username") JsonNullable<String> username,
+            @JsonProperty("password") JsonNullable<String> password,
+            @JsonProperty("pin") JsonNullable<String> pin,
+            @JsonProperty("securityQuestions") JsonNullable<? extends List<PublicSecurityQuestion>> securityQuestions,
             @JsonProperty("jurisdictionSpecificFields") JsonNullable<? extends Map<String, JurisdictionSpecificFields>> jurisdictionSpecificFields) {
         Utils.checkNotNull(countryCode, "countryCode");
         Utils.checkNotNull(stateCode, "stateCode");
@@ -225,6 +317,15 @@ public class RegistrationCreate {
         Utils.checkNotNull(salesTaxId, "salesTaxId");
         Utils.checkNotNull(iorNumber, "iorNumber");
         Utils.checkNotNull(requestId, "requestId");
+        Utils.checkNotNull(publicTaxTypeEnum, "publicTaxTypeEnum");
+        Utils.checkNotNull(createBackFiling, "createBackFiling");
+        Utils.checkNotNull(periodEndMonth, "periodEndMonth");
+        Utils.checkNotNull(taxId, "taxId");
+        Utils.checkNotNull(isPreCollecting, "isPreCollecting");
+        Utils.checkNotNull(username, "username");
+        Utils.checkNotNull(password, "password");
+        Utils.checkNotNull(pin, "pin");
+        Utils.checkNotNull(securityQuestions, "securityQuestions");
         Utils.checkNotNull(jurisdictionSpecificFields, "jurisdictionSpecificFields");
         this.registrationImportType = Builder._SINGLETON_VALUE_RegistrationImportType.value();
         this.countryCode = countryCode;
@@ -246,6 +347,15 @@ public class RegistrationCreate {
         this.salesTaxId = salesTaxId;
         this.iorNumber = iorNumber;
         this.requestId = requestId;
+        this.publicTaxTypeEnum = publicTaxTypeEnum;
+        this.createBackFiling = createBackFiling;
+        this.periodEndMonth = periodEndMonth;
+        this.taxId = taxId;
+        this.isPreCollecting = isPreCollecting;
+        this.username = username;
+        this.password = password;
+        this.pin = pin;
+        this.securityQuestions = securityQuestions;
         this.jurisdictionSpecificFields = jurisdictionSpecificFields;
     }
     
@@ -257,6 +367,9 @@ public class RegistrationCreate {
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), Optional.empty(),
             Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
+            JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
+            JsonNullable.undefined(), Optional.empty(), Optional.empty(),
+            JsonNullable.undefined(), JsonNullable.undefined(), Optional.empty(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined());
     }
@@ -429,6 +542,98 @@ public class RegistrationCreate {
     @JsonIgnore
     public JsonNullable<String> requestId() {
         return requestId;
+    }
+
+    /**
+     * Which taxes a registration account covers.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<PublicTaxTypeEnum> publicTaxTypeEnum() {
+        return (Optional<PublicTaxTypeEnum>) publicTaxTypeEnum;
+    }
+
+    /**
+     * Set true to also file the one period before the first filing period of a US registration. Needs
+     * `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice`
+     * says why.
+     * 
+     * <p>The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`.
+     */
+    @JsonIgnore
+    public Optional<Boolean> createBackFiling() {
+        return createBackFiling;
+    }
+
+    /**
+     * Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the
+     * calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400.
+     */
+    @JsonIgnore
+    public JsonNullable<Long> periodEndMonth() {
+        return periodEndMonth;
+    }
+
+    /**
+     * The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the
+     * organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the
+     * same country and state.
+     * 
+     * <p>An empty value is ignored. An organization with no business details is a 400.
+     */
+    @JsonIgnore
+    public JsonNullable<String> taxId() {
+        return taxId;
+    }
+
+    /**
+     * Set true to collect tax now and send the details later. The registration opens in PROCESSING, and
+     * `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with
+     * `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`.
+     */
+    @JsonIgnore
+    public Optional<Boolean> isPreCollecting() {
+        return isPreCollecting;
+    }
+
+    /**
+     * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+     * encrypted and write-only: reveal it through the credentials reveal endpoint.
+     */
+    @JsonIgnore
+    public JsonNullable<String> username() {
+        return username;
+    }
+
+    /**
+     * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+     * write-only: reveal it through the credentials reveal endpoint.
+     */
+    @JsonIgnore
+    public JsonNullable<String> password() {
+        return password;
+    }
+
+    /**
+     * PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept
+     * only where the portal uses a PIN, and ignored elsewhere.
+     */
+    @JsonIgnore
+    public JsonNullable<String> pin() {
+        return pin;
+    }
+
+    /**
+     * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+     * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+     * endpoint.
+     * 
+     * <p>An empty list stores none.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public JsonNullable<List<PublicSecurityQuestion>> securityQuestions() {
+        return (JsonNullable<List<PublicSecurityQuestion>>) securityQuestions;
     }
 
     /**
@@ -792,6 +997,207 @@ public class RegistrationCreate {
     }
 
     /**
+     * Which taxes a registration account covers.
+     */
+    public RegistrationCreate withPublicTaxTypeEnum(PublicTaxTypeEnum publicTaxTypeEnum) {
+        Utils.checkNotNull(publicTaxTypeEnum, "publicTaxTypeEnum");
+        this.publicTaxTypeEnum = Optional.ofNullable(publicTaxTypeEnum);
+        return this;
+    }
+
+
+    /**
+     * Which taxes a registration account covers.
+     */
+    public RegistrationCreate withPublicTaxTypeEnum(Optional<? extends PublicTaxTypeEnum> publicTaxTypeEnum) {
+        Utils.checkNotNull(publicTaxTypeEnum, "publicTaxTypeEnum");
+        this.publicTaxTypeEnum = publicTaxTypeEnum;
+        return this;
+    }
+
+    /**
+     * Set true to also file the one period before the first filing period of a US registration. Needs
+     * `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice`
+     * says why.
+     * 
+     * <p>The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`.
+     */
+    public RegistrationCreate withCreateBackFiling(boolean createBackFiling) {
+        Utils.checkNotNull(createBackFiling, "createBackFiling");
+        this.createBackFiling = Optional.ofNullable(createBackFiling);
+        return this;
+    }
+
+
+    /**
+     * Set true to also file the one period before the first filing period of a US registration. Needs
+     * `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice`
+     * says why.
+     * 
+     * <p>The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`.
+     */
+    public RegistrationCreate withCreateBackFiling(Optional<Boolean> createBackFiling) {
+        Utils.checkNotNull(createBackFiling, "createBackFiling");
+        this.createBackFiling = createBackFiling;
+        return this;
+    }
+
+    /**
+     * Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the
+     * calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400.
+     */
+    public RegistrationCreate withPeriodEndMonth(long periodEndMonth) {
+        Utils.checkNotNull(periodEndMonth, "periodEndMonth");
+        this.periodEndMonth = JsonNullable.of(periodEndMonth);
+        return this;
+    }
+
+    /**
+     * Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the
+     * calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400.
+     */
+    public RegistrationCreate withPeriodEndMonth(JsonNullable<Long> periodEndMonth) {
+        Utils.checkNotNull(periodEndMonth, "periodEndMonth");
+        this.periodEndMonth = periodEndMonth;
+        return this;
+    }
+
+    /**
+     * The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the
+     * organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the
+     * same country and state.
+     * 
+     * <p>An empty value is ignored. An organization with no business details is a 400.
+     */
+    public RegistrationCreate withTaxId(String taxId) {
+        Utils.checkNotNull(taxId, "taxId");
+        this.taxId = JsonNullable.of(taxId);
+        return this;
+    }
+
+    /**
+     * The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the
+     * organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the
+     * same country and state.
+     * 
+     * <p>An empty value is ignored. An organization with no business details is a 400.
+     */
+    public RegistrationCreate withTaxId(JsonNullable<String> taxId) {
+        Utils.checkNotNull(taxId, "taxId");
+        this.taxId = taxId;
+        return this;
+    }
+
+    /**
+     * Set true to collect tax now and send the details later. The registration opens in PROCESSING, and
+     * `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with
+     * `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`.
+     */
+    public RegistrationCreate withIsPreCollecting(boolean isPreCollecting) {
+        Utils.checkNotNull(isPreCollecting, "isPreCollecting");
+        this.isPreCollecting = Optional.ofNullable(isPreCollecting);
+        return this;
+    }
+
+
+    /**
+     * Set true to collect tax now and send the details later. The registration opens in PROCESSING, and
+     * `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with
+     * `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`.
+     */
+    public RegistrationCreate withIsPreCollecting(Optional<Boolean> isPreCollecting) {
+        Utils.checkNotNull(isPreCollecting, "isPreCollecting");
+        this.isPreCollecting = isPreCollecting;
+        return this;
+    }
+
+    /**
+     * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+     * encrypted and write-only: reveal it through the credentials reveal endpoint.
+     */
+    public RegistrationCreate withUsername(String username) {
+        Utils.checkNotNull(username, "username");
+        this.username = JsonNullable.of(username);
+        return this;
+    }
+
+    /**
+     * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+     * encrypted and write-only: reveal it through the credentials reveal endpoint.
+     */
+    public RegistrationCreate withUsername(JsonNullable<String> username) {
+        Utils.checkNotNull(username, "username");
+        this.username = username;
+        return this;
+    }
+
+    /**
+     * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+     * write-only: reveal it through the credentials reveal endpoint.
+     */
+    public RegistrationCreate withPassword(String password) {
+        Utils.checkNotNull(password, "password");
+        this.password = JsonNullable.of(password);
+        return this;
+    }
+
+    /**
+     * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+     * write-only: reveal it through the credentials reveal endpoint.
+     */
+    public RegistrationCreate withPassword(JsonNullable<String> password) {
+        Utils.checkNotNull(password, "password");
+        this.password = password;
+        return this;
+    }
+
+    /**
+     * PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept
+     * only where the portal uses a PIN, and ignored elsewhere.
+     */
+    public RegistrationCreate withPin(String pin) {
+        Utils.checkNotNull(pin, "pin");
+        this.pin = JsonNullable.of(pin);
+        return this;
+    }
+
+    /**
+     * PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept
+     * only where the portal uses a PIN, and ignored elsewhere.
+     */
+    public RegistrationCreate withPin(JsonNullable<String> pin) {
+        Utils.checkNotNull(pin, "pin");
+        this.pin = pin;
+        return this;
+    }
+
+    /**
+     * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+     * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+     * endpoint.
+     * 
+     * <p>An empty list stores none.
+     */
+    public RegistrationCreate withSecurityQuestions(List<PublicSecurityQuestion> securityQuestions) {
+        Utils.checkNotNull(securityQuestions, "securityQuestions");
+        this.securityQuestions = JsonNullable.of(securityQuestions);
+        return this;
+    }
+
+    /**
+     * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+     * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+     * endpoint.
+     * 
+     * <p>An empty list stores none.
+     */
+    public RegistrationCreate withSecurityQuestions(JsonNullable<? extends List<PublicSecurityQuestion>> securityQuestions) {
+        Utils.checkNotNull(securityQuestions, "securityQuestions");
+        this.securityQuestions = securityQuestions;
+        return this;
+    }
+
+    /**
      * Values this jurisdiction requires, such as a portal id or a state account code. Names are camelCase
      * and differ by jurisdiction. A jurisdiction that needs none rejects this field.
      * 
@@ -847,6 +1253,15 @@ public class RegistrationCreate {
             Utils.enhancedDeepEquals(this.salesTaxId, other.salesTaxId) &&
             Utils.enhancedDeepEquals(this.iorNumber, other.iorNumber) &&
             Utils.enhancedDeepEquals(this.requestId, other.requestId) &&
+            Utils.enhancedDeepEquals(this.publicTaxTypeEnum, other.publicTaxTypeEnum) &&
+            Utils.enhancedDeepEquals(this.createBackFiling, other.createBackFiling) &&
+            Utils.enhancedDeepEquals(this.periodEndMonth, other.periodEndMonth) &&
+            Utils.enhancedDeepEquals(this.taxId, other.taxId) &&
+            Utils.enhancedDeepEquals(this.isPreCollecting, other.isPreCollecting) &&
+            Utils.enhancedDeepEquals(this.username, other.username) &&
+            Utils.enhancedDeepEquals(this.password, other.password) &&
+            Utils.enhancedDeepEquals(this.pin, other.pin) &&
+            Utils.enhancedDeepEquals(this.securityQuestions, other.securityQuestions) &&
             Utils.enhancedDeepEquals(this.jurisdictionSpecificFields, other.jurisdictionSpecificFields);
     }
     
@@ -859,7 +1274,10 @@ public class RegistrationCreate {
             registrationCompleted, deregistrationRequested, deregistrationCompleted,
             autoRegistered, doNotFile, registrationsRegime,
             changeRegimeStatus, comment, salesTaxId,
-            iorNumber, requestId, jurisdictionSpecificFields);
+            iorNumber, requestId, publicTaxTypeEnum,
+            createBackFiling, periodEndMonth, taxId,
+            isPreCollecting, username, password,
+            pin, securityQuestions, jurisdictionSpecificFields);
     }
     
     @Override
@@ -885,6 +1303,15 @@ public class RegistrationCreate {
                 "salesTaxId", salesTaxId,
                 "iorNumber", iorNumber,
                 "requestId", requestId,
+                "publicTaxTypeEnum", publicTaxTypeEnum,
+                "createBackFiling", createBackFiling,
+                "periodEndMonth", periodEndMonth,
+                "taxId", taxId,
+                "isPreCollecting", isPreCollecting,
+                "username", username,
+                "password", password,
+                "pin", pin,
+                "securityQuestions", securityQuestions,
                 "jurisdictionSpecificFields", jurisdictionSpecificFields);
     }
 
@@ -928,6 +1355,24 @@ public class RegistrationCreate {
         private JsonNullable<String> iorNumber = JsonNullable.undefined();
 
         private JsonNullable<String> requestId = JsonNullable.undefined();
+
+        private Optional<? extends PublicTaxTypeEnum> publicTaxTypeEnum = Optional.empty();
+
+        private Optional<Boolean> createBackFiling;
+
+        private JsonNullable<Long> periodEndMonth = JsonNullable.undefined();
+
+        private JsonNullable<String> taxId = JsonNullable.undefined();
+
+        private Optional<Boolean> isPreCollecting;
+
+        private JsonNullable<String> username = JsonNullable.undefined();
+
+        private JsonNullable<String> password = JsonNullable.undefined();
+
+        private JsonNullable<String> pin = JsonNullable.undefined();
+
+        private JsonNullable<? extends List<PublicSecurityQuestion>> securityQuestions = JsonNullable.undefined();
 
         private JsonNullable<? extends Map<String, JurisdictionSpecificFields>> jurisdictionSpecificFields = JsonNullable.undefined();
 
@@ -1296,6 +1741,213 @@ public class RegistrationCreate {
 
 
         /**
+         * Which taxes a registration account covers.
+         */
+        public Builder publicTaxTypeEnum(PublicTaxTypeEnum publicTaxTypeEnum) {
+            Utils.checkNotNull(publicTaxTypeEnum, "publicTaxTypeEnum");
+            this.publicTaxTypeEnum = Optional.ofNullable(publicTaxTypeEnum);
+            return this;
+        }
+
+        /**
+         * Which taxes a registration account covers.
+         */
+        public Builder publicTaxTypeEnum(Optional<? extends PublicTaxTypeEnum> publicTaxTypeEnum) {
+            Utils.checkNotNull(publicTaxTypeEnum, "publicTaxTypeEnum");
+            this.publicTaxTypeEnum = publicTaxTypeEnum;
+            return this;
+        }
+
+
+        /**
+         * Set true to also file the one period before the first filing period of a US registration. Needs
+         * `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice`
+         * says why.
+         * 
+         * <p>The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`.
+         */
+        public Builder createBackFiling(boolean createBackFiling) {
+            Utils.checkNotNull(createBackFiling, "createBackFiling");
+            this.createBackFiling = Optional.ofNullable(createBackFiling);
+            return this;
+        }
+
+        /**
+         * Set true to also file the one period before the first filing period of a US registration. Needs
+         * `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice`
+         * says why.
+         * 
+         * <p>The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`.
+         */
+        public Builder createBackFiling(Optional<Boolean> createBackFiling) {
+            Utils.checkNotNull(createBackFiling, "createBackFiling");
+            this.createBackFiling = createBackFiling;
+            return this;
+        }
+
+
+        /**
+         * Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the
+         * calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400.
+         */
+        public Builder periodEndMonth(long periodEndMonth) {
+            Utils.checkNotNull(periodEndMonth, "periodEndMonth");
+            this.periodEndMonth = JsonNullable.of(periodEndMonth);
+            return this;
+        }
+
+        /**
+         * Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the
+         * calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400.
+         */
+        public Builder periodEndMonth(JsonNullable<Long> periodEndMonth) {
+            Utils.checkNotNull(periodEndMonth, "periodEndMonth");
+            this.periodEndMonth = periodEndMonth;
+            return this;
+        }
+
+
+        /**
+         * The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the
+         * organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the
+         * same country and state.
+         * 
+         * <p>An empty value is ignored. An organization with no business details is a 400.
+         */
+        public Builder taxId(String taxId) {
+            Utils.checkNotNull(taxId, "taxId");
+            this.taxId = JsonNullable.of(taxId);
+            return this;
+        }
+
+        /**
+         * The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the
+         * organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the
+         * same country and state.
+         * 
+         * <p>An empty value is ignored. An organization with no business details is a 400.
+         */
+        public Builder taxId(JsonNullable<String> taxId) {
+            Utils.checkNotNull(taxId, "taxId");
+            this.taxId = taxId;
+            return this;
+        }
+
+
+        /**
+         * Set true to collect tax now and send the details later. The registration opens in PROCESSING, and
+         * `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with
+         * `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`.
+         */
+        public Builder isPreCollecting(boolean isPreCollecting) {
+            Utils.checkNotNull(isPreCollecting, "isPreCollecting");
+            this.isPreCollecting = Optional.ofNullable(isPreCollecting);
+            return this;
+        }
+
+        /**
+         * Set true to collect tax now and send the details later. The registration opens in PROCESSING, and
+         * `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with
+         * `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`.
+         */
+        public Builder isPreCollecting(Optional<Boolean> isPreCollecting) {
+            Utils.checkNotNull(isPreCollecting, "isPreCollecting");
+            this.isPreCollecting = isPreCollecting;
+            return this;
+        }
+
+
+        /**
+         * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+         * encrypted and write-only: reveal it through the credentials reveal endpoint.
+         */
+        public Builder username(String username) {
+            Utils.checkNotNull(username, "username");
+            this.username = JsonNullable.of(username);
+            return this;
+        }
+
+        /**
+         * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored
+         * encrypted and write-only: reveal it through the credentials reveal endpoint.
+         */
+        public Builder username(JsonNullable<String> username) {
+            Utils.checkNotNull(username, "username");
+            this.username = username;
+            return this;
+        }
+
+
+        /**
+         * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+         * write-only: reveal it through the credentials reveal endpoint.
+         */
+        public Builder password(String password) {
+            Utils.checkNotNull(password, "password");
+            this.password = JsonNullable.of(password);
+            return this;
+        }
+
+        /**
+         * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and
+         * write-only: reveal it through the credentials reveal endpoint.
+         */
+        public Builder password(JsonNullable<String> password) {
+            Utils.checkNotNull(password, "password");
+            this.password = password;
+            return this;
+        }
+
+
+        /**
+         * PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept
+         * only where the portal uses a PIN, and ignored elsewhere.
+         */
+        public Builder pin(String pin) {
+            Utils.checkNotNull(pin, "pin");
+            this.pin = JsonNullable.of(pin);
+            return this;
+        }
+
+        /**
+         * PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept
+         * only where the portal uses a PIN, and ignored elsewhere.
+         */
+        public Builder pin(JsonNullable<String> pin) {
+            Utils.checkNotNull(pin, "pin");
+            this.pin = pin;
+            return this;
+        }
+
+
+        /**
+         * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+         * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+         * endpoint.
+         * 
+         * <p>An empty list stores none.
+         */
+        public Builder securityQuestions(List<PublicSecurityQuestion> securityQuestions) {
+            Utils.checkNotNull(securityQuestions, "securityQuestions");
+            this.securityQuestions = JsonNullable.of(securityQuestions);
+            return this;
+        }
+
+        /**
+         * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to
+         * 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal
+         * endpoint.
+         * 
+         * <p>An empty list stores none.
+         */
+        public Builder securityQuestions(JsonNullable<? extends List<PublicSecurityQuestion>> securityQuestions) {
+            Utils.checkNotNull(securityQuestions, "securityQuestions");
+            this.securityQuestions = securityQuestions;
+            return this;
+        }
+
+
+        /**
          * Values this jurisdiction requires, such as a portal id or a state account code. Names are camelCase
          * and differ by jurisdiction. A jurisdiction that needs none rejects this field.
          * 
@@ -1328,6 +1980,12 @@ public class RegistrationCreate {
             if (doNotFile == null) {
                 doNotFile = _SINGLETON_VALUE_DoNotFile.value();
             }
+            if (createBackFiling == null) {
+                createBackFiling = _SINGLETON_VALUE_CreateBackFiling.value();
+            }
+            if (isPreCollecting == null) {
+                isPreCollecting = _SINGLETON_VALUE_IsPreCollecting.value();
+            }
 
             return new RegistrationCreate(
                 countryCode, stateCode, stateName,
@@ -1336,7 +1994,10 @@ public class RegistrationCreate {
                 deregistrationRequested, deregistrationCompleted, autoRegistered,
                 doNotFile, registrationsRegime, changeRegimeStatus,
                 comment, salesTaxId, iorNumber,
-                requestId, jurisdictionSpecificFields);
+                requestId, publicTaxTypeEnum, createBackFiling,
+                periodEndMonth, taxId, isPreCollecting,
+                username, password, pin,
+                securityQuestions, jurisdictionSpecificFields);
         }
 
 
@@ -1355,6 +2016,18 @@ public class RegistrationCreate {
         private static final LazySingletonValue<Optional<Boolean>> _SINGLETON_VALUE_DoNotFile =
                 new LazySingletonValue<>(
                         "doNotFile",
+                        "false",
+                        new TypeReference<Optional<Boolean>>() {});
+
+        private static final LazySingletonValue<Optional<Boolean>> _SINGLETON_VALUE_CreateBackFiling =
+                new LazySingletonValue<>(
+                        "createBackFiling",
+                        "false",
+                        new TypeReference<Optional<Boolean>>() {});
+
+        private static final LazySingletonValue<Optional<Boolean>> _SINGLETON_VALUE_IsPreCollecting =
+                new LazySingletonValue<>(
+                        "isPreCollecting",
                         "false",
                         new TypeReference<Optional<Boolean>>() {});
     }

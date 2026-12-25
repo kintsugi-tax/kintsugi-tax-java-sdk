@@ -111,7 +111,7 @@ public class Application {
 
         CreateExemptionV1ExemptionsPostResponse res = sdk.exemptions().create()
                 .xOrganizationId("org_12345")
-                .exemptionCreate(ExemptionCreate.builder()
+                .v1ExemptionCreate(V1ExemptionCreate.builder()
                     .exemptionType(ExemptionType.WHOLESALE)
                     .startDate(LocalDate.parse("2024-01-01"))
                     .customerId("cust_001")
@@ -135,10 +135,10 @@ public class Application {
 
 ### Parameters
 
-| Parameter                                                     | Type                                                          | Required                                                      | Description                                                   | Example                                                       |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-| `xOrganizationId`                                             | *Optional\<String>*                                           | :heavy_check_mark:                                            | The unique identifier for the organization making the request | org_12345                                                     |
-| `exemptionCreate`                                             | [ExemptionCreate](../../models/components/ExemptionCreate.md) | :heavy_check_mark:                                            | N/A                                                           |                                                               |
+| Parameter                                                         | Type                                                              | Required                                                          | Description                                                       | Example                                                           |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `xOrganizationId`                                                 | *Optional\<String>*                                               | :heavy_check_mark:                                                | The unique identifier for the organization making the request     | org_12345                                                         |
+| `v1ExemptionCreate`                                               | [V1ExemptionCreate](../../models/components/V1ExemptionCreate.md) | :heavy_check_mark:                                                | N/A                                                               |                                                                   |
 
 ### Response
 

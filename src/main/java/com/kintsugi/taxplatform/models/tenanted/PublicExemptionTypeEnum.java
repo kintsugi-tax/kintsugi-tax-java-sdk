@@ -13,17 +13,19 @@ import java.util.Optional;
  * 
  * <p>Scope of the exemption certificate.
  * 
- * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
- * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
- * rules. ``PARTIAL`` is a customer exemption for a named certificate form
- * that reduces tax rather than removing it.
+ * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+ * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+ * tax from a named form. California MPU types are Regular or Blanket.
  */
 public enum PublicExemptionTypeEnum {
     CUSTOMER("customer"),
     WHOLESALE("wholesale"),
     TRANSACTION("transaction"),
     REVERSE_CHARGE("reverse_charge"),
-    PARTIAL("partial");
+    PARTIAL("partial"),
+    MPU_REGULAR_LONG_TERM_PURCHASE("mpu_regular_long_term_purchase"),
+    MPU_REGULAR_ONE_TIME_PURCHASE("mpu_regular_one_time_purchase"),
+    MPU_BLANKET("mpu_blanket");
 
     @JsonValue
     private final String value;

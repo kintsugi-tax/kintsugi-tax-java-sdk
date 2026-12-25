@@ -376,7 +376,7 @@ public class Application {
 
 ## approveFilingV1FilingsFilingIdApprovePut
 
-Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the request.
+Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated; retry the request.
 
 ### Example Usage
 

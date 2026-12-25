@@ -2,11 +2,11 @@ openapi: 3.1.0
 info:
   title: Kintsugi Customer and Tenanted APIs
   version: "1.0.0"
-  x-spec-synced-at: "2026-12-22T00:02:30.134Z"
+  x-spec-synced-at: "2026-12-25T00:02:25.759Z"
   description: |-
     Publicly documented Kintsugi Customer API and Tenanted API operations. Customer operations follow developer-docs openapi/customer-endpoints.json. Tenanted operations follow openapi/tenanted-endpoints.json after excluding partner-only operations. Do not edit by hand.
   x-spec-source: committed openapi-tenanted-2026-12-12.json
-  x-spec-checked-at: "2026-12-22T00:02:30.134Z"
+  x-spec-checked-at: "2026-12-25T00:02:25.759Z"
 paths:
   /v1/address_validation/search:
     post:
@@ -1149,7 +1149,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/v1_ExemptionCreate'
+              $ref: '#/components/schemas/v1_V1ExemptionCreate'
             example:
               exemption_type: wholesale
               jurisdiction: CA
@@ -1725,6 +1725,7 @@ paths:
                     payment_confirmation_id: PC987654321
                     id: file_ABC123XYZ789
                     registration_id: regs_12345ABCDE
+                    filing_website_url: https://onlineservices.cdtfa.ca.gov/_/
                   - status: FILING
                     start_date: "2024-07-01"
                     end_date: "2024-09-30"
@@ -1747,6 +1748,7 @@ paths:
                     tax_remitted: "0.00"
                     id: file_DEF456UVW321
                     registration_id: regs_67890VWXYZ
+                    filing_website_url: https://www.tax.ny.gov/
                 total: 2
                 page: 1
                 size: 50
@@ -1987,6 +1989,7 @@ paths:
                     tax_remitted: "100.00"
                     id: file_12345
                     registration_id: regs_12345
+                    filing_website_url: https://floridarevenue.com/taxes/eservices/
                 total: 1
                 page: 1
                 size: 50
@@ -2076,9 +2079,9 @@ paths:
                 end_date: "2023-12-31"
                 due_date: "2024-01-20"
                 is_manual: true
-                state_code: XX
-                state_name: Dummy State
-                country_code: XY
+                state_code: TX
+                state_name: Texas
+                country_code: US
                 auto_approved: false
                 amount_calculated: "1000.00"
                 amount_adjusted: "50.00"
@@ -2096,8 +2099,9 @@ paths:
                 payment_confirmation_id: dummy_payment_id_456
                 id: file_dummy_id_789
                 registration_id: regs_dummy_id_101
-                can_file: true
                 credits_utilized: "10.00"
+                organization_id: orgn_dummy_id_112
+                filing_website_url: https://security.app.cpa.state.tx.us/public/login
         "401":
           description: Unauthenticated request.
           content:
@@ -2144,7 +2148,7 @@ paths:
       tags:
         - Filings
       summary: Approve filing
-      description: Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the request.
+      description: Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated; retry the request.
       operationId: approve_filing_v1_filings__filing_id__approve_put
       security:
         - v1_APIKeyHeader: []
@@ -2182,7 +2186,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/v1_FilingRead'
         "409":
-          description: The filing is being recalculated. Retry the request.
+          description: The filing is being recalculated or updated. Retry the request.
           content:
             application/json:
               example:
@@ -2536,6 +2540,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/v1_PhysicalNexusRead'
               example:
+                id: phys_ABC123DEF456
                 country_code: US
                 state_code: CA
                 start_date: "2024-01-01"
@@ -2757,12 +2762,13 @@ paths:
               postal_code: "94102"
       responses:
         "200":
-          description: Successfully created physical nexus
+          description: Successfully updated physical nexus
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/v1_PhysicalNexusRead'
               example:
+                id: phys_ABC123DEF456
                 country_code: US
                 state_code: CA
                 start_date: "2024-01-01"
@@ -3610,6 +3616,9 @@ paths:
                     imported: true
                     sales_tax_id: ST-12345
                     id: regs_XYZ123
+                    filing_days: 15
+                    registration_type: OTHER
+                    filing_website_url: https://onlineservices.cdtfa.ca.gov/_/
                     password_encrypted: '************'
                     has_all_credentials: true
                   - registration_email: support@company.com
@@ -3626,6 +3635,9 @@ paths:
                     vda: true
                     imported: false
                     id: regs_ABC789
+                    filing_days: 15
+                    registration_type: OTHER
+                    filing_website_url: https://www.tax.ny.gov/
                     has_all_credentials: false
                 total: 2
                 page: 1
@@ -4731,6 +4743,9 @@ paths:
                 amount_fees: "100.00"
                 vda: false
                 id: regs_shaGJSHHr4YXg
+                filing_days: 15
+                registration_type: OTHER
+                filing_website_url: https://atap.arkansas.gov/_/
         "401":
           description: Unauthenticated request.
           content:
@@ -4932,6 +4947,9 @@ paths:
                 amount_fees: "100.00"
                 vda: false
                 id: regs_shaGJSHHr4YXg
+                filing_days: 15
+                registration_type: OTHER
+                filing_website_url: https://atap.arkansas.gov/_/
         "401":
           description: Unauthenticated request.
           content:
@@ -5057,6 +5075,9 @@ paths:
                 amount_fees: "100.00"
                 vda: false
                 id: regs_shaGJSHHr4YXg
+                filing_days: 15
+                registration_type: OTHER
+                filing_website_url: https://atap.arkansas.gov/_/
         "401":
           description: Unauthenticated request.
           content:
@@ -5207,6 +5228,9 @@ paths:
                 amount_fees: "100.00"
                 vda: false
                 id: regs_shaGJSHHr4YXg
+                filing_days: 15
+                registration_type: OTHER
+                filing_website_url: https://atap.arkansas.gov/_/
         "401":
           description: Unauthenticated request.
           content:
@@ -10939,6 +10963,7 @@ paths:
             example:
               exemptionType: customer
               certificateType: certificate type
+              jurisdictionUsePercent: "25.00"
               startDate: "2026-01-01"
               endDate: "2026-12-31"
               countryCode: US
@@ -10965,6 +10990,7 @@ paths:
                 transactionId: tran_2mNpQr7Ls8f3k
                 exemptionType: customer
                 certificateType: certificate type
+                jurisdictionUsePercent: "25.00"
                 status: ACTIVE
                 countryCode: US
                 jurisdiction: CA
@@ -11296,6 +11322,7 @@ paths:
                     transactionId: tran_2mNpQr7Ls8f3k
                     exemptionType: customer
                     certificateType: certificate type
+                    jurisdictionUsePercent: "25.00"
                     status: ACTIVE
                     countryCode: US
                     jurisdiction: CA
@@ -11486,6 +11513,7 @@ paths:
                 transactionId: tran_2mNpQr7Ls8f3k
                 exemptionType: customer
                 certificateType: certificate type
+                jurisdictionUsePercent: "25.00"
                 status: ACTIVE
                 countryCode: US
                 jurisdiction: CA
@@ -11577,7 +11605,7 @@ paths:
     patch:
       operationId: update_exemption_exemptions__exemption_id__patch
       summary: Update an exemption
-      description: 'Update an exemption in the resolved organization. Only the fields you send are applied; send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.'
+      description: 'Update an exemption in the resolved organization. Only the fields you send are applied, except `status` and `endDate`, which can also follow from other changes (see each field); send `endDate`, `fein` or `salesTaxId` as `null` to clear it. A Regular long-term MPU exemption cannot clear `endDate`. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. Sending `reseller` as `true` on an ACTIVE exemption marks its customer a reseller, which can change the `exemptionType` of this and the customer''s other active exemptions to `wholesale`. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.'
       tags:
         - Exemptions
       security:
@@ -11675,6 +11703,7 @@ paths:
                 transactionId: tran_2mNpQr7Ls8f3k
                 exemptionType: customer
                 certificateType: certificate type
+                jurisdictionUsePercent: "25.00"
                 status: ACTIVE
                 countryCode: US
                 jurisdiction: CA
@@ -12608,6 +12637,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12645,6 +12675,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12930,6 +12961,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -12967,6 +12999,7 @@ paths:
                                 calculated: true
                                 lineNumber: "123456789"
                                 column: NET
+                                valueText: value text
                             note: Reviewed and approved.
                         summary:
                           totalOutputVat: "10.00"
@@ -13715,6 +13748,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -13752,6 +13786,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -13845,7 +13880,7 @@ paths:
       description: |-
         Approve a filing, moving it into the FILING lifecycle and locking its transactions. Requires an ADMIN or OWNER credential; send an `Organization-Id`, `Connection-Id` or `Entity-Id` selector to say which organization it belongs to. Approving a BACK_FILING with published terms requires `backFilingTermsId`. Pass `autoFile: true` to also turn on the organization's auto-file setting as part of the approval (applied only after it succeeds); omit it to leave the setting unchanged.
 
-        Approving a filing that is not UNFILED or PAUSED is a no-op and returns the filing unchanged. Returns 404 if the filing does not exist or belongs to an organization your credential cannot access, 403 if its jurisdiction is not enabled, 403 PLAN_UPGRADE_REQUIRED when the organization is on a free plan, 403 FORBIDDEN when the organization's plan does not include managed filings, 409 `conflict` if a filing already exists for the period, and 409 `recalculation_in_progress` while the filing is being recalculated; retry that one after a moment.
+        Approving a filing that is not UNFILED or PAUSED is a no-op and returns the filing unchanged. Returns 404 if the filing does not exist or belongs to an organization your credential cannot access, 403 if its jurisdiction is not enabled, 403 PLAN_UPGRADE_REQUIRED when the organization is on a free plan, 403 FORBIDDEN when the organization's plan does not include managed filings, 409 `conflict` if a filing already exists for the period, and 409 `recalculation_in_progress` while the filing is being recalculated or updated; retry that one after a moment.
       tags:
         - Filings
       security:
@@ -14044,6 +14079,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -14081,6 +14117,7 @@ paths:
                             calculated: true
                             lineNumber: "123456789"
                             column: NET
+                            valueText: value text
                         note: Reviewed and approved.
                     summary:
                       totalOutputVat: "10.00"
@@ -19335,6 +19372,8 @@ paths:
 
         Use `POST /registration-preflights` first to see whether an existing registration would cover it
 
+        A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`, `securityQuestions`, and on REGULAR a `pin`. They are write-only. Sending a value in any of them needs the access that `PATCH /registrations/{registrationId}/credentials` needs, else 403 FORBIDDEN. A `null`, or an empty `securityQuestions` list, stores nothing and needs no extra access
+
         An SST registration is write-only on this surface. It records the organization's Streamlined Sales Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET /registrations/{registrationId}` or the list
       tags:
         - Registrations
@@ -19427,6 +19466,17 @@ paths:
               salesTaxId: 123-456789
               iorNumber: "123456789"
               requestId: req_2mNpQr7Ls8f3k
+              taxType: SALES_TAX
+              createBackFiling: false
+              periodEndMonth: 2
+              taxId: 12-3456789
+              isPreCollecting: false
+              username: Jane Doe
+              password: '********'
+              pin: pin
+              securityQuestions:
+                - question: What was the name of your first pet?
+                  answer: Rex
               jurisdictionSpecificFields:
                 businessName: Example Inc
                 registrationType: SALES_TAX
@@ -19437,9 +19487,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/tenanted_Registration'
+                $ref: '#/components/schemas/tenanted_RegistrationCreateResult'
               example:
-                id: regs_2mNpQr7Ls8f3k
+                id: 3f6c2b1e-8a4d-4c2e-9b1f-2d7e5a6c9f10
                 organizationId: orgn_2mNpQr7Ls8f3k
                 organizationName: Acme Corp
                 countryCode: US
@@ -19481,6 +19531,7 @@ paths:
                 autoRegistered: false
                 registrationExecutedBy: KINTSUGI
                 filingExecutedBy: KINTSUGI
+                backFilingNotice: back filing notice
         "400":
           description: The request was invalid.
           content:
@@ -19547,6 +19598,18 @@ paths:
                 message: The request could not be validated.
                 requestId: req_8f3k2mNpQr7Ls
                 errors: []
+        "503":
+          description: A service this request depends on was unavailable. Retry the request.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying.
+              required: true
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tenanted_ErrorEnvelope'
       x-speakeasy-group: tenanted.registrations
   /registrations/{registration_id}:
     get:
@@ -22385,6 +22448,7 @@ paths:
               requiresExemption:
                 exemptionType: customer
                 certificateType: certificate type
+                jurisdictionUsePercent: "25.00"
                 startDate: "2026-01-01"
                 endDate: "2026-12-31"
                 countryCode: US
@@ -25116,7 +25180,7 @@ components:
         - detail
       x-speakeasy-name-override: backend__src__exemptions__responses__ValidationErrorResponse
       x-speakeasy-model-namespace: v1
-    v1_ExemptionCreate:
+    v1_V1ExemptionCreate:
       type: object
       properties:
         exemption_type:
@@ -25178,7 +25242,7 @@ components:
             - type: "null"
           title: Certificate Type
           description: Partial-exemption certificate form code. Required when exemption_type is partial; must be absent otherwise.
-      title: ExemptionCreate
+      title: V1ExemptionCreate
       required:
         - exemption_type
         - start_date
@@ -25186,7 +25250,8 @@ components:
         - FEIN
         - sales_tax_id
         - status
-      x-speakeasy-name-override: ExemptionCreate
+      description: '``POST /v1/exemptions`` body. MPU writes stay on the tenanted API.'
+      x-speakeasy-name-override: V1ExemptionCreate
       x-speakeasy-model-namespace: v1
     v1_backend__src__exemptions__serializers__ExemptionRead:
       type: object
@@ -39685,7 +39750,7 @@ components:
           deprecated: true
         exemption_type:
           $ref: '#/components/schemas/v1_ExemptionType'
-          description: Type of exemption. `partial` is not accepted here because it needs a certificate form; add partial exemptions to the customer instead.
+          description: Type of exemption. `partial` and the MPU types `mpu_regular_long_term_purchase`, `mpu_regular_one_time_purchase`, and `mpu_blanket` are not accepted here. Partial needs a certificate form. Regular MPU types need `jurisdictionUsePercent`. Create those exemptions on the tenanted exemptions API instead.
         start_date:
           type: string
           title: Start Date
@@ -40815,6 +40880,9 @@ components:
         - transaction
         - reverse_charge
         - partial
+        - mpu_regular_long_term_purchase
+        - mpu_regular_one_time_purchase
+        - mpu_blanket
       x-speakeasy-name-override: ExemptionType
       x-speakeasy-model-namespace: v1
     v1_ExemptionStatus:
@@ -44519,6 +44587,11 @@ components:
             - type: string
             - type: "null"
           title: External Friendly Id
+        customer_group_id:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Customer Group Id
       title: TransactionImportCustomer
       x-speakeasy-name-override: TransactionImportCustomer
       x-speakeasy-model-namespace: v1
@@ -44673,6 +44746,9 @@ components:
         - CUSTOMER
         - WHOLESALE
         - PARTIAL_CERTIFICATE
+        - MPU_REGULAR_LONG_TERM_PURCHASE
+        - MPU_REGULAR_ONE_TIME_PURCHASE
+        - MPU_BLANKET
         - REGION
         - REVERSE_CHARGE
         - ZERO_RATE_TAX
@@ -46823,6 +46899,15 @@ components:
             - type: "null"
           title: Certificatetype
           description: Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Omit it for every other type.
+        jurisdictionUsePercent:
+          anyOf:
+            - type: string
+              examples:
+                - "25.00"
+              description: In-jurisdiction use share percent as a fixed-point string, greater than 0 and less than 100.
+            - type: "null"
+          title: Jurisdictionusepercent
+          description: In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Required for Regular MPU types; omit for Blanket and non-MPU.
         startDate:
           type: string
           examples:
@@ -46858,7 +46943,7 @@ components:
         reseller:
           type: boolean
           title: Reseller
-          description: Whether the exemption is claimed on the basis of resale.
+          description: Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
           default: false
         fein:
           anyOf:
@@ -46892,7 +46977,7 @@ components:
             - type: string
             - type: "null"
           title: Transactionid
-          description: Transaction to apply the exemption to. Must belong to the resolved organization; one that does not returns 400. Omit it to exempt the customer's transactions generally.
+          description: Transaction to apply the exemption to. Must be in the resolved organization, or the request returns 400. Omit it to exempt the customer's transactions generally. For `mpu_regular_one_time_purchase`, send this customer's California sale in the exemption dates, or omit it to use the first unnamed one.
       title: ExemptionCreate
       required:
         - exemptionType
@@ -46931,7 +47016,7 @@ components:
             - type: string
             - type: "null"
           title: Transactionid
-          description: Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them.
+          description: Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the customer's first committed California digital sale that no other one-time certificate names.
         exemptionType:
           $ref: '#/components/schemas/tenanted_PublicExemptionTypeEnum'
           description: What the exemption applies to.
@@ -46941,6 +47026,15 @@ components:
             - type: "null"
           title: Certificatetype
           description: Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Null for every other exemption type.
+        jurisdictionUsePercent:
+          anyOf:
+            - type: string
+              examples:
+                - "25.00"
+              description: In-jurisdiction use share percent as a fixed-point string, greater than 0 and less than 100.
+            - type: "null"
+          title: Jurisdictionusepercent
+          description: In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Null for Blanket and non-MPU.
         status:
           $ref: '#/components/schemas/tenanted_PublicExemptionStatusEnum'
           description: Lifecycle status. Only ACTIVE exemptions are applied by tax calculation; the others are retained for reporting.
@@ -47119,7 +47213,7 @@ components:
         reseller:
           type: boolean
           title: Reseller
-          description: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace.
+          description: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`.
         fein:
           anyOf:
             - type: string
@@ -47139,7 +47233,7 @@ components:
         status:
           $ref: '#/components/schemas/tenanted_PublicExemptionWriteStatusEnum'
           title: Status
-          description: Lifecycle status to move the exemption to. Only ACTIVE exemptions are applied by tax calculation. Omit to leave unchanged. Deactivating closes the exemption's date window (see `endDate`), so later sales are no longer exempt, while sales dated up to the end date keep their treatment.
+          description: Lifecycle status to set. Only ACTIVE exemptions apply in tax calculation. Omit to keep it, but a date edit that puts an EXPIRED or not-yet-started INACTIVE exemption in force today (UTC) makes it ACTIVE. Deactivating closes the date window (see `endDate`), so later sales are not exempt.
         requestId:
           anyOf:
             - type: string
@@ -47148,11 +47242,11 @@ components:
           description: Optional client-minted id for this confirm attempt. When present, duplicate submits of the same gesture can be grouped.
       title: ExemptionUpdate
       description: |-
-        Fields accepted when updating an exemption. Send only what you change.
+        Fields accepted when updating an exemption.
 
-        Omitted fields are unchanged. `null` clears only `endDate`, `fein` and
-        `salesTaxId`; `null` on any other field is a 422. A partial exemption's
-        `certificateType` cannot change; create a new exemption instead.
+        Omitted fields are unchanged, except `status` and `endDate` (see each). `null`
+        clears only `endDate`, `fein` and `salesTaxId`; on any other field it is a 422.
+        A partial exemption's `certificateType` cannot change; create a new one instead.
       x-speakeasy-name-override: ExemptionUpdate
       x-speakeasy-model-namespace: tenanted
     tenanted_Body_upload_exemption_certificate_exemptions__exemption_id__certificates_post:
@@ -49869,6 +49963,67 @@ components:
             - type: "null"
           title: Requestid
           description: Optional client-minted id for this confirm attempt. When present, duplicate submits of the same gesture can be grouped.
+        taxType:
+          $ref: '#/components/schemas/tenanted_PublicTaxTypeEnum'
+          description: 'Which taxes the registration account covers. Defaults to SALES_TAX. A tax type the jurisdiction does not offer is a 400 `invalid_request`. RETAIL_DELIVERY_FEE follows the sales tax registration: a sign-in, `taxId`, `periodEndMonth` or back filing with it is a 422, and `isPreCollecting` is a 400.'
+          default: SALES_TAX
+        createBackFiling:
+          type: boolean
+          title: Createbackfiling
+          description: Set true to also file the one period before the first filing period of a US registration. Needs `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice` says why. The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`.
+          default: false
+        periodEndMonth:
+          anyOf:
+            - type: integer
+              maximum: 12
+              minimum: 1
+            - type: "null"
+          examples:
+            - 2
+          title: Periodendmonth
+          description: Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400.
+        taxId:
+          anyOf:
+            - type: string
+              maxLength: 100
+            - type: "null"
+          title: Taxid
+          description: The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. An empty value is ignored. An organization with no business details is a 400.
+        isPreCollecting:
+          type: boolean
+          title: Isprecollecting
+          description: Set true to collect tax now and send the details later. The registration opens in PROCESSING, and `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`.
+          default: false
+        username:
+          anyOf:
+            - type: string
+              maxLength: 200
+            - type: "null"
+          title: Username
+          description: 'Username for the jurisdiction''s portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint.'
+        password:
+          anyOf:
+            - type: string
+              maxLength: 200
+            - type: "null"
+          title: Password
+          description: 'Password for the jurisdiction''s portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint.'
+        pin:
+          anyOf:
+            - type: string
+              maxLength: 200
+            - type: "null"
+          title: Pin
+          description: PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept only where the portal uses a PIN, and ignored elsewhere.
+        securityQuestions:
+          anyOf:
+            - type: array
+              items:
+                $ref: '#/components/schemas/tenanted_PublicSecurityQuestion'
+              maxItems: 10
+            - type: "null"
+          title: Securityquestions
+          description: 'Security questions for the jurisdiction''s portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none.'
         jurisdictionSpecificFields:
           anyOf:
             - type: object
@@ -49946,6 +50101,29 @@ components:
           title: Imported
           description: Set true for a scheme you already hold and are bringing into Kintsugi, rather than one you are asking Kintsugi to register for you.
           default: false
+        username:
+          anyOf:
+            - type: string
+              maxLength: 200
+            - type: "null"
+          title: Username
+          description: 'Username for the jurisdiction''s portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint.'
+        password:
+          anyOf:
+            - type: string
+              maxLength: 200
+            - type: "null"
+          title: Password
+          description: 'Password for the jurisdiction''s portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint.'
+        securityQuestions:
+          anyOf:
+            - type: array
+              items:
+                $ref: '#/components/schemas/tenanted_PublicSecurityQuestion'
+              maxItems: 10
+            - type: "null"
+          title: Securityquestions
+          description: 'Security questions for the jurisdiction''s portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none.'
         requestId:
           anyOf:
             - type: string
@@ -50067,6 +50245,292 @@ components:
         - countryCode
       description: A request for Kintsugi to register the organization in one jurisdiction.
       x-speakeasy-name-override: RegistrationRegisterRequest
+      x-speakeasy-model-namespace: tenanted
+    tenanted_RegistrationCreateResult:
+      type: object
+      properties:
+        id:
+          type: string
+          title: Id
+          description: Kintsugi's unique identifier for the registration.
+        organizationId:
+          type: string
+          title: Organizationid
+          description: Organization the registration belongs to. Send it as `Organization-Id` to scope a request to this registration.
+        organizationName:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Organizationname
+          description: Display name of the organization the registration belongs to. `null` when the organization has no name set. Sort a list by it with `sort=organizationName`.
+        countryCode:
+          type: string
+          examples:
+            - US
+          title: Countrycode
+          description: ISO 3166-1 alpha-2 country code the registration is held in, such as `US`, `CA` or `GB`.
+        stateCode:
+          type: string
+          examples:
+            - CA
+          title: Statecode
+          description: State or province code the registration is held in, within `countryCode`. An empty string for a country-level registration.
+          default: ""
+        stateName:
+          type: string
+          examples:
+            - California
+          title: Statename
+          description: Display name of the state or province. An empty string for a country-level registration.
+          default: ""
+        locality:
+          anyOf:
+            - type: string
+            - type: "null"
+          examples:
+            - DELTA
+          title: Locality
+          description: Code of the city this registration is held with, such as `DELTA` or `CHICAGO`, when the city taxes apart from its state. It sits beside the statewide registration for the same `stateCode` and `taxType`. `null` means the registration is statewide.
+        status:
+          $ref: '#/components/schemas/tenanted_PublicRegistrationStatusEnum'
+          description: Lifecycle status. Only a REGISTERED or SELF_MANAGED registration has returns filed against it; the others are in progress, wound down, or retained for reporting.
+        isPreCollecting:
+          type: boolean
+          title: Isprecollecting
+          description: True on a PROCESSING registration that marks the organization as collecting tax in the jurisdiction ahead of registration details. Always false on any other status.
+          default: false
+        registrationType:
+          $ref: '#/components/schemas/tenanted_PublicRegistrationTypeEnum'
+          description: Whether the registration is an EU One Stop Shop scheme covering several member states, or a direct registration with one jurisdiction.
+        registrationCategory:
+          $ref: '#/components/schemas/tenanted_PublicRegistrationCategoryEnum'
+          description: 'How the registration was established: REGULAR for one Kintsugi filed, IMPORTED for one you already held and brought across, DEREGISTRATION for one being wound down.'
+        taxType:
+          $ref: '#/components/schemas/tenanted_PublicTaxTypeEnum'
+          description: Which taxes this registration account covers. SALES_AND_USE_TAX is one permit covering both; it does not imply sales activity.
+        filingFrequency:
+          $ref: '#/components/schemas/tenanted_PublicFilingFrequencyEnum'
+          description: How often returns are filed against this registration. UNKNOWN until the jurisdiction assigns one.
+        scheduledFilingFrequency:
+          anyOf:
+            - $ref: '#/components/schemas/tenanted_PublicFilingFrequencyEnum'
+            - type: "null"
+          description: Filing frequency that replaces `filingFrequency` on `filingFrequencyEffectiveDate`. `null` when no frequency change is pending.
+        filingFrequencyEffectiveDate:
+          anyOf:
+            - type: string
+              format: date
+            - type: "null"
+          examples:
+            - "2027-01-01"
+          title: Filingfrequencyeffectivedate
+          description: Date `scheduledFilingFrequency` takes effect, as YYYY-MM-DD. `null` when no frequency change is pending.
+        registrationDate:
+          anyOf:
+            - type: string
+              format: date
+            - type: "null"
+          examples:
+            - "2026-01-01"
+          title: Registrationdate
+          description: Date the registration takes effect in the jurisdiction, as YYYY-MM-DD. `null` before the jurisdiction has assigned one.
+        createFilingsFrom:
+          anyOf:
+            - type: string
+              format: date
+            - type: "null"
+          examples:
+            - "2026-01-01"
+          title: Createfilingsfrom
+          description: First period filings are generated for, as YYYY-MM-DD. `null` before a first filing period has been established.
+        registrationRequested:
+          anyOf:
+            - type: string
+              examples:
+                - "2026-07-28T12:00:00Z"
+              format: date-time
+              description: RFC-3339 timestamp in UTC, always with an explicit Z. Fractional seconds are included only when the value has sub-second precision.
+            - type: "null"
+          title: Registrationrequested
+          description: When the registration was submitted to the jurisdiction. `null` when it has not been submitted.
+        registrationCompleted:
+          anyOf:
+            - type: string
+              examples:
+                - "2026-07-28T12:00:00Z"
+              format: date-time
+              description: RFC-3339 timestamp in UTC, always with an explicit Z. Fractional seconds are included only when the value has sub-second precision.
+            - type: "null"
+          title: Registrationcompleted
+          description: When the jurisdiction confirmed the registration. `null` when it has not been confirmed.
+        deregistrationRequested:
+          anyOf:
+            - type: string
+              examples:
+                - "2026-07-28T12:00:00Z"
+              format: date-time
+              description: RFC-3339 timestamp in UTC, always with an explicit Z. Fractional seconds are included only when the value has sub-second precision.
+            - type: "null"
+          title: Deregistrationrequested
+          description: When deregistration was submitted to the jurisdiction. `null` when no deregistration has been requested.
+        deregistrationCompleted:
+          anyOf:
+            - type: string
+              examples:
+                - "2026-07-28T12:00:00Z"
+              format: date-time
+              description: RFC-3339 timestamp in UTC, always with an explicit Z. Fractional seconds are included only when the value has sub-second precision.
+            - type: "null"
+          title: Deregistrationcompleted
+          description: When the jurisdiction confirmed the deregistration. `null` when it has not been confirmed.
+        deregistrationClosureDate:
+          anyOf:
+            - type: string
+              format: date
+            - type: "null"
+          examples:
+            - "2026-02-15"
+          title: Deregistrationclosuredate
+          description: Effective date the registration closes. `null` when not set.
+        deregistrationReason:
+          anyOf:
+            - $ref: '#/components/schemas/tenanted_PublicDeregistrationReasonEnum'
+            - type: "null"
+          description: Reason the registration is closing. `null` when not set.
+        deregistrationAcknowledgedAt:
+          anyOf:
+            - type: string
+              examples:
+                - "2026-07-28T12:00:00Z"
+              format: date-time
+              description: RFC-3339 timestamp in UTC, always with an explicit Z. Fractional seconds are included only when the value has sub-second precision.
+            - type: "null"
+          title: Deregistrationacknowledgedat
+          description: When final-return acknowledgement was recorded. `null` when not set.
+        registrationEmail:
+          type: string
+          examples:
+            - tax@example.com
+          title: Registrationemail
+          description: Email address the jurisdiction has on file for this registration. An empty string when none is recorded.
+          default: ""
+        salesTaxId:
+          type: string
+          examples:
+            - 123-456789
+          title: Salestaxid
+          description: Account number the jurisdiction issued. Holds the sales tax ID on a sales or combined permit, and the consumer use tax account number on a use tax registration. An empty string before one is issued.
+          default: ""
+        iorNumber:
+          type: string
+          title: Iornumber
+          description: Importer of Record number recorded on the registration. An empty string when none is recorded.
+          default: ""
+        iorDate:
+          anyOf:
+            - type: string
+              format: date
+            - type: "null"
+          examples:
+            - "2026-01-01"
+          title: Iordate
+          description: Date the Importer of Record number takes effect, as YYYY-MM-DD. In jurisdictions that start collection from this date rather than `registrationDate`, tax is collected on and after it. `null` when no IOR date applies.
+        comment:
+          type: string
+          title: Comment
+          description: Free-text note recorded against the registration. An empty string when there is none.
+          default: ""
+        registrationsRegime:
+          anyOf:
+            - $ref: '#/components/schemas/tenanted_PublicRegistrationsRegimeEnum'
+            - type: "null"
+          description: Filing regime the registration is held under. `null` in jurisdictions that offer only one regime.
+        changeRegimeStatus:
+          anyOf:
+            - $ref: '#/components/schemas/tenanted_PublicChangeRegimeStatusEnum'
+            - type: "null"
+          description: Progress of a request to move this registration to a different filing regime. `null` when no regime change is in flight.
+        ossType:
+          anyOf:
+            - $ref: '#/components/schemas/tenanted_PublicOssTypeEnum'
+            - type: "null"
+          description: One Stop Shop scheme this registration files under. `null` for a registration that is not an EU OSS scheme.
+        ossMemberStateOfIdentificationCode:
+          anyOf:
+            - type: string
+            - type: "null"
+          examples:
+            - IE
+          title: Ossmemberstateofidentificationcode
+          description: ISO 3166-1 alpha-2 code of the EU member state the OSS registration is identified in. `null` for a registration that is not an EU OSS scheme.
+        filingWebsiteUrl:
+          anyOf:
+            - type: string
+            - type: "null"
+          examples:
+            - https://onlineservices.cdtfa.ca.gov/
+          title: Filingwebsiteurl
+          description: Tax authority's filing portal for this jurisdiction. `null` when Kintsugi has no portal recorded for it.
+        amountFees:
+          type: string
+          examples:
+            - "150.00"
+          title: Amountfees
+          description: Kintsugi's service fee for this registration, as a decimal string in `amountFeesCurrency`. `0.00` when no fee applies.
+        amountFeesCurrency:
+          type: string
+          examples:
+            - USD
+          title: Amountfeescurrency
+          description: ISO-4217 currency code of `amountFees`.
+          default: USD
+        vda:
+          type: boolean
+          title: Vda
+          description: Whether the registration was made under a Voluntary Disclosure Agreement.
+        doNotFile:
+          type: boolean
+          title: Donotfile
+          description: Whether returns are suppressed for this registration. When true, Kintsugi does not file against it.
+        imported:
+          type: boolean
+          title: Imported
+          description: Whether the registration was already held and brought into Kintsugi, rather than filed by Kintsugi.
+        autoRegistered:
+          type: boolean
+          title: Autoregistered
+          description: Whether the registration was completed without manual intervention.
+        registrationExecutedBy:
+          $ref: '#/components/schemas/tenanted_PublicExecutedBy'
+          description: 'Who registers with the jurisdiction: `KINTSUGI`, or `PARTNER` for a portfolio. Only the portfolio recorded on the registration may register it. Set when the registration is created. A later change to the client''s execution settings does not change it.'
+        filingExecutedBy:
+          $ref: '#/components/schemas/tenanted_PublicExecutedBy'
+          description: 'Who files the returns for this registration: `KINTSUGI`, or `PARTNER` for a portfolio. Only the portfolio recorded on the registration may file them. Set at creation. A settings change does not change it; moving the filings to Kintsugi sets it to `KINTSUGI`.'
+        backFilingNotice:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Backfilingnotice
+          description: Why the back filing you asked for was not created, and how to request that period. `null` when you asked for none, it was created, or it cannot be decided yet, such as while `filingFrequency` is UNKNOWN.
+      title: RegistrationCreateResult
+      required:
+        - id
+        - organizationId
+        - countryCode
+        - status
+        - registrationType
+        - registrationCategory
+        - taxType
+        - filingFrequency
+        - amountFees
+        - vda
+        - doNotFile
+        - imported
+        - autoRegistered
+        - registrationExecutedBy
+        - filingExecutedBy
+      description: The registration a create made, and any back filing it could not create.
+      x-speakeasy-name-override: RegistrationCreateResult
       x-speakeasy-model-namespace: tenanted
     tenanted_Registration:
       type: object
@@ -52603,13 +53067,15 @@ components:
         - transaction
         - reverse_charge
         - partial
+        - mpu_regular_long_term_purchase
+        - mpu_regular_one_time_purchase
+        - mpu_blanket
       description: |-
         Scope of the exemption certificate.
 
-        ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-        specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-        rules. ``PARTIAL`` is a customer exemption for a named certificate form
-        that reduces tax rather than removing it.
+        ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+        sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+        tax from a named form. California MPU types are Regular or Blanket.
       x-speakeasy-name-override: PublicExemptionTypeEnum
       x-speakeasy-model-namespace: tenanted
     tenanted_PublicExemptionWriteStatusEnum:
@@ -54841,7 +55307,7 @@ components:
           items:
             type: string
           title: Filingfrequencies
-          description: Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies.
+          description: Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow fewer.
         securityQuestionsEnabled:
           type: boolean
           title: Securityquestionsenabled
@@ -54898,6 +55364,28 @@ components:
         - ACKNOWLEDGED
       description: Progress of a request to move a registration to a different filing regime.
       x-speakeasy-name-override: PublicChangeRegimeStatusEnum
+      x-speakeasy-model-namespace: tenanted
+    tenanted_PublicSecurityQuestion:
+      type: object
+      properties:
+        question:
+          type: string
+          examples:
+            - What was the name of your first pet?
+          title: Question
+          description: The security question prompt shown by the jurisdiction portal.
+        answer:
+          type: string
+          examples:
+            - Rex
+          title: Answer
+          description: 'The answer to the security question. Write-only: reveal it through the credentials reveal endpoint.'
+      title: PublicSecurityQuestion
+      required:
+        - question
+        - answer
+      description: A security question and answer for a jurisdiction portal sign-in.
+      x-speakeasy-name-override: PublicSecurityQuestion
       x-speakeasy-model-namespace: tenanted
     tenanted_PublicRegistrationStatusEnum:
       type: string
@@ -55841,6 +56329,15 @@ components:
             - type: "null"
           title: Certificatetype
           description: Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Omit it for every other type.
+        jurisdictionUsePercent:
+          anyOf:
+            - type: string
+              examples:
+                - "25.00"
+              description: In-jurisdiction use share percent as a fixed-point string, greater than 0 and less than 100.
+            - type: "null"
+          title: Jurisdictionusepercent
+          description: In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Required for Regular MPU types; omit for Blanket and non-MPU.
         startDate:
           type: string
           examples:
@@ -55876,7 +56373,7 @@ components:
         reseller:
           type: boolean
           title: Reseller
-          description: Whether the exemption is claimed on the basis of resale.
+          description: Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
           default: false
         fein:
           anyOf:
@@ -56766,6 +57263,9 @@ components:
         - CUSTOMER
         - WHOLESALE
         - PARTIAL_CERTIFICATE
+        - MPU_REGULAR_LONG_TERM_PURCHASE
+        - MPU_REGULAR_ONE_TIME_PURCHASE
+        - MPU_BLANKET
         - REGION
         - REVERSE_CHARGE
         - ZERO_RATE_TAX
@@ -57110,6 +57610,12 @@ components:
             - $ref: '#/components/schemas/tenanted_VatReturnBoxColumn'
             - type: "null"
           description: 'Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column. That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line the filer fills in. Set only for the German return, null for every other one.'
+        valueText:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Valuetext
+          description: Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS return. The amount is then 0.00. Null for every other box.
       title: VatReturnBox
       required:
         - boxCode

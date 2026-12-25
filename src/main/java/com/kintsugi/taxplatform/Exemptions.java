@@ -24,7 +24,7 @@ import com.kintsugi.taxplatform.models.operations.UploadExemptionCertificateV1Ex
 import com.kintsugi.taxplatform.models.operations.UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequestBuilder;
 import com.kintsugi.taxplatform.models.operations.UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostResponse;
 import com.kintsugi.taxplatform.models.v1.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost;
-import com.kintsugi.taxplatform.models.v1.ExemptionCreate;
+import com.kintsugi.taxplatform.models.v1.V1ExemptionCreate;
 import com.kintsugi.taxplatform.operations.CreateExemptionV1ExemptionsPost;
 import com.kintsugi.taxplatform.operations.GetAttachmentsForExemptionV1ExemptionsExemptionIdAttachmentsGet;
 import com.kintsugi.taxplatform.operations.GetExemptionByIdV1ExemptionsExemptionIdGet;
@@ -127,12 +127,12 @@ public class Exemptions {
      * 
      * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
-     * @param exemptionCreate 
+     * @param v1ExemptionCreate ``POST /v1/exemptions`` body. MPU writes stay on the tenanted API.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateExemptionV1ExemptionsPostResponse create(ExemptionCreate exemptionCreate) {
-        return create(Optional.empty(), exemptionCreate, Optional.empty());
+    public CreateExemptionV1ExemptionsPostResponse create(V1ExemptionCreate v1ExemptionCreate) {
+        return create(Optional.empty(), v1ExemptionCreate, Optional.empty());
     }
 
     /**
@@ -145,12 +145,12 @@ public class Exemptions {
      * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
-     * @param exemptionCreate 
+     * @param v1ExemptionCreate ``POST /v1/exemptions`` body. MPU writes stay on the tenanted API.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateExemptionV1ExemptionsPostResponse create(Optional<String> xOrganizationId, ExemptionCreate exemptionCreate) {
-        return create(xOrganizationId, exemptionCreate, Optional.empty());
+    public CreateExemptionV1ExemptionsPostResponse create(Optional<String> xOrganizationId, V1ExemptionCreate v1ExemptionCreate) {
+        return create(xOrganizationId, v1ExemptionCreate, Optional.empty());
     }
 
     /**
@@ -163,19 +163,19 @@ public class Exemptions {
      * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
      * @param xOrganizationId The unique identifier for the organization making the request
-     * @param exemptionCreate 
+     * @param v1ExemptionCreate ``POST /v1/exemptions`` body. MPU writes stay on the tenanted API.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
     public CreateExemptionV1ExemptionsPostResponse create(
-            Optional<String> xOrganizationId, ExemptionCreate exemptionCreate,
+            Optional<String> xOrganizationId, V1ExemptionCreate v1ExemptionCreate,
             Optional<Options> options) {
         CreateExemptionV1ExemptionsPostRequest request =
             CreateExemptionV1ExemptionsPostRequest
                 .builder()
                 .xOrganizationId(xOrganizationId)
-                .exemptionCreate(exemptionCreate)
+                .v1ExemptionCreate(v1ExemptionCreate)
                 .build();
         RequestOperation<CreateExemptionV1ExemptionsPostRequest, CreateExemptionV1ExemptionsPostResponse> operation
               = new CreateExemptionV1ExemptionsPost.Sync(sdkConfiguration, options, _headers);

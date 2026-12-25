@@ -6,7 +6,7 @@ package com.kintsugi.taxplatform.models.operations;
 import static com.kintsugi.taxplatform.operations.Operations.RequestOperation;
 
 import com.kintsugi.taxplatform.SDKConfiguration;
-import com.kintsugi.taxplatform.models.v1.ExemptionCreate;
+import com.kintsugi.taxplatform.models.v1.V1ExemptionCreate;
 import com.kintsugi.taxplatform.operations.CreateExemptionV1ExemptionsPost;
 import com.kintsugi.taxplatform.utils.Headers;
 import com.kintsugi.taxplatform.utils.Options;
@@ -18,7 +18,7 @@ import java.util.Optional;
 public class CreateExemptionV1ExemptionsPostRequestBuilder {
 
     private Optional<String> xOrganizationId = Optional.empty();
-    private ExemptionCreate exemptionCreate;
+    private V1ExemptionCreate v1ExemptionCreate;
     private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
@@ -39,9 +39,9 @@ public class CreateExemptionV1ExemptionsPostRequestBuilder {
         return this;
     }
 
-    public CreateExemptionV1ExemptionsPostRequestBuilder exemptionCreate(ExemptionCreate exemptionCreate) {
-        Utils.checkNotNull(exemptionCreate, "exemptionCreate");
-        this.exemptionCreate = exemptionCreate;
+    public CreateExemptionV1ExemptionsPostRequestBuilder v1ExemptionCreate(V1ExemptionCreate v1ExemptionCreate) {
+        Utils.checkNotNull(v1ExemptionCreate, "v1ExemptionCreate");
+        this.v1ExemptionCreate = v1ExemptionCreate;
         return this;
     }
                 
@@ -61,7 +61,7 @@ public class CreateExemptionV1ExemptionsPostRequestBuilder {
     private CreateExemptionV1ExemptionsPostRequest buildRequest() {
 
         CreateExemptionV1ExemptionsPostRequest request = new CreateExemptionV1ExemptionsPostRequest(xOrganizationId,
-            exemptionCreate);
+            v1ExemptionCreate);
 
         return request;
     }

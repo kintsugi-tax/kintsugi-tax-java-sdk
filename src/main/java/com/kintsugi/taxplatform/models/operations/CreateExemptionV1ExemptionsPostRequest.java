@@ -5,7 +5,7 @@ package com.kintsugi.taxplatform.models.operations;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.kintsugi.taxplatform.models.v1.ExemptionCreate;
+import com.kintsugi.taxplatform.models.v1.V1ExemptionCreate;
 import com.kintsugi.taxplatform.utils.SpeakeasyMetadata;
 import com.kintsugi.taxplatform.utils.Utils;
 import java.lang.Override;
@@ -22,21 +22,21 @@ public class CreateExemptionV1ExemptionsPostRequest {
 
 
     @SpeakeasyMetadata("request:mediaType=application/json")
-    private ExemptionCreate exemptionCreate;
+    private V1ExemptionCreate v1ExemptionCreate;
 
     @JsonCreator
     public CreateExemptionV1ExemptionsPostRequest(
             Optional<String> xOrganizationId,
-            ExemptionCreate exemptionCreate) {
+            V1ExemptionCreate v1ExemptionCreate) {
         Utils.checkNotNull(xOrganizationId, "xOrganizationId");
-        Utils.checkNotNull(exemptionCreate, "exemptionCreate");
+        Utils.checkNotNull(v1ExemptionCreate, "v1ExemptionCreate");
         this.xOrganizationId = xOrganizationId;
-        this.exemptionCreate = exemptionCreate;
+        this.v1ExemptionCreate = v1ExemptionCreate;
     }
     
     public CreateExemptionV1ExemptionsPostRequest(
-            ExemptionCreate exemptionCreate) {
-        this(Optional.empty(), exemptionCreate);
+            V1ExemptionCreate v1ExemptionCreate) {
+        this(Optional.empty(), v1ExemptionCreate);
     }
 
     /**
@@ -48,8 +48,8 @@ public class CreateExemptionV1ExemptionsPostRequest {
     }
 
     @JsonIgnore
-    public ExemptionCreate exemptionCreate() {
-        return exemptionCreate;
+    public V1ExemptionCreate v1ExemptionCreate() {
+        return v1ExemptionCreate;
     }
 
     public static Builder builder() {
@@ -76,9 +76,9 @@ public class CreateExemptionV1ExemptionsPostRequest {
         return this;
     }
 
-    public CreateExemptionV1ExemptionsPostRequest withExemptionCreate(ExemptionCreate exemptionCreate) {
-        Utils.checkNotNull(exemptionCreate, "exemptionCreate");
-        this.exemptionCreate = exemptionCreate;
+    public CreateExemptionV1ExemptionsPostRequest withV1ExemptionCreate(V1ExemptionCreate v1ExemptionCreate) {
+        Utils.checkNotNull(v1ExemptionCreate, "v1ExemptionCreate");
+        this.v1ExemptionCreate = v1ExemptionCreate;
         return this;
     }
 
@@ -93,20 +93,20 @@ public class CreateExemptionV1ExemptionsPostRequest {
         CreateExemptionV1ExemptionsPostRequest other = (CreateExemptionV1ExemptionsPostRequest) o;
         return 
             Utils.enhancedDeepEquals(this.xOrganizationId, other.xOrganizationId) &&
-            Utils.enhancedDeepEquals(this.exemptionCreate, other.exemptionCreate);
+            Utils.enhancedDeepEquals(this.v1ExemptionCreate, other.v1ExemptionCreate);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            xOrganizationId, exemptionCreate);
+            xOrganizationId, v1ExemptionCreate);
     }
     
     @Override
     public String toString() {
         return Utils.toString(CreateExemptionV1ExemptionsPostRequest.class,
                 "xOrganizationId", xOrganizationId,
-                "exemptionCreate", exemptionCreate);
+                "v1ExemptionCreate", v1ExemptionCreate);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -114,7 +114,7 @@ public class CreateExemptionV1ExemptionsPostRequest {
 
         private Optional<String> xOrganizationId = Optional.empty();
 
-        private ExemptionCreate exemptionCreate;
+        private V1ExemptionCreate v1ExemptionCreate;
 
         private Builder() {
           // force use of static builder() method
@@ -140,16 +140,16 @@ public class CreateExemptionV1ExemptionsPostRequest {
         }
 
 
-        public Builder exemptionCreate(ExemptionCreate exemptionCreate) {
-            Utils.checkNotNull(exemptionCreate, "exemptionCreate");
-            this.exemptionCreate = exemptionCreate;
+        public Builder v1ExemptionCreate(V1ExemptionCreate v1ExemptionCreate) {
+            Utils.checkNotNull(v1ExemptionCreate, "v1ExemptionCreate");
+            this.v1ExemptionCreate = v1ExemptionCreate;
             return this;
         }
 
         public CreateExemptionV1ExemptionsPostRequest build() {
 
             return new CreateExemptionV1ExemptionsPostRequest(
-                xOrganizationId, exemptionCreate);
+                xOrganizationId, v1ExemptionCreate);
         }
 
     }

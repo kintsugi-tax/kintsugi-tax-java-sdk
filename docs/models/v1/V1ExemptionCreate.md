@@ -1,4 +1,6 @@
-# ExemptionCreate
+# V1ExemptionCreate
+
+``POST /v1/exemptions`` body. MPU writes stay on the tenanted API.
 
 
 ## Fields

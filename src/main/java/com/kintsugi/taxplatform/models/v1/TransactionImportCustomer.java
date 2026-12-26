@@ -130,6 +130,11 @@ public class TransactionImportCustomer {
     @JsonProperty("external_friendly_id")
     private JsonNullable<String> externalFriendlyId;
 
+
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("customer_group_id")
+    private JsonNullable<String> customerGroupId;
+
     @JsonCreator
     public TransactionImportCustomer(
             @JsonProperty("phone") JsonNullable<String> phone,
@@ -150,7 +155,8 @@ public class TransactionImportCustomer {
             @JsonProperty("source") JsonNullable<? extends SourceEnum> source,
             @JsonProperty("registration_number") JsonNullable<String> registrationNumber,
             @JsonProperty("address_status") Optional<? extends AddressStatus> addressStatus,
-            @JsonProperty("external_friendly_id") JsonNullable<String> externalFriendlyId) {
+            @JsonProperty("external_friendly_id") JsonNullable<String> externalFriendlyId,
+            @JsonProperty("customer_group_id") JsonNullable<String> customerGroupId) {
         Utils.checkNotNull(phone, "phone");
         Utils.checkNotNull(street1, "street1");
         Utils.checkNotNull(street2, "street2");
@@ -170,6 +176,7 @@ public class TransactionImportCustomer {
         Utils.checkNotNull(registrationNumber, "registrationNumber");
         Utils.checkNotNull(addressStatus, "addressStatus");
         Utils.checkNotNull(externalFriendlyId, "externalFriendlyId");
+        Utils.checkNotNull(customerGroupId, "customerGroupId");
         this.phone = phone;
         this.street1 = street1;
         this.street2 = street2;
@@ -189,6 +196,7 @@ public class TransactionImportCustomer {
         this.registrationNumber = registrationNumber;
         this.addressStatus = addressStatus;
         this.externalFriendlyId = externalFriendlyId;
+        this.customerGroupId = customerGroupId;
     }
     
     public TransactionImportCustomer() {
@@ -198,7 +206,7 @@ public class TransactionImportCustomer {
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), Optional.empty(),
-            JsonNullable.undefined());
+            JsonNullable.undefined(), JsonNullable.undefined());
     }
 
     /**
@@ -324,6 +332,11 @@ public class TransactionImportCustomer {
     @JsonIgnore
     public JsonNullable<String> externalFriendlyId() {
         return externalFriendlyId;
+    }
+
+    @JsonIgnore
+    public JsonNullable<String> customerGroupId() {
+        return customerGroupId;
     }
 
     public static Builder builder() {
@@ -614,6 +627,18 @@ public class TransactionImportCustomer {
         return this;
     }
 
+    public TransactionImportCustomer withCustomerGroupId(String customerGroupId) {
+        Utils.checkNotNull(customerGroupId, "customerGroupId");
+        this.customerGroupId = JsonNullable.of(customerGroupId);
+        return this;
+    }
+
+    public TransactionImportCustomer withCustomerGroupId(JsonNullable<String> customerGroupId) {
+        Utils.checkNotNull(customerGroupId, "customerGroupId");
+        this.customerGroupId = customerGroupId;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -642,7 +667,8 @@ public class TransactionImportCustomer {
             Utils.enhancedDeepEquals(this.source, other.source) &&
             Utils.enhancedDeepEquals(this.registrationNumber, other.registrationNumber) &&
             Utils.enhancedDeepEquals(this.addressStatus, other.addressStatus) &&
-            Utils.enhancedDeepEquals(this.externalFriendlyId, other.externalFriendlyId);
+            Utils.enhancedDeepEquals(this.externalFriendlyId, other.externalFriendlyId) &&
+            Utils.enhancedDeepEquals(this.customerGroupId, other.customerGroupId);
     }
     
     @Override
@@ -654,7 +680,7 @@ public class TransactionImportCustomer {
             externalId, name, email,
             companyName, organizationId, connectionId,
             source, registrationNumber, addressStatus,
-            externalFriendlyId);
+            externalFriendlyId, customerGroupId);
     }
     
     @Override
@@ -678,7 +704,8 @@ public class TransactionImportCustomer {
                 "source", source,
                 "registrationNumber", registrationNumber,
                 "addressStatus", addressStatus,
-                "externalFriendlyId", externalFriendlyId);
+                "externalFriendlyId", externalFriendlyId,
+                "customerGroupId", customerGroupId);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -721,6 +748,8 @@ public class TransactionImportCustomer {
         private Optional<? extends AddressStatus> addressStatus = Optional.empty();
 
         private JsonNullable<String> externalFriendlyId = JsonNullable.undefined();
+
+        private JsonNullable<String> customerGroupId = JsonNullable.undefined();
 
         private Builder() {
           // force use of static builder() method
@@ -1027,6 +1056,19 @@ public class TransactionImportCustomer {
             return this;
         }
 
+
+        public Builder customerGroupId(String customerGroupId) {
+            Utils.checkNotNull(customerGroupId, "customerGroupId");
+            this.customerGroupId = JsonNullable.of(customerGroupId);
+            return this;
+        }
+
+        public Builder customerGroupId(JsonNullable<String> customerGroupId) {
+            Utils.checkNotNull(customerGroupId, "customerGroupId");
+            this.customerGroupId = customerGroupId;
+            return this;
+        }
+
         public TransactionImportCustomer build() {
 
             return new TransactionImportCustomer(
@@ -1036,7 +1078,7 @@ public class TransactionImportCustomer {
                 externalId, name, email,
                 companyName, organizationId, connectionId,
                 source, registrationNumber, addressStatus,
-                externalFriendlyId);
+                externalFriendlyId, customerGroupId);
         }
 
     }

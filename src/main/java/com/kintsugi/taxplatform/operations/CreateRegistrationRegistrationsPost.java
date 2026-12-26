@@ -15,7 +15,7 @@ import com.kintsugi.taxplatform.models.operations.CreateRegistrationRegistration
 import com.kintsugi.taxplatform.models.operations.CreateRegistrationRegistrationsPostResponse;
 import com.kintsugi.taxplatform.models.tenanted.CreateRegistrationRegistrationsPostSecurity;
 import com.kintsugi.taxplatform.models.tenanted.ErrorEnvelope;
-import com.kintsugi.taxplatform.models.tenanted.Registration;
+import com.kintsugi.taxplatform.models.tenanted.RegistrationCreateResult;
 import com.kintsugi.taxplatform.utils.Blob;
 import com.kintsugi.taxplatform.utils.HTTPClient;
 import com.kintsugi.taxplatform.utils.HTTPRequest;
@@ -196,12 +196,20 @@ public class CreateRegistrationRegistrationsPost {
             
             if (Utils.statusCodeMatches(response.statusCode(), "201")) {
                 if (Utils.contentTypeMatches(contentType, "application/json")) {
-                    return res.withRegistration(Utils.unmarshal(response, new TypeReference<Registration>() {}));
+                    return res.withRegistrationCreateResult(Utils.unmarshal(response, new TypeReference<RegistrationCreateResult>() {}));
                 } else {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }
             }
             if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "404", "409", "422")) {
+                if (Utils.contentTypeMatches(contentType, "application/json")) {
+                    throw ErrorEnvelope.from(response);
+                } else {
+                    throw APIException.from("Unexpected content-type received: " + contentType, response);
+                }
+            }
+            if (Utils.statusCodeMatches(response.statusCode(), "503")) {
+                res.withHeaders(response.headers().map());
                 if (Utils.contentTypeMatches(contentType, "application/json")) {
                     throw ErrorEnvelope.from(response);
                 } else {
@@ -283,13 +291,22 @@ public class CreateRegistrationRegistrationsPost {
             
             if (Utils.statusCodeMatches(response.statusCode(), "201")) {
                 if (Utils.contentTypeMatches(contentType, "application/json")) {
-                    return Utils.unmarshalAsync(response, new TypeReference<Registration>() {})
-                            .thenApply(res::withRegistration);
+                    return Utils.unmarshalAsync(response, new TypeReference<RegistrationCreateResult>() {})
+                            .thenApply(res::withRegistrationCreateResult);
                 } else {
                     return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
                 }
             }
             if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "404", "409", "422")) {
+                if (Utils.contentTypeMatches(contentType, "application/json")) {
+                    return ErrorEnvelope.fromAsync(response)
+                            .thenCompose(CompletableFuture::failedFuture);
+                } else {
+                    return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
+                }
+            }
+            if (Utils.statusCodeMatches(response.statusCode(), "503")) {
+                res.withHeaders(response.headers().map());
                 if (Utils.contentTypeMatches(contentType, "application/json")) {
                     return ErrorEnvelope.fromAsync(response)
                             .thenCompose(CompletableFuture::failedFuture);

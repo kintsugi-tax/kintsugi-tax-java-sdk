@@ -468,7 +468,7 @@ public class AsyncTenantedFilings {
      * access, 403 if its jurisdiction is not enabled, 403 PLAN_UPGRADE_REQUIRED when the organization is
      * on a free plan, 403 FORBIDDEN when the organization's plan does not include managed filings, 409
      * `conflict` if a filing already exists for the period, and 409 `recalculation_in_progress` while the
-     * filing is being recalculated; retry that one after a moment.
+     * filing is being recalculated or updated; retry that one after a moment.
      * 
      * @return The async call builder
      */
@@ -492,7 +492,7 @@ public class AsyncTenantedFilings {
      * access, 403 if its jurisdiction is not enabled, 403 PLAN_UPGRADE_REQUIRED when the organization is
      * on a free plan, 403 FORBIDDEN when the organization's plan does not include managed filings, 409
      * `conflict` if a filing already exists for the period, and 409 `recalculation_in_progress` while the
-     * filing is being recalculated; retry that one after a moment.
+     * filing is being recalculated or updated; retry that one after a moment.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param security The security details to use for authentication.
@@ -518,7 +518,7 @@ public class AsyncTenantedFilings {
      * access, 403 if its jurisdiction is not enabled, 403 PLAN_UPGRADE_REQUIRED when the organization is
      * on a free plan, 403 FORBIDDEN when the organization's plan does not include managed filings, 409
      * `conflict` if a filing already exists for the period, and 409 `recalculation_in_progress` while the
-     * filing is being recalculated; retry that one after a moment.
+     * filing is being recalculated or updated; retry that one after a moment.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param security The security details to use for authentication.

@@ -19,8 +19,12 @@ import java.time.LocalDate;
 import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
-
-public class ExemptionCreate {
+/**
+ * V1ExemptionCreate
+ * 
+ * <p>``POST /v1/exemptions`` body. MPU writes stay on the tenanted API.
+ */
+public class V1ExemptionCreate {
 
     @JsonProperty("exemption_type")
     private ExemptionType exemptionType;
@@ -97,7 +101,7 @@ public class ExemptionCreate {
     private JsonNullable<String> certificateType;
 
     @JsonCreator
-    public ExemptionCreate(
+    public V1ExemptionCreate(
             @JsonProperty("exemption_type") ExemptionType exemptionType,
             @JsonProperty("jurisdiction") JsonNullable<String> jurisdiction,
             @JsonProperty("country_code") JsonNullable<? extends CountryCodeEnum> countryCode,
@@ -136,7 +140,7 @@ public class ExemptionCreate {
         this.certificateType = certificateType;
     }
     
-    public ExemptionCreate(
+    public V1ExemptionCreate(
             ExemptionType exemptionType,
             LocalDate startDate,
             String customerId,
@@ -246,7 +250,7 @@ public class ExemptionCreate {
     }
 
 
-    public ExemptionCreate withExemptionType(ExemptionType exemptionType) {
+    public V1ExemptionCreate withExemptionType(ExemptionType exemptionType) {
         Utils.checkNotNull(exemptionType, "exemptionType");
         this.exemptionType = exemptionType;
         return this;
@@ -255,7 +259,7 @@ public class ExemptionCreate {
     /**
      * The jurisdiction identifier for the exemption
      */
-    public ExemptionCreate withJurisdiction(String jurisdiction) {
+    public V1ExemptionCreate withJurisdiction(String jurisdiction) {
         Utils.checkNotNull(jurisdiction, "jurisdiction");
         this.jurisdiction = JsonNullable.of(jurisdiction);
         return this;
@@ -264,7 +268,7 @@ public class ExemptionCreate {
     /**
      * The jurisdiction identifier for the exemption
      */
-    public ExemptionCreate withJurisdiction(JsonNullable<String> jurisdiction) {
+    public V1ExemptionCreate withJurisdiction(JsonNullable<String> jurisdiction) {
         Utils.checkNotNull(jurisdiction, "jurisdiction");
         this.jurisdiction = jurisdiction;
         return this;
@@ -273,7 +277,7 @@ public class ExemptionCreate {
     /**
      * Country code in ISO 3166-1 alpha-2 format (e.g., 'US')
      */
-    public ExemptionCreate withCountryCode(CountryCodeEnum countryCode) {
+    public V1ExemptionCreate withCountryCode(CountryCodeEnum countryCode) {
         Utils.checkNotNull(countryCode, "countryCode");
         this.countryCode = JsonNullable.of(countryCode);
         return this;
@@ -282,7 +286,7 @@ public class ExemptionCreate {
     /**
      * Country code in ISO 3166-1 alpha-2 format (e.g., 'US')
      */
-    public ExemptionCreate withCountryCode(JsonNullable<? extends CountryCodeEnum> countryCode) {
+    public V1ExemptionCreate withCountryCode(JsonNullable<? extends CountryCodeEnum> countryCode) {
         Utils.checkNotNull(countryCode, "countryCode");
         this.countryCode = countryCode;
         return this;
@@ -291,7 +295,7 @@ public class ExemptionCreate {
     /**
      * Start date for the exemption validity period (YYYY-MM-DD format)
      */
-    public ExemptionCreate withStartDate(LocalDate startDate) {
+    public V1ExemptionCreate withStartDate(LocalDate startDate) {
         Utils.checkNotNull(startDate, "startDate");
         this.startDate = startDate;
         return this;
@@ -300,7 +304,7 @@ public class ExemptionCreate {
     /**
      * End date for the exemption validity period (YYYY-MM-DD format)
      */
-    public ExemptionCreate withEndDate(LocalDate endDate) {
+    public V1ExemptionCreate withEndDate(LocalDate endDate) {
         Utils.checkNotNull(endDate, "endDate");
         this.endDate = JsonNullable.of(endDate);
         return this;
@@ -309,7 +313,7 @@ public class ExemptionCreate {
     /**
      * End date for the exemption validity period (YYYY-MM-DD format)
      */
-    public ExemptionCreate withEndDate(JsonNullable<LocalDate> endDate) {
+    public V1ExemptionCreate withEndDate(JsonNullable<LocalDate> endDate) {
         Utils.checkNotNull(endDate, "endDate");
         this.endDate = endDate;
         return this;
@@ -318,7 +322,7 @@ public class ExemptionCreate {
     /**
      * Unique identifier for the customer associated with the exemption
      */
-    public ExemptionCreate withCustomerId(String customerId) {
+    public V1ExemptionCreate withCustomerId(String customerId) {
         Utils.checkNotNull(customerId, "customerId");
         this.customerId = customerId;
         return this;
@@ -327,7 +331,7 @@ public class ExemptionCreate {
     /**
      * Unique identifier for the transaction, if applicable
      */
-    public ExemptionCreate withTransactionId(String transactionId) {
+    public V1ExemptionCreate withTransactionId(String transactionId) {
         Utils.checkNotNull(transactionId, "transactionId");
         this.transactionId = JsonNullable.of(transactionId);
         return this;
@@ -336,7 +340,7 @@ public class ExemptionCreate {
     /**
      * Unique identifier for the transaction, if applicable
      */
-    public ExemptionCreate withTransactionId(JsonNullable<String> transactionId) {
+    public V1ExemptionCreate withTransactionId(JsonNullable<String> transactionId) {
         Utils.checkNotNull(transactionId, "transactionId");
         this.transactionId = transactionId;
         return this;
@@ -345,7 +349,7 @@ public class ExemptionCreate {
     /**
      * Indicates whether the exemption is for a reseller
      */
-    public ExemptionCreate withReseller(boolean reseller) {
+    public V1ExemptionCreate withReseller(boolean reseller) {
         Utils.checkNotNull(reseller, "reseller");
         this.reseller = Optional.ofNullable(reseller);
         return this;
@@ -355,7 +359,7 @@ public class ExemptionCreate {
     /**
      * Indicates whether the exemption is for a reseller
      */
-    public ExemptionCreate withReseller(Optional<Boolean> reseller) {
+    public V1ExemptionCreate withReseller(Optional<Boolean> reseller) {
         Utils.checkNotNull(reseller, "reseller");
         this.reseller = reseller;
         return this;
@@ -364,7 +368,7 @@ public class ExemptionCreate {
     /**
      * Federal Employer Identification Number
      */
-    public ExemptionCreate withFein(String fein) {
+    public V1ExemptionCreate withFein(String fein) {
         Utils.checkNotNull(fein, "fein");
         this.fein = fein;
         return this;
@@ -373,13 +377,13 @@ public class ExemptionCreate {
     /**
      * Sales tax ID for the exemption
      */
-    public ExemptionCreate withSalesTaxId(String salesTaxId) {
+    public V1ExemptionCreate withSalesTaxId(String salesTaxId) {
         Utils.checkNotNull(salesTaxId, "salesTaxId");
         this.salesTaxId = salesTaxId;
         return this;
     }
 
-    public ExemptionCreate withExemptionStatus(ExemptionStatus exemptionStatus) {
+    public V1ExemptionCreate withExemptionStatus(ExemptionStatus exemptionStatus) {
         Utils.checkNotNull(exemptionStatus, "exemptionStatus");
         this.exemptionStatus = exemptionStatus;
         return this;
@@ -389,7 +393,7 @@ public class ExemptionCreate {
      * Partial-exemption certificate form code. Required when exemption_type is partial; must be absent
      * otherwise.
      */
-    public ExemptionCreate withCertificateType(String certificateType) {
+    public V1ExemptionCreate withCertificateType(String certificateType) {
         Utils.checkNotNull(certificateType, "certificateType");
         this.certificateType = JsonNullable.of(certificateType);
         return this;
@@ -399,7 +403,7 @@ public class ExemptionCreate {
      * Partial-exemption certificate form code. Required when exemption_type is partial; must be absent
      * otherwise.
      */
-    public ExemptionCreate withCertificateType(JsonNullable<String> certificateType) {
+    public V1ExemptionCreate withCertificateType(JsonNullable<String> certificateType) {
         Utils.checkNotNull(certificateType, "certificateType");
         this.certificateType = certificateType;
         return this;
@@ -413,7 +417,7 @@ public class ExemptionCreate {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        ExemptionCreate other = (ExemptionCreate) o;
+        V1ExemptionCreate other = (V1ExemptionCreate) o;
         return 
             Utils.enhancedDeepEquals(this.exemptionType, other.exemptionType) &&
             Utils.enhancedDeepEquals(this.jurisdiction, other.jurisdiction) &&
@@ -440,7 +444,7 @@ public class ExemptionCreate {
     
     @Override
     public String toString() {
-        return Utils.toString(ExemptionCreate.class,
+        return Utils.toString(V1ExemptionCreate.class,
                 "exemptionType", exemptionType,
                 "jurisdiction", jurisdiction,
                 "countryCode", countryCode,
@@ -656,12 +660,12 @@ public class ExemptionCreate {
             return this;
         }
 
-        public ExemptionCreate build() {
+        public V1ExemptionCreate build() {
             if (reseller == null) {
                 reseller = _SINGLETON_VALUE_Reseller.value();
             }
 
-            return new ExemptionCreate(
+            return new V1ExemptionCreate(
                 exemptionType, jurisdiction, countryCode,
                 startDate, endDate, customerId,
                 transactionId, reseller, fein,

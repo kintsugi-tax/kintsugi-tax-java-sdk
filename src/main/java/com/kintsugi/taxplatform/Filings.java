@@ -494,8 +494,8 @@ public class Filings {
     /**
      * Approve filing
      * 
-     * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the
-     * request.
+     * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated;
+     * retry the request.
      * 
      * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
@@ -508,8 +508,8 @@ public class Filings {
     /**
      * Approve filing
      * 
-     * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the
-     * request.
+     * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated;
+     * retry the request.
      * 
      * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
@@ -525,8 +525,8 @@ public class Filings {
     /**
      * Approve filing
      * 
-     * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the
-     * request.
+     * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated;
+     * retry the request.
      * 
      * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 
@@ -546,8 +546,8 @@ public class Filings {
     /**
      * Approve filing
      * 
-     * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the
-     * request.
+     * <p>Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated;
+     * retry the request.
      * 
      * <p>If set, this operation will use Security#v1APIKeyHeader from the global security.
      * 

@@ -301,6 +301,12 @@ public class AsyncTenantedRegistrations {
      * 
      * <p>Use `POST /registration-preflights` first to see whether an existing registration would cover it
      * 
+     * <p>A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`,
+     * `securityQuestions`, and on REGULAR a `pin`. They are write-only. Sending a value in any of them
+     * needs the access that `PATCH /registrations/{registrationId}/credentials` needs, else 403 FORBIDDEN.
+     * 
+     * <p>A `null`, or an empty `securityQuestions` list, stores nothing and needs no extra access
+     * 
      * <p>An SST registration is write-only on this surface. It records the organization's Streamlined Sales
      * Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET
      * /registrations/{registrationId}` or the list
@@ -334,6 +340,12 @@ public class AsyncTenantedRegistrations {
      * PLAN_UPGRADE_REQUIRED
      * 
      * <p>Use `POST /registration-preflights` first to see whether an existing registration would cover it
+     * 
+     * <p>A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`,
+     * `securityQuestions`, and on REGULAR a `pin`. They are write-only. Sending a value in any of them
+     * needs the access that `PATCH /registrations/{registrationId}/credentials` needs, else 403 FORBIDDEN.
+     * 
+     * <p>A `null`, or an empty `securityQuestions` list, stores nothing and needs no extra access
      * 
      * <p>An SST registration is write-only on this surface. It records the organization's Streamlined Sales
      * Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET
@@ -370,6 +382,12 @@ public class AsyncTenantedRegistrations {
      * PLAN_UPGRADE_REQUIRED
      * 
      * <p>Use `POST /registration-preflights` first to see whether an existing registration would cover it
+     * 
+     * <p>A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`,
+     * `securityQuestions`, and on REGULAR a `pin`. They are write-only. Sending a value in any of them
+     * needs the access that `PATCH /registrations/{registrationId}/credentials` needs, else 403 FORBIDDEN.
+     * 
+     * <p>A `null`, or an empty `securityQuestions` list, stores nothing and needs no extra access
      * 
      * <p>An SST registration is write-only on this surface. It records the organization's Streamlined Sales
      * Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET

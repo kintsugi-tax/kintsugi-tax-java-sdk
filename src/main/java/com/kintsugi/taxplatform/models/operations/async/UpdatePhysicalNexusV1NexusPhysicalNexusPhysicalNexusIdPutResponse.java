@@ -34,7 +34,7 @@ public class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse i
     private HttpResponse<Blob> rawResponse;
 
     /**
-     * Successfully created physical nexus
+     * Successfully updated physical nexus
      */
     private Optional<? extends PhysicalNexusRead> physicalNexusRead;
 
@@ -87,7 +87,7 @@ public class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse i
     }
 
     /**
-     * Successfully created physical nexus
+     * Successfully updated physical nexus
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -128,7 +128,7 @@ public class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse i
     }
 
     /**
-     * Successfully created physical nexus
+     * Successfully updated physical nexus
      */
     public UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse withPhysicalNexusRead(PhysicalNexusRead physicalNexusRead) {
         Utils.checkNotNull(physicalNexusRead, "physicalNexusRead");
@@ -138,7 +138,7 @@ public class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse i
 
 
     /**
-     * Successfully created physical nexus
+     * Successfully updated physical nexus
      */
     public UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse withPhysicalNexusRead(Optional<? extends PhysicalNexusRead> physicalNexusRead) {
         Utils.checkNotNull(physicalNexusRead, "physicalNexusRead");
@@ -225,7 +225,7 @@ public class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse i
 
 
         /**
-         * Successfully created physical nexus
+         * Successfully updated physical nexus
          */
         public Builder physicalNexusRead(PhysicalNexusRead physicalNexusRead) {
             Utils.checkNotNull(physicalNexusRead, "physicalNexusRead");
@@ -234,7 +234,7 @@ public class UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutResponse i
         }
 
         /**
-         * Successfully created physical nexus
+         * Successfully updated physical nexus
          */
         public Builder physicalNexusRead(Optional<? extends PhysicalNexusRead> physicalNexusRead) {
             Utils.checkNotNull(physicalNexusRead, "physicalNexusRead");

@@ -107,7 +107,7 @@ public class CreateExemptionV1ExemptionsPost {
                     typeReference);
             SerializedBody serializedRequestBody = Utils.serializeRequestBody(
                     convertedRequest,
-                    "exemptionCreate",
+                    "v1ExemptionCreate",
                     "json",
                     false);
             if (serializedRequestBody == null) {

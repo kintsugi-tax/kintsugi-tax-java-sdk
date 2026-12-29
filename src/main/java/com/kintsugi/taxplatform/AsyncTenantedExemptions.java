@@ -282,13 +282,16 @@ public class AsyncTenantedExemptions {
     /**
      * Update an exemption
      * 
-     * <p>Update an exemption in the resolved organization. Only the fields you send are applied; send
-     * `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`,
-     * `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is:
-     * create a new exemption instead.
+     * <p>Update an exemption in the resolved organization. Only the fields you send are applied, except
+     * `status` and `endDate`, which can also follow from other changes (see each field); send `endDate`,
+     * `fein` or `salesTaxId` as `null` to clear it. A Regular long-term MPU exemption cannot clear
+     * `endDate`.
      * 
-     * <p>An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax
-     * recalculation, which happens after this call returns.
+     * <p>`customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define
+     * which exemption this is: create a new exemption instead. Sending `reseller` as `true` on an ACTIVE
+     * exemption marks its customer a reseller, which can change the `exemptionType` of this and the
+     * customer's other active exemptions to `wholesale`. An exemption that is or becomes ACTIVE has the
+     * transactions it covers requeued for tax recalculation, which happens after this call returns.
      * 
      * @return The async call builder
      */
@@ -299,13 +302,16 @@ public class AsyncTenantedExemptions {
     /**
      * Update an exemption
      * 
-     * <p>Update an exemption in the resolved organization. Only the fields you send are applied; send
-     * `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`,
-     * `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is:
-     * create a new exemption instead.
+     * <p>Update an exemption in the resolved organization. Only the fields you send are applied, except
+     * `status` and `endDate`, which can also follow from other changes (see each field); send `endDate`,
+     * `fein` or `salesTaxId` as `null` to clear it. A Regular long-term MPU exemption cannot clear
+     * `endDate`.
      * 
-     * <p>An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax
-     * recalculation, which happens after this call returns.
+     * <p>`customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define
+     * which exemption this is: create a new exemption instead. Sending `reseller` as `true` on an ACTIVE
+     * exemption marks its customer a reseller, which can change the `exemptionType` of this and the
+     * customer's other active exemptions to `wholesale`. An exemption that is or becomes ACTIVE has the
+     * transactions it covers requeued for tax recalculation, which happens after this call returns.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param security The security details to use for authentication.
@@ -318,13 +324,16 @@ public class AsyncTenantedExemptions {
     /**
      * Update an exemption
      * 
-     * <p>Update an exemption in the resolved organization. Only the fields you send are applied; send
-     * `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`,
-     * `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is:
-     * create a new exemption instead.
+     * <p>Update an exemption in the resolved organization. Only the fields you send are applied, except
+     * `status` and `endDate`, which can also follow from other changes (see each field); send `endDate`,
+     * `fein` or `salesTaxId` as `null` to clear it. A Regular long-term MPU exemption cannot clear
+     * `endDate`.
      * 
-     * <p>An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax
-     * recalculation, which happens after this call returns.
+     * <p>`customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define
+     * which exemption this is: create a new exemption instead. Sending `reseller` as `true` on an ACTIVE
+     * exemption marks its customer a reseller, which can change the `exemptionType` of this and the
+     * customer's other active exemptions to `wholesale`. An exemption that is or becomes ACTIVE has the
+     * transactions it covers requeued for tax recalculation, which happens after this call returns.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param security The security details to use for authentication.

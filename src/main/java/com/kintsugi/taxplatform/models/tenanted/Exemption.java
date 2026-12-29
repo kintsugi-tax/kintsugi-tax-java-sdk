@@ -58,7 +58,8 @@ public class Exemption {
 
     /**
      * Transaction the exemption applies to. `null` when it applies to the customer's transactions
-     * generally rather than to one of them.
+     * generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the
+     * customer's first committed California digital sale that no other one-time certificate names.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("transactionId")
@@ -67,10 +68,9 @@ public class Exemption {
     /**
      * Scope of the exemption certificate.
      * 
-     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-     * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-     * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-     * that reduces tax rather than removing it.
+     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+     * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+     * tax from a named form. California MPU types are Regular or Blanket.
      */
     @JsonProperty("exemptionType")
     private PublicExemptionTypeEnum publicExemptionTypeEnum;
@@ -82,6 +82,14 @@ public class Exemption {
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("certificateType")
     private JsonNullable<String> certificateType;
+
+    /**
+     * In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100).
+     * Null for Blanket and non-MPU.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("jurisdictionUsePercent")
+    private JsonNullable<String> jurisdictionUsePercent;
 
     /**
      * Whether an exemption currently removes tax on matching sales.
@@ -182,6 +190,7 @@ public class Exemption {
             @JsonProperty("transactionId") JsonNullable<String> transactionId,
             @JsonProperty("exemptionType") PublicExemptionTypeEnum publicExemptionTypeEnum,
             @JsonProperty("certificateType") JsonNullable<String> certificateType,
+            @JsonProperty("jurisdictionUsePercent") JsonNullable<String> jurisdictionUsePercent,
             @JsonProperty("status") PublicExemptionStatusEnum publicExemptionStatusEnum,
             @JsonProperty("countryCode") JsonNullable<String> countryCode,
             @JsonProperty("jurisdiction") JsonNullable<String> jurisdiction,
@@ -201,6 +210,7 @@ public class Exemption {
         Utils.checkNotNull(transactionId, "transactionId");
         Utils.checkNotNull(publicExemptionTypeEnum, "publicExemptionTypeEnum");
         Utils.checkNotNull(certificateType, "certificateType");
+        Utils.checkNotNull(jurisdictionUsePercent, "jurisdictionUsePercent");
         Utils.checkNotNull(publicExemptionStatusEnum, "publicExemptionStatusEnum");
         Utils.checkNotNull(countryCode, "countryCode");
         Utils.checkNotNull(jurisdiction, "jurisdiction");
@@ -220,6 +230,7 @@ public class Exemption {
         this.transactionId = transactionId;
         this.publicExemptionTypeEnum = publicExemptionTypeEnum;
         this.certificateType = certificateType;
+        this.jurisdictionUsePercent = jurisdictionUsePercent;
         this.publicExemptionStatusEnum = publicExemptionStatusEnum;
         this.countryCode = countryCode;
         this.jurisdiction = jurisdiction;
@@ -244,11 +255,11 @@ public class Exemption {
             boolean hasCertificate) {
         this(id, organizationId, JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), publicExemptionTypeEnum,
-            JsonNullable.undefined(), publicExemptionStatusEnum, JsonNullable.undefined(),
-            JsonNullable.undefined(), startDate, JsonNullable.undefined(),
-            reseller, Optional.empty(), Optional.empty(),
-            JsonNullable.undefined(), hasCertificate, Optional.empty(),
-            JsonNullable.undefined());
+            JsonNullable.undefined(), JsonNullable.undefined(), publicExemptionStatusEnum,
+            JsonNullable.undefined(), JsonNullable.undefined(), startDate,
+            JsonNullable.undefined(), reseller, Optional.empty(),
+            Optional.empty(), JsonNullable.undefined(), hasCertificate,
+            Optional.empty(), JsonNullable.undefined());
     }
 
     /**
@@ -289,7 +300,8 @@ public class Exemption {
 
     /**
      * Transaction the exemption applies to. `null` when it applies to the customer's transactions
-     * generally rather than to one of them.
+     * generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the
+     * customer's first committed California digital sale that no other one-time certificate names.
      */
     @JsonIgnore
     public JsonNullable<String> transactionId() {
@@ -299,10 +311,9 @@ public class Exemption {
     /**
      * Scope of the exemption certificate.
      * 
-     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-     * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-     * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-     * that reduces tax rather than removing it.
+     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+     * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+     * tax from a named form. California MPU types are Regular or Blanket.
      */
     @JsonIgnore
     public PublicExemptionTypeEnum publicExemptionTypeEnum() {
@@ -316,6 +327,15 @@ public class Exemption {
     @JsonIgnore
     public JsonNullable<String> certificateType() {
         return certificateType;
+    }
+
+    /**
+     * In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100).
+     * Null for Blanket and non-MPU.
+     */
+    @JsonIgnore
+    public JsonNullable<String> jurisdictionUsePercent() {
+        return jurisdictionUsePercent;
     }
 
     /**
@@ -495,7 +515,8 @@ public class Exemption {
 
     /**
      * Transaction the exemption applies to. `null` when it applies to the customer's transactions
-     * generally rather than to one of them.
+     * generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the
+     * customer's first committed California digital sale that no other one-time certificate names.
      */
     public Exemption withTransactionId(String transactionId) {
         Utils.checkNotNull(transactionId, "transactionId");
@@ -505,7 +526,8 @@ public class Exemption {
 
     /**
      * Transaction the exemption applies to. `null` when it applies to the customer's transactions
-     * generally rather than to one of them.
+     * generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the
+     * customer's first committed California digital sale that no other one-time certificate names.
      */
     public Exemption withTransactionId(JsonNullable<String> transactionId) {
         Utils.checkNotNull(transactionId, "transactionId");
@@ -516,10 +538,9 @@ public class Exemption {
     /**
      * Scope of the exemption certificate.
      * 
-     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-     * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-     * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-     * that reduces tax rather than removing it.
+     * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+     * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+     * tax from a named form. California MPU types are Regular or Blanket.
      */
     public Exemption withPublicExemptionTypeEnum(PublicExemptionTypeEnum publicExemptionTypeEnum) {
         Utils.checkNotNull(publicExemptionTypeEnum, "publicExemptionTypeEnum");
@@ -544,6 +565,26 @@ public class Exemption {
     public Exemption withCertificateType(JsonNullable<String> certificateType) {
         Utils.checkNotNull(certificateType, "certificateType");
         this.certificateType = certificateType;
+        return this;
+    }
+
+    /**
+     * In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100).
+     * Null for Blanket and non-MPU.
+     */
+    public Exemption withJurisdictionUsePercent(String jurisdictionUsePercent) {
+        Utils.checkNotNull(jurisdictionUsePercent, "jurisdictionUsePercent");
+        this.jurisdictionUsePercent = JsonNullable.of(jurisdictionUsePercent);
+        return this;
+    }
+
+    /**
+     * In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100).
+     * Null for Blanket and non-MPU.
+     */
+    public Exemption withJurisdictionUsePercent(JsonNullable<String> jurisdictionUsePercent) {
+        Utils.checkNotNull(jurisdictionUsePercent, "jurisdictionUsePercent");
+        this.jurisdictionUsePercent = jurisdictionUsePercent;
         return this;
     }
 
@@ -763,6 +804,7 @@ public class Exemption {
             Utils.enhancedDeepEquals(this.transactionId, other.transactionId) &&
             Utils.enhancedDeepEquals(this.publicExemptionTypeEnum, other.publicExemptionTypeEnum) &&
             Utils.enhancedDeepEquals(this.certificateType, other.certificateType) &&
+            Utils.enhancedDeepEquals(this.jurisdictionUsePercent, other.jurisdictionUsePercent) &&
             Utils.enhancedDeepEquals(this.publicExemptionStatusEnum, other.publicExemptionStatusEnum) &&
             Utils.enhancedDeepEquals(this.countryCode, other.countryCode) &&
             Utils.enhancedDeepEquals(this.jurisdiction, other.jurisdiction) &&
@@ -782,11 +824,11 @@ public class Exemption {
         return Utils.enhancedHash(
             id, organizationId, customerId,
             customerName, transactionId, publicExemptionTypeEnum,
-            certificateType, publicExemptionStatusEnum, countryCode,
-            jurisdiction, startDate, endDate,
-            reseller, fein, salesTaxId,
-            source, hasCertificate, certificates,
-            customer);
+            certificateType, jurisdictionUsePercent, publicExemptionStatusEnum,
+            countryCode, jurisdiction, startDate,
+            endDate, reseller, fein,
+            salesTaxId, source, hasCertificate,
+            certificates, customer);
     }
     
     @Override
@@ -799,6 +841,7 @@ public class Exemption {
                 "transactionId", transactionId,
                 "publicExemptionTypeEnum", publicExemptionTypeEnum,
                 "certificateType", certificateType,
+                "jurisdictionUsePercent", jurisdictionUsePercent,
                 "publicExemptionStatusEnum", publicExemptionStatusEnum,
                 "countryCode", countryCode,
                 "jurisdiction", jurisdiction,
@@ -829,6 +872,8 @@ public class Exemption {
         private PublicExemptionTypeEnum publicExemptionTypeEnum;
 
         private JsonNullable<String> certificateType = JsonNullable.undefined();
+
+        private JsonNullable<String> jurisdictionUsePercent = JsonNullable.undefined();
 
         private PublicExemptionStatusEnum publicExemptionStatusEnum;
 
@@ -926,7 +971,8 @@ public class Exemption {
 
         /**
          * Transaction the exemption applies to. `null` when it applies to the customer's transactions
-         * generally rather than to one of them.
+         * generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the
+         * customer's first committed California digital sale that no other one-time certificate names.
          */
         public Builder transactionId(String transactionId) {
             Utils.checkNotNull(transactionId, "transactionId");
@@ -936,7 +982,8 @@ public class Exemption {
 
         /**
          * Transaction the exemption applies to. `null` when it applies to the customer's transactions
-         * generally rather than to one of them.
+         * generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the
+         * customer's first committed California digital sale that no other one-time certificate names.
          */
         public Builder transactionId(JsonNullable<String> transactionId) {
             Utils.checkNotNull(transactionId, "transactionId");
@@ -948,10 +995,9 @@ public class Exemption {
         /**
          * Scope of the exemption certificate.
          * 
-         * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-         * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-         * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-         * that reduces tax rather than removing it.
+         * <p>``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+         * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+         * tax from a named form. California MPU types are Regular or Blanket.
          */
         public Builder publicExemptionTypeEnum(PublicExemptionTypeEnum publicExemptionTypeEnum) {
             Utils.checkNotNull(publicExemptionTypeEnum, "publicExemptionTypeEnum");
@@ -977,6 +1023,27 @@ public class Exemption {
         public Builder certificateType(JsonNullable<String> certificateType) {
             Utils.checkNotNull(certificateType, "certificateType");
             this.certificateType = certificateType;
+            return this;
+        }
+
+
+        /**
+         * In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100).
+         * Null for Blanket and non-MPU.
+         */
+        public Builder jurisdictionUsePercent(String jurisdictionUsePercent) {
+            Utils.checkNotNull(jurisdictionUsePercent, "jurisdictionUsePercent");
+            this.jurisdictionUsePercent = JsonNullable.of(jurisdictionUsePercent);
+            return this;
+        }
+
+        /**
+         * In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100).
+         * Null for Blanket and non-MPU.
+         */
+        public Builder jurisdictionUsePercent(JsonNullable<String> jurisdictionUsePercent) {
+            Utils.checkNotNull(jurisdictionUsePercent, "jurisdictionUsePercent");
+            this.jurisdictionUsePercent = jurisdictionUsePercent;
             return this;
         }
 
@@ -1199,11 +1266,11 @@ public class Exemption {
             return new Exemption(
                 id, organizationId, customerId,
                 customerName, transactionId, publicExemptionTypeEnum,
-                certificateType, publicExemptionStatusEnum, countryCode,
-                jurisdiction, startDate, endDate,
-                reseller, fein, salesTaxId,
-                source, hasCertificate, certificates,
-                customer);
+                certificateType, jurisdictionUsePercent, publicExemptionStatusEnum,
+                countryCode, jurisdiction, startDate,
+                endDate, reseller, fein,
+                salesTaxId, source, hasCertificate,
+                certificates, customer);
         }
 
 

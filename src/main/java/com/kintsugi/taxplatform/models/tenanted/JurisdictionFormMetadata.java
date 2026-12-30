@@ -58,7 +58,8 @@ public class JurisdictionFormMetadata {
     private boolean sstBannerEnabled;
 
     /**
-     * Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies.
+     * Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow
+     * fewer.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("filingFrequencies")
@@ -156,7 +157,8 @@ public class JurisdictionFormMetadata {
     }
 
     /**
-     * Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies.
+     * Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow
+     * fewer.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -259,7 +261,8 @@ public class JurisdictionFormMetadata {
     }
 
     /**
-     * Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies.
+     * Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow
+     * fewer.
      */
     public JurisdictionFormMetadata withFilingFrequencies(List<String> filingFrequencies) {
         Utils.checkNotNull(filingFrequencies, "filingFrequencies");
@@ -269,7 +272,8 @@ public class JurisdictionFormMetadata {
 
 
     /**
-     * Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies.
+     * Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow
+     * fewer.
      */
     public JurisdictionFormMetadata withFilingFrequencies(Optional<? extends List<String>> filingFrequencies) {
         Utils.checkNotNull(filingFrequencies, "filingFrequencies");
@@ -438,7 +442,8 @@ public class JurisdictionFormMetadata {
 
 
         /**
-         * Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies.
+         * Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow
+         * fewer.
          */
         public Builder filingFrequencies(List<String> filingFrequencies) {
             Utils.checkNotNull(filingFrequencies, "filingFrequencies");
@@ -447,7 +452,8 @@ public class JurisdictionFormMetadata {
         }
 
         /**
-         * Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies.
+         * Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow
+         * fewer.
          */
         public Builder filingFrequencies(Optional<? extends List<String>> filingFrequencies) {
             Utils.checkNotNull(filingFrequencies, "filingFrequencies");

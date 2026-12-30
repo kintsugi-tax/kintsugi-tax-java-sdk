@@ -279,7 +279,7 @@ public class UtahRegistrationPayload {
     private JsonNullable<String> locality;
 
     /**
-     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
+     * 6-character Sales Tax PIN from the Utah sales tax license or mailed separately (letters or digits).
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("pin_plain_text")
@@ -704,7 +704,7 @@ public class UtahRegistrationPayload {
     }
 
     /**
-     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
+     * 6-character Sales Tax PIN from the Utah sales tax license or mailed separately (letters or digits).
      */
     @JsonIgnore
     public JsonNullable<String> pinPlainText() {
@@ -1312,7 +1312,7 @@ public class UtahRegistrationPayload {
     }
 
     /**
-     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
+     * 6-character Sales Tax PIN from the Utah sales tax license or mailed separately (letters or digits).
      */
     public UtahRegistrationPayload withPinPlainText(String pinPlainText) {
         Utils.checkNotNull(pinPlainText, "pinPlainText");
@@ -1321,7 +1321,7 @@ public class UtahRegistrationPayload {
     }
 
     /**
-     * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
+     * 6-character Sales Tax PIN from the Utah sales tax license or mailed separately (letters or digits).
      */
     public UtahRegistrationPayload withPinPlainText(JsonNullable<String> pinPlainText) {
         Utils.checkNotNull(pinPlainText, "pinPlainText");
@@ -2134,7 +2134,7 @@ public class UtahRegistrationPayload {
 
 
         /**
-         * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
+         * 6-character Sales Tax PIN from the Utah sales tax license or mailed separately (letters or digits).
          */
         public Builder pinPlainText(String pinPlainText) {
             Utils.checkNotNull(pinPlainText, "pinPlainText");
@@ -2143,7 +2143,7 @@ public class UtahRegistrationPayload {
         }
 
         /**
-         * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
+         * 6-character Sales Tax PIN from the Utah sales tax license or mailed separately (letters or digits).
          */
         public Builder pinPlainText(JsonNullable<String> pinPlainText) {
             Utils.checkNotNull(pinPlainText, "pinPlainText");

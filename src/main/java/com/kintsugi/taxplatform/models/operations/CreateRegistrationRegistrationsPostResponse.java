@@ -5,7 +5,7 @@ package com.kintsugi.taxplatform.models.operations;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.kintsugi.taxplatform.models.tenanted.Registration;
+import com.kintsugi.taxplatform.models.tenanted.RegistrationCreateResult;
 import com.kintsugi.taxplatform.utils.Response;
 import com.kintsugi.taxplatform.utils.Utils;
 import java.io.InputStream;
@@ -14,6 +14,8 @@ import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.net.http.HttpResponse;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 
@@ -36,30 +38,38 @@ public class CreateRegistrationRegistrationsPostResponse implements Response {
     /**
      * Successful Response
      */
-    private Optional<? extends Registration> registration;
+    private Optional<? extends RegistrationCreateResult> registrationCreateResult;
+
+
+    private Map<String, List<String>> headers;
 
     @JsonCreator
     public CreateRegistrationRegistrationsPostResponse(
             String contentType,
             int statusCode,
             HttpResponse<InputStream> rawResponse,
-            Optional<? extends Registration> registration) {
+            Optional<? extends RegistrationCreateResult> registrationCreateResult,
+            Map<String, List<String>> headers) {
         Utils.checkNotNull(contentType, "contentType");
         Utils.checkNotNull(statusCode, "statusCode");
         Utils.checkNotNull(rawResponse, "rawResponse");
-        Utils.checkNotNull(registration, "registration");
+        Utils.checkNotNull(registrationCreateResult, "registrationCreateResult");
+        headers = Utils.emptyMapIfNull(headers);
+        Utils.checkNotNull(headers, "headers");
         this.contentType = contentType;
         this.statusCode = statusCode;
         this.rawResponse = rawResponse;
-        this.registration = registration;
+        this.registrationCreateResult = registrationCreateResult;
+        this.headers = headers;
     }
     
     public CreateRegistrationRegistrationsPostResponse(
             String contentType,
             int statusCode,
-            HttpResponse<InputStream> rawResponse) {
+            HttpResponse<InputStream> rawResponse,
+            Map<String, List<String>> headers) {
         this(contentType, statusCode, rawResponse,
-            Optional.empty());
+            Optional.empty(), headers);
     }
 
     /**
@@ -91,8 +101,13 @@ public class CreateRegistrationRegistrationsPostResponse implements Response {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Optional<Registration> registration() {
-        return (Optional<Registration>) registration;
+    public Optional<RegistrationCreateResult> registrationCreateResult() {
+        return (Optional<RegistrationCreateResult>) registrationCreateResult;
+    }
+
+    @JsonIgnore
+    public Map<String, List<String>> headers() {
+        return headers;
     }
 
     public static Builder builder() {
@@ -130,9 +145,9 @@ public class CreateRegistrationRegistrationsPostResponse implements Response {
     /**
      * Successful Response
      */
-    public CreateRegistrationRegistrationsPostResponse withRegistration(Registration registration) {
-        Utils.checkNotNull(registration, "registration");
-        this.registration = Optional.ofNullable(registration);
+    public CreateRegistrationRegistrationsPostResponse withRegistrationCreateResult(RegistrationCreateResult registrationCreateResult) {
+        Utils.checkNotNull(registrationCreateResult, "registrationCreateResult");
+        this.registrationCreateResult = Optional.ofNullable(registrationCreateResult);
         return this;
     }
 
@@ -140,9 +155,15 @@ public class CreateRegistrationRegistrationsPostResponse implements Response {
     /**
      * Successful Response
      */
-    public CreateRegistrationRegistrationsPostResponse withRegistration(Optional<? extends Registration> registration) {
-        Utils.checkNotNull(registration, "registration");
-        this.registration = registration;
+    public CreateRegistrationRegistrationsPostResponse withRegistrationCreateResult(Optional<? extends RegistrationCreateResult> registrationCreateResult) {
+        Utils.checkNotNull(registrationCreateResult, "registrationCreateResult");
+        this.registrationCreateResult = registrationCreateResult;
+        return this;
+    }
+
+    public CreateRegistrationRegistrationsPostResponse withHeaders(Map<String, List<String>> headers) {
+        Utils.checkNotNull(headers, "headers");
+        this.headers = headers;
         return this;
     }
 
@@ -159,14 +180,15 @@ public class CreateRegistrationRegistrationsPostResponse implements Response {
             Utils.enhancedDeepEquals(this.contentType, other.contentType) &&
             Utils.enhancedDeepEquals(this.statusCode, other.statusCode) &&
             Utils.enhancedDeepEquals(this.rawResponse, other.rawResponse) &&
-            Utils.enhancedDeepEquals(this.registration, other.registration);
+            Utils.enhancedDeepEquals(this.registrationCreateResult, other.registrationCreateResult) &&
+            Utils.enhancedDeepEquals(this.headers, other.headers);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             contentType, statusCode, rawResponse,
-            registration);
+            registrationCreateResult, headers);
     }
     
     @Override
@@ -175,7 +197,8 @@ public class CreateRegistrationRegistrationsPostResponse implements Response {
                 "contentType", contentType,
                 "statusCode", statusCode,
                 "rawResponse", rawResponse,
-                "registration", registration);
+                "registrationCreateResult", registrationCreateResult,
+                "headers", headers);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -187,7 +210,9 @@ public class CreateRegistrationRegistrationsPostResponse implements Response {
 
         private HttpResponse<InputStream> rawResponse;
 
-        private Optional<? extends Registration> registration = Optional.empty();
+        private Optional<? extends RegistrationCreateResult> registrationCreateResult = Optional.empty();
+
+        private Map<String, List<String>> headers;
 
         private Builder() {
           // force use of static builder() method
@@ -227,18 +252,25 @@ public class CreateRegistrationRegistrationsPostResponse implements Response {
         /**
          * Successful Response
          */
-        public Builder registration(Registration registration) {
-            Utils.checkNotNull(registration, "registration");
-            this.registration = Optional.ofNullable(registration);
+        public Builder registrationCreateResult(RegistrationCreateResult registrationCreateResult) {
+            Utils.checkNotNull(registrationCreateResult, "registrationCreateResult");
+            this.registrationCreateResult = Optional.ofNullable(registrationCreateResult);
             return this;
         }
 
         /**
          * Successful Response
          */
-        public Builder registration(Optional<? extends Registration> registration) {
-            Utils.checkNotNull(registration, "registration");
-            this.registration = registration;
+        public Builder registrationCreateResult(Optional<? extends RegistrationCreateResult> registrationCreateResult) {
+            Utils.checkNotNull(registrationCreateResult, "registrationCreateResult");
+            this.registrationCreateResult = registrationCreateResult;
+            return this;
+        }
+
+
+        public Builder headers(Map<String, List<String>> headers) {
+            Utils.checkNotNull(headers, "headers");
+            this.headers = headers;
             return this;
         }
 
@@ -246,7 +278,7 @@ public class CreateRegistrationRegistrationsPostResponse implements Response {
 
             return new CreateRegistrationRegistrationsPostResponse(
                 contentType, statusCode, rawResponse,
-                registration);
+                registrationCreateResult, headers);
         }
 
     }

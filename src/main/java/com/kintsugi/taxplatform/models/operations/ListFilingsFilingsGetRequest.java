@@ -130,7 +130,8 @@ public class ListFilingsFilingsGetRequest {
      * This is the filing's `executedBy`.
      * 
      * <p>For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios
-     * files.
+     * files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is
+     * sent.
      */
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=managedBy")
     private JsonNullable<String> managedBy;
@@ -396,7 +397,8 @@ public class ListFilingsFilingsGetRequest {
      * This is the filing's `executedBy`.
      * 
      * <p>For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios
-     * files.
+     * files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is
+     * sent.
      */
     @JsonIgnore
     public JsonNullable<String> managedBy() {
@@ -762,7 +764,8 @@ public class ListFilingsFilingsGetRequest {
      * This is the filing's `executedBy`.
      * 
      * <p>For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios
-     * files.
+     * files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is
+     * sent.
      */
     public ListFilingsFilingsGetRequest withManagedBy(String managedBy) {
         Utils.checkNotNull(managedBy, "managedBy");
@@ -775,7 +778,8 @@ public class ListFilingsFilingsGetRequest {
      * This is the filing's `executedBy`.
      * 
      * <p>For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios
-     * files.
+     * files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is
+     * sent.
      */
     public ListFilingsFilingsGetRequest withManagedBy(JsonNullable<String> managedBy) {
         Utils.checkNotNull(managedBy, "managedBy");
@@ -1339,7 +1343,8 @@ public class ListFilingsFilingsGetRequest {
          * This is the filing's `executedBy`.
          * 
          * <p>For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios
-         * files.
+         * files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is
+         * sent.
          */
         public Builder managedBy(String managedBy) {
             Utils.checkNotNull(managedBy, "managedBy");
@@ -1352,7 +1357,8 @@ public class ListFilingsFilingsGetRequest {
          * This is the filing's `executedBy`.
          * 
          * <p>For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios
-         * files.
+         * files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is
+         * sent.
          */
         public Builder managedBy(JsonNullable<String> managedBy) {
             Utils.checkNotNull(managedBy, "managedBy");

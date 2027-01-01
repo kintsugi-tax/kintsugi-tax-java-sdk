@@ -91,6 +91,14 @@ public class VatReturnBox {
     @JsonProperty("column")
     private JsonNullable<? extends VatReturnBoxColumn> column;
 
+    /**
+     * Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS
+     * return. The amount is then 0.00. Null for every other box.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("valueText")
+    private JsonNullable<String> valueText;
+
     @JsonCreator
     public VatReturnBox(
             @JsonProperty("boxCode") String boxCode,
@@ -101,7 +109,8 @@ public class VatReturnBox {
             @JsonProperty("tooltip") JsonNullable<String> tooltip,
             @JsonProperty("calculated") Optional<Boolean> calculated,
             @JsonProperty("lineNumber") JsonNullable<String> lineNumber,
-            @JsonProperty("column") JsonNullable<? extends VatReturnBoxColumn> column) {
+            @JsonProperty("column") JsonNullable<? extends VatReturnBoxColumn> column,
+            @JsonProperty("valueText") JsonNullable<String> valueText) {
         Utils.checkNotNull(boxCode, "boxCode");
         Utils.checkNotNull(boxLabel, "boxLabel");
         Utils.checkNotNull(amount, "amount");
@@ -111,6 +120,7 @@ public class VatReturnBox {
         Utils.checkNotNull(calculated, "calculated");
         Utils.checkNotNull(lineNumber, "lineNumber");
         Utils.checkNotNull(column, "column");
+        Utils.checkNotNull(valueText, "valueText");
         this.boxCode = boxCode;
         this.boxLabel = boxLabel;
         this.amount = amount;
@@ -120,6 +130,7 @@ public class VatReturnBox {
         this.calculated = calculated;
         this.lineNumber = lineNumber;
         this.column = column;
+        this.valueText = valueText;
     }
     
     public VatReturnBox(
@@ -130,7 +141,8 @@ public class VatReturnBox {
             long sourceTransactionCount) {
         this(boxCode, boxLabel, amount,
             category, sourceTransactionCount, JsonNullable.undefined(),
-            Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined());
+            Optional.empty(), JsonNullable.undefined(), JsonNullable.undefined(),
+            JsonNullable.undefined());
     }
 
     /**
@@ -212,6 +224,15 @@ public class VatReturnBox {
     @JsonIgnore
     public JsonNullable<VatReturnBoxColumn> column() {
         return (JsonNullable<VatReturnBoxColumn>) column;
+    }
+
+    /**
+     * Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS
+     * return. The amount is then 0.00. Null for every other box.
+     */
+    @JsonIgnore
+    public JsonNullable<String> valueText() {
+        return valueText;
     }
 
     public static Builder builder() {
@@ -350,6 +371,26 @@ public class VatReturnBox {
         return this;
     }
 
+    /**
+     * Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS
+     * return. The amount is then 0.00. Null for every other box.
+     */
+    public VatReturnBox withValueText(String valueText) {
+        Utils.checkNotNull(valueText, "valueText");
+        this.valueText = JsonNullable.of(valueText);
+        return this;
+    }
+
+    /**
+     * Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS
+     * return. The amount is then 0.00. Null for every other box.
+     */
+    public VatReturnBox withValueText(JsonNullable<String> valueText) {
+        Utils.checkNotNull(valueText, "valueText");
+        this.valueText = valueText;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -368,7 +409,8 @@ public class VatReturnBox {
             Utils.enhancedDeepEquals(this.tooltip, other.tooltip) &&
             Utils.enhancedDeepEquals(this.calculated, other.calculated) &&
             Utils.enhancedDeepEquals(this.lineNumber, other.lineNumber) &&
-            Utils.enhancedDeepEquals(this.column, other.column);
+            Utils.enhancedDeepEquals(this.column, other.column) &&
+            Utils.enhancedDeepEquals(this.valueText, other.valueText);
     }
     
     @Override
@@ -376,7 +418,8 @@ public class VatReturnBox {
         return Utils.enhancedHash(
             boxCode, boxLabel, amount,
             category, sourceTransactionCount, tooltip,
-            calculated, lineNumber, column);
+            calculated, lineNumber, column,
+            valueText);
     }
     
     @Override
@@ -390,7 +433,8 @@ public class VatReturnBox {
                 "tooltip", tooltip,
                 "calculated", calculated,
                 "lineNumber", lineNumber,
-                "column", column);
+                "column", column,
+                "valueText", valueText);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -413,6 +457,8 @@ public class VatReturnBox {
         private JsonNullable<String> lineNumber = JsonNullable.undefined();
 
         private JsonNullable<? extends VatReturnBoxColumn> column = JsonNullable.undefined();
+
+        private JsonNullable<String> valueText = JsonNullable.undefined();
 
         private Builder() {
           // force use of static builder() method
@@ -557,6 +603,27 @@ public class VatReturnBox {
             return this;
         }
 
+
+        /**
+         * Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS
+         * return. The amount is then 0.00. Null for every other box.
+         */
+        public Builder valueText(String valueText) {
+            Utils.checkNotNull(valueText, "valueText");
+            this.valueText = JsonNullable.of(valueText);
+            return this;
+        }
+
+        /**
+         * Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS
+         * return. The amount is then 0.00. Null for every other box.
+         */
+        public Builder valueText(JsonNullable<String> valueText) {
+            Utils.checkNotNull(valueText, "valueText");
+            this.valueText = valueText;
+            return this;
+        }
+
         public VatReturnBox build() {
             if (calculated == null) {
                 calculated = _SINGLETON_VALUE_Calculated.value();
@@ -565,7 +632,8 @@ public class VatReturnBox {
             return new VatReturnBox(
                 boxCode, boxLabel, amount,
                 category, sourceTransactionCount, tooltip,
-                calculated, lineNumber, column);
+                calculated, lineNumber, column,
+                valueText);
         }
 
 

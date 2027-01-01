@@ -426,6 +426,7 @@ public class Application {
                     .requiresExemption(ExemptionSpec.builder()
                         .publicExemptionTypeEnum(PublicExemptionTypeEnum.REVERSE_CHARGE)
                         .startDate(LocalDate.parse("2026-01-01"))
+                        .jurisdictionUsePercent("25.00")
                         .endDate(LocalDate.parse("2026-12-31"))
                         .countryCode("US")
                         .jurisdiction("CA")

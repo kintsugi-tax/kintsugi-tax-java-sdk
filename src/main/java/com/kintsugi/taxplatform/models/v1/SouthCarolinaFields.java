@@ -49,7 +49,7 @@ public class SouthCarolinaFields {
     private String scStateTaxId;
 
     /**
-     * South Carolina SID (Single Identification Number): 8 digits assigned by the state for filing
+     * South Carolina SID (Single Identification Number): 7 or 8 digits assigned by the state for filing
      * returns.
      */
     @JsonProperty("sc_sid")
@@ -125,7 +125,7 @@ public class SouthCarolinaFields {
     }
 
     /**
-     * South Carolina SID (Single Identification Number): 8 digits assigned by the state for filing
+     * South Carolina SID (Single Identification Number): 7 or 8 digits assigned by the state for filing
      * returns.
      */
     @JsonIgnore
@@ -187,7 +187,7 @@ public class SouthCarolinaFields {
     }
 
     /**
-     * South Carolina SID (Single Identification Number): 8 digits assigned by the state for filing
+     * South Carolina SID (Single Identification Number): 7 or 8 digits assigned by the state for filing
      * returns.
      */
     public SouthCarolinaFields withScSid(String scSid) {
@@ -302,7 +302,7 @@ public class SouthCarolinaFields {
 
 
         /**
-         * South Carolina SID (Single Identification Number): 8 digits assigned by the state for filing
+         * South Carolina SID (Single Identification Number): 7 or 8 digits assigned by the state for filing
          * returns.
          */
         public Builder scSid(String scSid) {

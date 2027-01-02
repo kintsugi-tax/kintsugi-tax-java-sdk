@@ -57,24 +57,35 @@ public class JurisdictionFields {
     @JsonProperty("metadata")
     private JsonNullable<? extends JurisdictionFormMetadata> metadata;
 
+    /**
+     * What to have ready before importing a registration here. `null` when nothing is recorded, which does
+     * not depend on `defaultForm`.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("importPreparation")
+    private JsonNullable<? extends ImportPreparationGuide> importPreparation;
+
     @JsonCreator
     public JurisdictionFields(
             @JsonProperty("countryCode") String countryCode,
             @JsonProperty("stateCode") String stateCode,
             @JsonProperty("defaultForm") boolean defaultForm,
             @JsonProperty("jurisdictionFieldsJsonSchema") Map<String, Object> jurisdictionFieldsJsonSchema,
-            @JsonProperty("metadata") JsonNullable<? extends JurisdictionFormMetadata> metadata) {
+            @JsonProperty("metadata") JsonNullable<? extends JurisdictionFormMetadata> metadata,
+            @JsonProperty("importPreparation") JsonNullable<? extends ImportPreparationGuide> importPreparation) {
         Utils.checkNotNull(countryCode, "countryCode");
         Utils.checkNotNull(stateCode, "stateCode");
         Utils.checkNotNull(defaultForm, "defaultForm");
         jurisdictionFieldsJsonSchema = Utils.emptyMapIfNull(jurisdictionFieldsJsonSchema);
         Utils.checkNotNull(jurisdictionFieldsJsonSchema, "jurisdictionFieldsJsonSchema");
         Utils.checkNotNull(metadata, "metadata");
+        Utils.checkNotNull(importPreparation, "importPreparation");
         this.countryCode = countryCode;
         this.stateCode = stateCode;
         this.defaultForm = defaultForm;
         this.jurisdictionFieldsJsonSchema = jurisdictionFieldsJsonSchema;
         this.metadata = metadata;
+        this.importPreparation = importPreparation;
     }
     
     public JurisdictionFields(
@@ -83,7 +94,7 @@ public class JurisdictionFields {
             boolean defaultForm,
             Map<String, Object> jurisdictionFieldsJsonSchema) {
         this(countryCode, stateCode, defaultForm,
-            jurisdictionFieldsJsonSchema, JsonNullable.undefined());
+            jurisdictionFieldsJsonSchema, JsonNullable.undefined(), JsonNullable.undefined());
     }
 
     /**
@@ -128,6 +139,16 @@ public class JurisdictionFields {
     @JsonIgnore
     public JsonNullable<JurisdictionFormMetadata> metadata() {
         return (JsonNullable<JurisdictionFormMetadata>) metadata;
+    }
+
+    /**
+     * What to have ready before importing a registration here. `null` when nothing is recorded, which does
+     * not depend on `defaultForm`.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public JsonNullable<ImportPreparationGuide> importPreparation() {
+        return (JsonNullable<ImportPreparationGuide>) importPreparation;
     }
 
     public static Builder builder() {
@@ -192,6 +213,26 @@ public class JurisdictionFields {
         return this;
     }
 
+    /**
+     * What to have ready before importing a registration here. `null` when nothing is recorded, which does
+     * not depend on `defaultForm`.
+     */
+    public JurisdictionFields withImportPreparation(ImportPreparationGuide importPreparation) {
+        Utils.checkNotNull(importPreparation, "importPreparation");
+        this.importPreparation = JsonNullable.of(importPreparation);
+        return this;
+    }
+
+    /**
+     * What to have ready before importing a registration here. `null` when nothing is recorded, which does
+     * not depend on `defaultForm`.
+     */
+    public JurisdictionFields withImportPreparation(JsonNullable<? extends ImportPreparationGuide> importPreparation) {
+        Utils.checkNotNull(importPreparation, "importPreparation");
+        this.importPreparation = importPreparation;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -206,14 +247,15 @@ public class JurisdictionFields {
             Utils.enhancedDeepEquals(this.stateCode, other.stateCode) &&
             Utils.enhancedDeepEquals(this.defaultForm, other.defaultForm) &&
             Utils.enhancedDeepEquals(this.jurisdictionFieldsJsonSchema, other.jurisdictionFieldsJsonSchema) &&
-            Utils.enhancedDeepEquals(this.metadata, other.metadata);
+            Utils.enhancedDeepEquals(this.metadata, other.metadata) &&
+            Utils.enhancedDeepEquals(this.importPreparation, other.importPreparation);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             countryCode, stateCode, defaultForm,
-            jurisdictionFieldsJsonSchema, metadata);
+            jurisdictionFieldsJsonSchema, metadata, importPreparation);
     }
     
     @Override
@@ -223,7 +265,8 @@ public class JurisdictionFields {
                 "stateCode", stateCode,
                 "defaultForm", defaultForm,
                 "jurisdictionFieldsJsonSchema", jurisdictionFieldsJsonSchema,
-                "metadata", metadata);
+                "metadata", metadata,
+                "importPreparation", importPreparation);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -238,6 +281,8 @@ public class JurisdictionFields {
         private Map<String, Object> jurisdictionFieldsJsonSchema;
 
         private JsonNullable<? extends JurisdictionFormMetadata> metadata = JsonNullable.undefined();
+
+        private JsonNullable<? extends ImportPreparationGuide> importPreparation = JsonNullable.undefined();
 
         private Builder() {
           // force use of static builder() method
@@ -305,11 +350,32 @@ public class JurisdictionFields {
             return this;
         }
 
+
+        /**
+         * What to have ready before importing a registration here. `null` when nothing is recorded, which does
+         * not depend on `defaultForm`.
+         */
+        public Builder importPreparation(ImportPreparationGuide importPreparation) {
+            Utils.checkNotNull(importPreparation, "importPreparation");
+            this.importPreparation = JsonNullable.of(importPreparation);
+            return this;
+        }
+
+        /**
+         * What to have ready before importing a registration here. `null` when nothing is recorded, which does
+         * not depend on `defaultForm`.
+         */
+        public Builder importPreparation(JsonNullable<? extends ImportPreparationGuide> importPreparation) {
+            Utils.checkNotNull(importPreparation, "importPreparation");
+            this.importPreparation = importPreparation;
+            return this;
+        }
+
         public JurisdictionFields build() {
 
             return new JurisdictionFields(
                 countryCode, stateCode, defaultForm,
-                jurisdictionFieldsJsonSchema, metadata);
+                jurisdictionFieldsJsonSchema, metadata, importPreparation);
         }
 
     }

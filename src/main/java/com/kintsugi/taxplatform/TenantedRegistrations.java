@@ -83,7 +83,8 @@ public class TenantedRegistrations {
      * registration create.
      * 
      * <p>When the jurisdiction needs no jurisdiction-specific fields, `defaultForm` is `true`, the schema is
-     * an empty object and `metadata` is `null`.
+     * an empty object and `metadata` is `null`. `importPreparation` says what to have ready before an
+     * import.
      * 
      * @return The call builder
      */
@@ -100,7 +101,8 @@ public class TenantedRegistrations {
      * registration create.
      * 
      * <p>When the jurisdiction needs no jurisdiction-specific fields, `defaultForm` is `true`, the schema is
-     * an empty object and `metadata` is `null`.
+     * an empty object and `metadata` is `null`. `importPreparation` says what to have ready before an
+     * import.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param security The security details to use for authentication.
@@ -120,7 +122,8 @@ public class TenantedRegistrations {
      * registration create.
      * 
      * <p>When the jurisdiction needs no jurisdiction-specific fields, `defaultForm` is `true`, the schema is
-     * an empty object and `metadata` is `null`.
+     * an empty object and `metadata` is `null`. `importPreparation` says what to have ready before an
+     * import.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param security The security details to use for authentication.
@@ -299,6 +302,14 @@ public class TenantedRegistrations {
      * 
      * <p>Use `POST /registration-preflights` first to see whether an existing registration would cover it
      * 
+     * <p>A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`,
+     * `securityQuestions`, and on REGULAR a `pin`. A REGULAR create can also carry `accessCode`,
+     * `signOnId`, `thirdPartyPassword` or `cdtfaThirdPartyAccessSecurityCode` inside
+     * `jurisdictionSpecificFields`, kept only by jurisdictions that ask for them. They are write-only.
+     * 
+     * <p>Anyone who may create the registration may send them. Viewing or changing them afterwards needs the
+     * access that `PATCH /registrations/{registrationId}/credentials` needs
+     * 
      * <p>An SST registration is write-only on this surface. It records the organization's Streamlined Sales
      * Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET
      * /registrations/{registrationId}` or the list
@@ -332,6 +343,14 @@ public class TenantedRegistrations {
      * PLAN_UPGRADE_REQUIRED
      * 
      * <p>Use `POST /registration-preflights` first to see whether an existing registration would cover it
+     * 
+     * <p>A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`,
+     * `securityQuestions`, and on REGULAR a `pin`. A REGULAR create can also carry `accessCode`,
+     * `signOnId`, `thirdPartyPassword` or `cdtfaThirdPartyAccessSecurityCode` inside
+     * `jurisdictionSpecificFields`, kept only by jurisdictions that ask for them. They are write-only.
+     * 
+     * <p>Anyone who may create the registration may send them. Viewing or changing them afterwards needs the
+     * access that `PATCH /registrations/{registrationId}/credentials` needs
      * 
      * <p>An SST registration is write-only on this surface. It records the organization's Streamlined Sales
      * Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET
@@ -369,6 +388,14 @@ public class TenantedRegistrations {
      * PLAN_UPGRADE_REQUIRED
      * 
      * <p>Use `POST /registration-preflights` first to see whether an existing registration would cover it
+     * 
+     * <p>A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`,
+     * `securityQuestions`, and on REGULAR a `pin`. A REGULAR create can also carry `accessCode`,
+     * `signOnId`, `thirdPartyPassword` or `cdtfaThirdPartyAccessSecurityCode` inside
+     * `jurisdictionSpecificFields`, kept only by jurisdictions that ask for them. They are write-only.
+     * 
+     * <p>Anyone who may create the registration may send them. Viewing or changing them afterwards needs the
+     * access that `PATCH /registrations/{registrationId}/credentials` needs
      * 
      * <p>An SST registration is write-only on this surface. It records the organization's Streamlined Sales
      * Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET
